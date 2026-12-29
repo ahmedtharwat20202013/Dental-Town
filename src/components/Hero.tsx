@@ -4,11 +4,10 @@ import {
   CalendarCheck,
   Facebook,
   Instagram,
-  Mail,
   MapPin,
   Phone,
 } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO } from '../data/clinicData';
 import { CLINIC_IMAGES } from '../data/imageManifest';
@@ -48,11 +47,11 @@ export function Hero() {
       external: true,
     },
     {
-      id: 'email',
-      href: CLINIC_INFO.emailHref,
-      label: lang === 'ar' ? 'تواصل عبر البريد الإلكتروني' : 'Email the clinic',
-      icon: Mail,
-      external: false,
+      id: 'tiktok',
+      href: CLINIC_INFO.tiktokUrl,
+      label: lang === 'ar' ? 'تيك توك' : 'TikTok',
+      icon: FaTiktok,
+      external: true,
     },
     {
       id: 'maps',

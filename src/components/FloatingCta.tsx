@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
-import { FaWhatsapp } from 'react-icons/fa';
+import { Facebook, Instagram, MapPin, Phone } from 'lucide-react';
+import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO } from '../data/clinicData';
 
@@ -99,16 +99,6 @@ export function FloatingCta() {
       bgClass: 'bg-[#4285F4] hover:bg-[#5a95f5] text-white',
     },
     {
-      id: 'email',
-      href: CLINIC_INFO.emailHref,
-      external: false,
-      label: lang === 'ar' ? 'تواصل عبر البريد الإلكتروني' : 'Email the clinic',
-      title: CLINIC_INFO.email,
-      icon: Mail,
-      iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#46569A] hover:bg-[#5c6fb8] text-white',
-    },
-    {
       id: 'facebook',
       href: CLINIC_INFO.facebookUrl,
       external: true,
@@ -127,6 +117,16 @@ export function FloatingCta() {
       icon: Instagram,
       iconClass: 'h-4.5 w-4.5',
       bgClass: 'bg-[#C13584] hover:bg-[#d14796] text-white',
+    },
+    {
+      id: 'tiktok',
+      href: CLINIC_INFO.tiktokUrl,
+      external: true,
+      label: lang === 'ar' ? 'تيك توك العيادة' : 'Clinic TikTok',
+      title: lang === 'ar' ? 'تيك توك' : 'TikTok',
+      icon: FaTiktok,
+      iconClass: 'h-4.5 w-4.5',
+      bgClass: 'bg-[#111111] hover:bg-[#242424] text-white border border-white/20',
     },
   ];
 

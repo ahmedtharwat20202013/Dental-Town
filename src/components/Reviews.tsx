@@ -43,10 +43,30 @@ export function Reviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="border-y border-line bg-surface-subtle/55 py-20 text-ink sm:py-24"
+      className="relative overflow-hidden border-y border-line bg-[#000000] py-20 text-ink sm:py-24"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Background Clinic Room Image + Smooth Gradient Scrims */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <img
+          src="/images/room.jpeg"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full scale-[1.03] object-cover object-center opacity-[0.68] blur-[0.5px] saturate-[0.95]"
+        />
+        <div className="absolute inset-0 bg-[#05070E]/38" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#000000]/80 via-transparent to-[#000000]/80" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to right, #000000 0%, #000000 6%, rgba(0, 0, 0, 0.7) 18%, transparent 36%, transparent 64%, rgba(0, 0, 0, 0.7) 82%, #000000 94%, #000000 100%)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <header className="lg:col-span-7">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink-muted">
@@ -73,7 +93,7 @@ export function Reviews() {
           </header>
 
           <aside className="lg:col-span-5 lg:ps-6" aria-label={copy.ratingLabel[lang]}>
-            <div className="max-w-md rounded-[18px] border border-line bg-surface-elevated px-6 py-6 shadow-[var(--shadow-card)] lg:ms-auto">
+            <div className="max-w-md rounded-[18px] border border-white/12 bg-[#0B1020]/48 px-6 py-6 shadow-[0_14px_36px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md lg:ms-auto">
               <p className="text-xs font-semibold text-ink-muted">
                 {copy.ratingLabel[lang]}
               </p>
@@ -98,7 +118,7 @@ export function Reviews() {
                   ))}
                 </div>
               </div>
-              <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-relaxed text-ink-muted">
                 {lang === 'ar'
                   ? 'تقييم موثق منشور على خرائط جوجل.'
                   : 'Verified rating published on Google Maps.'}
@@ -121,7 +141,7 @@ export function Reviews() {
                     {row.map((review) => (
                       <article
                         key={`${copyIndex}-${review.id}`}
-                        className="relative z-0 flex h-[250px] w-[300px] flex-col justify-between rounded-[18px] border border-line bg-surface-elevated p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow,filter] duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center sm:w-[360px]"
+                        className="relative z-0 flex h-[250px] w-[300px] flex-col justify-between rounded-[18px] border border-white/12 bg-[#0B1020]/48 p-6 shadow-[0_14px_36px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[transform,box-shadow,filter] duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center sm:w-[360px]"
                       >
                         <div>
                           <div className="flex items-start justify-between gap-4" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -152,7 +172,7 @@ export function Reviews() {
                             {review.text[lang]}
                           </blockquote>
                         </div>
-                        <footer className="flex items-end justify-between gap-3 border-t border-line pt-4" dir={isRtl ? 'rtl' : 'ltr'}>
+                        <footer className="flex items-end justify-between gap-3 border-t border-white/10 pt-4" dir={isRtl ? 'rtl' : 'ltr'}>
                           <div>
                             <p className="font-bold text-ink">{review.author[lang]}</p>
                             <p className="mt-1 text-xs text-ink-muted">{review.date[lang]}</p>

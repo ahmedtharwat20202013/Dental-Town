@@ -1,4 +1,4 @@
-import { ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Clock, MapPin, Phone } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO, NAV_LINKS } from '../data/clinicData';
@@ -130,15 +130,6 @@ export function Footer() {
                   </span>
                 </a>
               ))}
-              <a
-                href={CLINIC_INFO.emailHref}
-                className="flex items-center gap-2.5 text-sm text-ink-secondary hover:text-brand transition-colors duration-150 ease-out"
-              >
-                <Mail className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
-                <span dir="ltr" className="font-medium">
-                  {CLINIC_INFO.email}
-                </span>
-              </a>
             </div>
 
             <img

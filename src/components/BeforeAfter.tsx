@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaTooth } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 
-const HOMEPAGE_LIMIT = 6; // صف كامل متوازن (مجموعتين Mosaic = 6 صور)
+const HOMEPAGE_FEATURED_IDS = [12, 24]; // الحالتين المعروضتين في الرئيسية
 
 type CaseFilter = 'all' | 'face' | 'smile';
 
@@ -646,16 +646,23 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
   const [filter, setFilter] = useState<CaseFilter>('all');
   const ForwardArrow = isRtl ? ArrowLeft : ArrowRight;
 
+  const featuredCases = useMemo(
+    () =>
+      HOMEPAGE_FEATURED_IDS.map((id) => EMBEDDED_CASES.find((c) => c.id === id)).filter(
+        (c): c is ResolvedCase => Boolean(c)
+      ),
+    []
+  );
+
   const hasFaces = EMBEDDED_CASES.some((c) => c.isPortrait);
   const hasSmiles = EMBEDDED_CASES.some((c) => !c.isPortrait);
   const showFilters = standalone && hasFaces && hasSmiles;
 
   const visibleCases = useMemo(() => {
-    const base = standalone ? EMBEDDED_CASES : EMBEDDED_CASES.slice(0, HOMEPAGE_LIMIT);
-    if (filter === 'face') return base.filter((c) => c.isPortrait);
-    if (filter === 'smile') return base.filter((c) => !c.isPortrait);
-    return base;
-  }, [filter, standalone]);
+    if (filter === 'face') return EMBEDDED_CASES.filter((c) => c.isPortrait);
+    if (filter === 'smile') return EMBEDDED_CASES.filter((c) => !c.isPortrait);
+    return EMBEDDED_CASES;
+  }, [filter]);
 
   const blocks = useMemo(() => buildBlocks(visibleCases), [visibleCases]);
 
@@ -665,18 +672,86 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
     { id: 'smile', label: lang === 'ar' ? 'الابتسامة' : 'Smile' },
   ];
 
+  /* ===== الشكل الجديد للصفحة الرئيسية فقط (عمود نص + حالتين فوق بعض) ===== */
+  if (!standalone) {
+    return (
+      <section
+        id="before-after"
+        aria-labelledby="before-after-heading"
+        className="border-y border-[#232C5B]/60 bg-[#000000] py-16 sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1060px] px-4 sm:px-6">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* عمود النص والزر (يمين في العربي / شمال في الإنجليزي) */}
+            <div className="flex flex-col items-start text-start lg:col-span-6">
+              <span className="text-sm font-semibold tracking-wide text-[#F7F8FC] sm:text-base">
+                {lang === 'ar'
+                  ? 'قبل وبعد – ابتسامات تتجدد للأفضل'
+                  : 'Before & After — Smiles Renewed'}
+              </span>
+
+              <h2
+                id="before-after-heading"
+                className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-[#7184D6] sm:text-4xl lg:text-[2.6rem]"
+              >
+                {lang === 'ar' ? (
+                  <>
+                    نغيّر الحياة،
+                    <br />
+                    ابتسامة تِلو الأخرى
+                  </>
+                ) : (
+                  <>
+                    Changing Lives,
+                    <br />
+                    One Smile at a Time
+                  </>
+                )}
+              </h2>
+
+              <p className="mt-5 max-w-lg text-sm leading-[1.9] text-[#A1A7BB] sm:text-base">
+                {lang === 'ar'
+                  ? 'اكتشف التحولات الحقيقية التي صنعت فارقًا واضحًا في ابتسامات مرضانا. يعرض معرض «قبل وبعد» دقة وخبرة د. أيمن السيد وفريقه في كل حالة، من اللمسات التجميلية البسيطة وحتى إعادة تأهيل الابتسامة بالكامل.'
+                  : "Discover the real transformations behind our patients' confidence. Our Before & After gallery showcases Dr. Ayman Elsayed's precision and artistry in every case, from subtle aesthetic refinements to full smile makeovers."}
+              </p>
+
+              <div className="mt-8">
+                <button
+                  type="button"
+                  onClick={() => navigateTo('cases')}
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg bg-[#7184D6] px-7 py-3 text-sm font-semibold text-[#08090D] transition-all duration-200 hover:bg-[#8A9BE2] active:scale-[0.98]"
+                >
+                  <span>{lang === 'ar' ? 'عرض كل الحالات' : 'View All Cases'}</span>
+                  <ForwardArrow className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* عمود السلايدرز (حالتين فوق بعض) */}
+            <div className="flex flex-col gap-5 lg:col-span-6">
+              {featuredCases.map((item, idx) => (
+                <ComparisonTile
+                  key={item.id}
+                  item={item}
+                  phaseOffsetMs={idx * 900}
+                  lang={lang}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ===== صفحة الحالات الكاملة (/cases) كما هي بدون تغيير ===== */
   return (
     <section
       id="before-after"
       aria-labelledby="before-after-heading"
-      className={`${
-        standalone
-          ? 'pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20'
-          : 'border-y border-[#232C5B]/60 py-16 sm:py-20 lg:py-24'
-      } bg-[#000000]`}
+      className="bg-[#000000] pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
       <div className="mx-auto max-w-[1060px] px-4 sm:px-6">
-        {/* Section Header */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#232C5B] bg-[#0B0E1A] text-[#7184D6] shadow-[0_8px_24px_-8px_rgba(113,132,214,0.45)]">
             <FaTooth className="h-5 w-5" aria-hidden="true" />
@@ -723,22 +798,7 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
           )}
         </div>
 
-        {/* Before / After Grid */}
         <CaseBlocks blocks={blocks} lang={lang} isRtl={isRtl} />
-
-        {/* View All CTA (homepage only) */}
-        {!standalone && (
-          <div className="mt-10 flex justify-center sm:mt-12">
-            <button
-              type="button"
-              onClick={() => navigateTo('cases')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#7184D6]/60 bg-[#7184D6]/10 px-6 py-3 text-sm font-semibold text-[#F7F8FC] transition-all duration-200 hover:border-[#7184D6] hover:bg-[#7184D6] hover:text-[#08090D]"
-            >
-              <span>{lang === 'ar' ? 'عرض جميع الحالات' : 'View All Cases'}</span>
-              <ForwardArrow className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );
