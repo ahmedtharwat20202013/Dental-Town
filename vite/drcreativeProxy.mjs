@@ -1,6 +1,10 @@
-const CLINIC_CODE = 'THARWAT01';
+const CLINIC_CODE = 'DTOWN01';
 const API_BASE = `https://api.drcreative.net/api/public/clinics/${CLINIC_CODE}`;
-const ALLOWED_RESOURCE_IDS = Object.freeze({ doctor: new Set(['2']), branch: new Set(['2']), service: new Set(['3']) });
+const ALLOWED_RESOURCE_IDS = Object.freeze({
+  doctor: new Set(['3', '7', '25', '28', '29', '30', '31', '32', '33', '34', '35', '37', '41']),
+  branch: new Set(['3']),
+  service: new Set(['436', '420', '359']),
+});
 const requestBuckets = new Map();
 
 function getClientKey(req) {
@@ -131,7 +135,7 @@ function sanitizeBookingContext(raw) {
   const showPrices = Boolean(raw?.display_options?.show_service_prices);
   return {
     clinic: {
-      name: clinic.name || 'Dr Mohamed Tharwat',
+      name: clinic.name || 'Dental Town',
       clinic_code: clinic.clinic_code || CLINIC_CODE,
       specialty: clinic.specialty || 'dental',
       timezone: clinic.timezone || 'Africa/Cairo',
@@ -139,12 +143,14 @@ function sanitizeBookingContext(raw) {
     },
     time_format: raw?.time_format || '12',
     doctors: Array.isArray(raw?.doctors)
-      ? raw.doctors.map((d) => ({
-          id: String(d.id),
-          name: String(d.name || ''),
-          specialty: String(d.specialty || ''),
-          image_url: String(d.image_url || ''),
-        }))
+      ? raw.doctors
+          .filter((d, index, list) => list.findIndex((other) => String(other.name || '').trim().toLowerCase() === String(d.name || '').trim().toLowerCase()) === index)
+          .map((d) => ({
+            id: String(d.id),
+            name: String(d.name || ''),
+            specialty: String(d.specialty || ''),
+            image_url: String(d.image_url || ''),
+          }))
       : [],
     branches: Array.isArray(raw?.branches)
       ? raw.branches.map((b) => ({

@@ -18,7 +18,7 @@ export function ServicesPage() {
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="bg-surface">
+    <div className="bg-transparent">
       {/* Page Hero Header */}
       <section className="relative overflow-hidden border-b border-line bg-surface-subtle/50 pt-10 pb-14 sm:pt-14 sm:pb-16">
         <div
@@ -55,8 +55,8 @@ export function ServicesPage() {
 
             <h1 className="mt-4 text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
               {lang === 'ar'
-                ? 'جميع خدمات عيادة د. محمد ثروت عمارة'
-                : 'All Services at Dr. Mohamed Tharwat Dental Care'}
+                ? 'جميع خدمات عيادة دنتال تاون - د. أيمن السيد'
+                : 'All Services at Dental Town — Dr. Ayman Elsayed'}
             </h1>
 
             <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
@@ -88,7 +88,7 @@ export function ServicesPage() {
                     }
                   }}
                   aria-label={`${service.title[lang]} — ${lang === 'ar' ? 'احجز هذه الخدمة' : 'Book this service'}`}
-                  className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl border border-[#303936] bg-[#171B19] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#AEBBA3]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AEBBA3] sm:p-8"
+                  className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl border border-[#232C5B] bg-[#101426] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#7184D6]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6] sm:p-8"
                 >
                   <img
                     src={imageSrc}
@@ -100,26 +100,26 @@ export function ServicesPage() {
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111313]/88 via-[#171B19]/45 to-[#111313]/94 transition-opacity duration-500 group-hover:opacity-95"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#000000]/88 via-[#101426]/45 to-[#000000]/94 transition-opacity duration-500 group-hover:opacity-95"
                   />
 
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[#303936]/0 transition-colors duration-500 group-hover:bg-[#303936]/45"
+                    className="pointer-events-none absolute inset-0 bg-[#232C5B]/0 transition-colors duration-500 group-hover:bg-[#232C5B]/45"
                   />
 
                   <div className="relative z-10 text-center">
-                    <h2 className="text-xl font-extrabold leading-tight text-[#F2F0E8] transition-colors duration-200 group-hover:text-[#AEBBA3] sm:text-2xl">
+                    <h2 className="text-xl font-extrabold leading-tight text-[#F7F8FC] transition-colors duration-200 group-hover:text-[#7184D6] sm:text-2xl">
                       {service.title[lang]}
                     </h2>
                   </div>
 
                   <div className="relative z-10 mt-auto pt-8 text-center">
-                    <p className="mx-auto max-w-[19rem] text-sm font-medium leading-[1.75] text-[#F2F0E8]/90">
+                    <p className="mx-auto max-w-[19rem] text-sm font-medium leading-[1.75] text-[#F7F8FC]/90">
                       {service.shortDesc[lang]}
                     </p>
 
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#AEBBA3] opacity-85 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#7184D6] opacity-85 transition-opacity duration-200 group-hover:opacity-100">
                       <span>
                         {lang === 'ar' ? 'احجز هذه الخدمة' : 'Book This Service'}
                       </span>

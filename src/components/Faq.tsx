@@ -17,7 +17,7 @@ export function Faq() {
       en: 'Clear Answers to Common Questions',
     },
     subtitle: {
-      ar: 'كل ما تحتاج معرفته قبل زيارتك لعيادة د. محمد ثروت عمارة حول العلاج، التعقيم، والمواعيد.',
+      ar: 'كل ما تحتاج معرفته قبل زيارتك لعيادة دنتال تاون - د. أيمن السيد حول العلاج، التعقيم، والمواعيد.',
       en: 'Everything you need to know before your visit—from pain-free care and sterilization to booking hours.',
     },
   };

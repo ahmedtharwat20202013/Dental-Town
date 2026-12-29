@@ -17,13 +17,12 @@ function ClinicEmblem({ id }: { id?: string }) {
   return (
     <span
       id={id}
-      className="flex h-12 w-12 shrink-0 items-center justify-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.06]"
+      className="flex h-12 shrink-0 items-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] sm:h-[60px]"
     >
       <img
-        src={CLINIC_IMAGES.logo}
-        alt=""
-        aria-hidden="true"
-        className="logo-glow h-full w-full object-contain"
+        src={CLINIC_IMAGES.logoLockup}
+        alt={CLINIC_INFO.clinicName.en}
+        className="h-full w-auto max-w-none object-contain"
       />
     </span>
   );
@@ -44,17 +43,31 @@ export function Navbar() {
   const sectionLinks = NAV_LINKS.filter((item) => item.id !== 'booking');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let frameId = 0;
+    const updateScrolled = () => {
+      frameId = 0;
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(updateScrolled);
+    };
+    updateScrolled();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   useEffect(() => {
     if (page !== 'home') return;
 
     const sectionIds = ['hero', 'about', 'services', 'children-gallery', 'before-after', 'reviews', 'faq'];
+    let frameId = 0;
     const updateActiveSection = () => {
+      frameId = 0;
       if (navTargetRef.current) return;
 
       const headerOffset = 96;
@@ -70,15 +83,20 @@ export function Navbar() {
         }
       }
 
-      setActiveSection(current);
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    const scheduleUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(updateActiveSection);
     };
 
     updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
     return () => {
-      window.removeEventListener('scroll', updateActiveSection);
-      window.removeEventListener('resize', updateActiveSection);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, [page]);
 
@@ -164,53 +182,56 @@ export function Navbar() {
       return;
     }
 
+    if (itemId === 'before-after') {
+      e.preventDefault();
+      navigateTo('cases');
+      return;
+    }
+
     if (page !== 'home') {
       e.preventDefault();
       navigateTo('home', href);
     }
   };
 
+  const currentActiveId =
+    page === 'children'
+      ? 'children-gallery'
+      : page === 'cases'
+        ? 'before-after'
+        : page === 'services'
+          ? 'services'
+          : page === 'about'
+            ? 'about'
+            : activeSection;
+
   return (
     <>
-      <header
-        className={`glass-header sticky top-0 z-40 transition-[height,box-shadow] duration-200 ${
-          scrolled ? 'shadow-sm' : ''
-        }`}
-      >
-        <div className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 transition-[height] duration-200 sm:px-6 lg:px-8 ${scrolled ? 'h-14' : 'h-16'}`}>
-          {/* Brand */}
+      <header className="sticky top-0 z-40 h-[88px]">
+        <div
+          className={`glass-header absolute inset-x-0 top-0 transition-[height,box-shadow] duration-200 ${
+            scrolled ? 'h-[72px] shadow-md' : 'h-[88px]'
+          }`}
+        >
+          <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Brand Lockup — single logo image (emblem | DR. AYMAN EL SAYED) */}
           <a
             href="#hero"
             onClick={(e) => handleNavClick(e, '#hero', 'hero')}
-            className="group flex min-w-0 items-center gap-3 rounded-xl py-1 focus-visible:outline-none"
+            dir="ltr"
+            className="group flex shrink-0 items-center rounded-xl py-1 focus-visible:outline-none"
           >
             <ClinicEmblem id="navbar-brand-logo" />
-            <div className="min-w-0">
-              <span className="block truncate text-base font-bold leading-tight text-ink sm:text-lg">
-                {CLINIC_INFO.shortName[lang]}
-              </span>
-              <span className="hidden truncate text-xs font-medium text-ink-muted sm:block">
-                {CLINIC_INFO.specialty[lang]}
-              </span>
-            </div>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation — Original RubberSegment */}
           <nav
             aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
             className="reveal-down reveal-d2 hidden items-center lg:flex"
           >
             <RubberSegment
               ariaLabel={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
-              activeId={
-                page === 'children'
-                  ? 'children-gallery'
-                  : page === 'services'
-                    ? 'services'
-                    : page === 'about'
-                      ? 'about'
-                      : activeSection
-              }
+              activeId={currentActiveId}
               items={sectionLinks.map((item) => ({
                 id: item.id,
                 href: item.href,
@@ -220,7 +241,7 @@ export function Navbar() {
             />
           </nav>
 
-          {/* Actions */}
+          {/* Actions — Original Language Toggle + Primary CTA + Mobile Trigger */}
           <div className="reveal-down reveal-d3 flex items-center gap-2">
             {/* Language Toggle */}
             <button
@@ -231,9 +252,9 @@ export function Navbar() {
                   ? 'التبديل إلى اللغة الإنجليزية'
                   : 'Switch language to Arabic'
               }
-              className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2.5 text-sm font-medium text-[#C9CEC5]/80 transition-colors duration-200 hover:text-[#F2F0E8]"
+              className="inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-2.5 text-sm font-medium text-[#A1A7BB]/80 transition-colors duration-200 hover:text-[#F7F8FC]"
             >
-              <Globe className="h-3.5 w-3.5 text-[#AEBBA3]" aria-hidden="true" />
+              <Globe className="h-3.5 w-3.5 text-[#7184D6]" aria-hidden="true" />
               <span>{lang === 'ar' ? 'EN' : 'عربي'}</span>
             </button>
 
@@ -241,7 +262,7 @@ export function Navbar() {
             <a
               href="#booking"
               onClick={(e) => handleNavClick(e, '#booking')}
-              className="hidden h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#AEBBA3] px-5 text-sm font-semibold tracking-wide text-[#111313] transition-colors duration-200 hover:bg-[#9DAA9D] lg:inline-flex"
+              className="hidden h-11 cursor-pointer items-center gap-2 rounded-xl bg-[#7184D6] px-5 text-sm font-semibold tracking-wide text-[#000000] transition-colors duration-200 hover:bg-[#AAB6E8] lg:inline-flex"
             >
               <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{lang === 'ar' ? 'احجز موعدك' : 'Book Visit'}</span>
@@ -263,7 +284,7 @@ export function Navbar() {
                     ? 'فتح القائمة'
                     : 'Open navigation menu'
               }
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#F2F0E8]/15 text-[#F2F0E8] transition-colors duration-200 hover:border-[#AEBBA3]/60 lg:hidden"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[#F7F8FC]/15 text-[#F7F8FC] transition-colors duration-200 hover:border-[#7184D6]/60 lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -272,6 +293,7 @@ export function Navbar() {
               )}
             </button>
           </div>
+        </div>
         </div>
       </header>
 
@@ -292,13 +314,13 @@ export function Navbar() {
         {/* Backdrop */}
         <div
           onClick={closeDrawer}
-          className="absolute inset-0 bg-[#111313]/75 backdrop-blur-xs"
+          className="absolute inset-0 bg-[#000000]/75 backdrop-blur-xs"
         />
 
         {/* Panel */}
         <div
           ref={drawerPanelRef}
-          className={`absolute inset-y-0 end-0 flex w-full max-w-[360px] flex-col border-s border-line bg-[#111313] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          className={`absolute inset-y-0 end-0 flex w-full max-w-[360px] flex-col border-s border-line bg-[#000000] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
             mobileMenuOpen
               ? 'translate-x-0'
               : isRtl
@@ -307,24 +329,16 @@ export function Navbar() {
           }`}
         >
           {/* Drawer Header */}
-          <div className="flex h-[76px] items-center justify-between border-b border-white/10 px-5">
-            <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-[88px] items-center justify-between border-b border-white/10 px-5">
+            <div dir="ltr" className="flex min-w-0 items-center">
               <ClinicEmblem />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-[#F2F0E8]">
-                  {CLINIC_INFO.shortName[lang]}
-                </p>
-                <p className="truncate text-xs text-[#F2F0E8]/55">
-                  {CLINIC_INFO.shortLocation[lang]}
-                </p>
-              </div>
             </div>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={closeDrawer}
               aria-label={lang === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#F2F0E8]/70 transition-colors hover:border-[#AEBBA3]/50 hover:text-[#AEBBA3]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-[#F7F8FC]/70 transition-colors hover:border-[#7184D6]/50 hover:text-[#7184D6]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -346,8 +360,8 @@ export function Navbar() {
                       (page === 'services' && item.id === 'services') ||
                       (page === 'about' && item.id === 'about') ||
                       (page === 'home' && activeSection === item.id)
-                        ? 'bg-[#AEBBA3]/10 text-[#AEBBA3]'
-                        : 'text-[#F2F0E8]/78 hover:bg-white/5 hover:text-[#F2F0E8]'
+                        ? 'bg-[#7184D6]/10 text-[#7184D6]'
+                        : 'text-[#F7F8FC]/78 hover:bg-white/5 hover:text-[#F7F8FC]'
                     }`}
                   >
                     <span>{item.label[lang]}</span>
@@ -357,16 +371,16 @@ export function Navbar() {
             </ul>
 
             {/* Quick Clinic Info */}
-            <div className="mt-5 grid grid-cols-1 gap-3 border-y border-white/10 py-4 text-xs text-[#F2F0E8]/65">
+            <div className="mt-5 grid grid-cols-1 gap-3 border-y border-white/10 py-4 text-xs text-[#F7F8FC]/65">
               <div className="flex items-center gap-2.5">
-                <Clock className="h-4 w-4 shrink-0 text-[#AEBBA3]" aria-hidden="true" />
+                <Clock className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
                 <span>{CLINIC_INFO.workingHoursShort[lang]}</span>
               </div>
               <a
                 href={CLINIC_INFO.mobileHref}
-                className="flex items-center gap-2.5 font-semibold text-[#F2F0E8] hover:text-[#AEBBA3]"
+                className="flex items-center gap-2.5 font-semibold text-[#F7F8FC] hover:text-[#7184D6]"
               >
-                <Phone className="h-4 w-4 shrink-0 text-[#AEBBA3]" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
                 <span dir="ltr" className="tabular-nums-data">
                   {CLINIC_INFO.mobileDisplay}
                 </span>
@@ -379,7 +393,7 @@ export function Navbar() {
             <a
               href="#booking"
               onClick={(e) => handleNavClick(e, '#booking')}
-              className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#AEBBA3] px-4 text-sm font-bold text-[#111313] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#CAD7BD]"
+              className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#7184D6] px-4 text-sm font-bold text-[#000000] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#AAB6E8]"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
               <span>{lang === 'ar' ? 'احجز موعدك الآن' : 'Book Your Appointment'}</span>

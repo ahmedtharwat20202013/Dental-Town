@@ -220,28 +220,28 @@ function DarkDatePicker({ id, value, minIso, isAr, onChange, inputClass }: DarkD
         aria-expanded={open}
         aria-haspopup="dialog"
         className={`${inputClass} flex cursor-pointer items-center justify-between gap-2 text-start tabular-nums-data ${
-          open ? 'border-[#AEBBA3] bg-[#202523]' : ''
+          open ? 'border-[#7184D6] bg-[#101426]' : ''
         }`}
       >
-        <span className={value ? 'text-[#F2F0E8]' : 'text-[#A3AAA3]'}>
+        <span className={value ? 'text-[#F7F8FC]' : 'text-[#A1A7BB]'}>
           {value ? formatReadableDate(value, isAr) : isAr ? 'اختر التاريخ' : 'Select date'}
         </span>
-        <Calendar className="h-4 w-4 shrink-0 text-[#AEBBA3]" aria-hidden="true" />
+        <Calendar className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
       </button>
 
       {open && (
         <div
           role="dialog"
           aria-label={isAr ? 'اختر التاريخ المفضل' : 'Select preferred date'}
-          className="absolute start-0 top-[calc(100%+8px)] z-40 w-[310px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-[#303936] bg-[#141816] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
+          className="absolute start-0 top-[calc(100%+8px)] z-40 w-[310px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-[#232C5B] bg-[#000000] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
         >
           {/* Top Navigation Bar: Arrows + Month/Year dropdowns */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#303936] bg-[#171B19] p-3">
+          <div className="flex items-center justify-between gap-2 border-b border-[#232C5B] bg-[#101426] p-3">
             <button
               type="button"
               onClick={goPrevMonth}
               aria-label={isAr ? 'الشهر السابق' : 'Previous month'}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#303936] bg-[#1A1F1D] text-[#AEBBA3] transition-colors hover:border-[#AEBBA3] hover:text-[#F2F0E8]"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#232C5B] bg-[#101426] text-[#7184D6] transition-colors hover:border-[#7184D6] hover:text-[#F7F8FC]"
             >
               <PrevIcon className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -251,7 +251,7 @@ function DarkDatePicker({ id, value, minIso, isAr, onChange, inputClass }: DarkD
                 value={viewMonth}
                 onChange={(e) => setViewMonth(Number(e.target.value))}
                 aria-label={isAr ? 'الشهر' : 'Month'}
-                className="w-full cursor-pointer rounded-lg border border-[#303936] bg-[#1A1F1D] px-2 py-1.5 text-xs font-semibold text-[#F2F0E8] focus:border-[#AEBBA3] focus:outline-none"
+                className="w-full cursor-pointer rounded-lg border border-[#232C5B] bg-[#101426] px-2 py-1.5 text-xs font-semibold text-[#F7F8FC] focus:border-[#7184D6] focus:outline-none"
               >
                 {months.map((label, idx) => (
                   <option key={label} value={idx}>
@@ -264,7 +264,7 @@ function DarkDatePicker({ id, value, minIso, isAr, onChange, inputClass }: DarkD
                 value={viewYear}
                 onChange={(e) => setViewYear(Number(e.target.value))}
                 aria-label={isAr ? 'السنة' : 'Year'}
-                className="w-[74px] shrink-0 cursor-pointer rounded-lg border border-[#303936] bg-[#1A1F1D] px-1.5 py-1.5 text-xs font-semibold text-[#F2F0E8] tabular-nums-data focus:border-[#AEBBA3] focus:outline-none"
+                className="w-[74px] shrink-0 cursor-pointer rounded-lg border border-[#232C5B] bg-[#101426] px-1.5 py-1.5 text-xs font-semibold text-[#F7F8FC] tabular-nums-data focus:border-[#7184D6] focus:outline-none"
               >
                 {years.map((yr) => (
                   <option key={yr} value={yr}>
@@ -278,16 +278,16 @@ function DarkDatePicker({ id, value, minIso, isAr, onChange, inputClass }: DarkD
               type="button"
               onClick={goNextMonth}
               aria-label={isAr ? 'الشهر التالي' : 'Next month'}
-              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#303936] bg-[#1A1F1D] text-[#AEBBA3] transition-colors hover:border-[#AEBBA3] hover:text-[#F2F0E8]"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#232C5B] bg-[#101426] text-[#7184D6] transition-colors hover:border-[#7184D6] hover:text-[#F7F8FC]"
             >
               <NextIcon className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           {/* Weekday Strip */}
-          <div className="grid grid-cols-7 border-b border-[#303936]/80 bg-[#AEBBA3]/16 px-2 py-2 text-center">
+          <div className="grid grid-cols-7 border-b border-[#232C5B]/80 bg-[#7184D6]/16 px-2 py-2 text-center">
             {weekdays.map((wd) => (
-              <span key={wd} className="text-[11px] font-bold text-[#F2F0E8]">
+              <span key={wd} className="text-[11px] font-bold text-[#F7F8FC]">
                 {wd}
               </span>
             ))}
@@ -312,12 +312,12 @@ function DarkDatePicker({ id, value, minIso, isAr, onChange, inputClass }: DarkD
                   }}
                   className={`flex h-9 cursor-pointer items-center justify-center rounded-lg border text-xs font-semibold tabular-nums-data transition-[transform,background-color,border-color,color] duration-150 active:scale-[0.94] ${
                     isSelected
-                      ? 'border-[#AEBBA3] bg-[#AEBBA3] text-[#111313] shadow-sm'
+                      ? 'border-[#7184D6] bg-[#7184D6] text-[#000000] shadow-sm'
                       : isPast
-                        ? 'cursor-not-allowed border-transparent bg-transparent text-[#A3AAA3]/30'
+                        ? 'cursor-not-allowed border-transparent bg-transparent text-[#A1A7BB]/30'
                         : isToday
-                          ? 'border-[#AEBBA3]/60 bg-[#1A1F1D] text-[#AEBBA3] hover:bg-[#252D2A]'
-                          : 'border-[#303936]/70 bg-[#1A1F1D] text-[#F2F0E8] hover:border-[#AEBBA3]/70 hover:bg-[#252D2A]'
+                          ? 'border-[#7184D6]/60 bg-[#101426] text-[#7184D6] hover:bg-[#1A2140]'
+                          : 'border-[#232C5B]/70 bg-[#101426] text-[#F7F8FC] hover:border-[#7184D6]/70 hover:bg-[#1A2140]'
                   }`}
                 >
                   {day}
@@ -402,26 +402,26 @@ function DarkTimePicker({
         aria-expanded={open}
         aria-haspopup="dialog"
         className={`${inputClass} flex cursor-pointer items-center justify-between gap-2 text-start tabular-nums-data ${
-          open ? 'border-[#AEBBA3] bg-[#202523]' : ''
+          open ? 'border-[#7184D6] bg-[#101426]' : ''
         }`}
       >
-        <span className={value ? 'text-[#F2F0E8]' : 'text-[#A3AAA3]'}>{triggerText}</span>
-        <Clock className="h-4 w-4 shrink-0 text-[#AEBBA3]" aria-hidden="true" />
+        <span className={value ? 'text-[#F7F8FC]' : 'text-[#A1A7BB]'}>{triggerText}</span>
+        <Clock className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
       </button>
 
       {open && (
         <div
           role="dialog"
           aria-label={isAr ? 'اختر الموعد المتاح' : 'Select available time'}
-          className="absolute start-0 top-[calc(100%+8px)] z-40 w-full min-w-[290px] overflow-hidden rounded-2xl border border-[#303936] bg-[#141816] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
+          className="absolute start-0 top-[calc(100%+8px)] z-40 w-full min-w-[290px] overflow-hidden rounded-2xl border border-[#232C5B] bg-[#000000] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]"
         >
           {/* Header Bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#303936] bg-[#171B19] px-3.5 py-2.5">
-            <span className="text-xs font-bold text-[#F2F0E8]">
+          <div className="flex items-center justify-between gap-2 border-b border-[#232C5B] bg-[#101426] px-3.5 py-2.5">
+            <span className="text-xs font-bold text-[#F7F8FC]">
               {isAr ? 'الأوقات المتاحة لهذا اليوم' : 'Available Times'}
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-[#AEBBA3] tabular-nums-data">
+              <span className="text-[11px] font-semibold text-[#7184D6] tabular-nums-data">
                 {isAr ? `${availableCount} متاح` : `${availableCount} open`}
               </span>
               <button
@@ -429,7 +429,7 @@ function DarkTimePicker({
                 onClick={onRefresh}
                 disabled={loading}
                 aria-label={isAr ? 'تحديث الأوقات' : 'Refresh times'}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[#303936] bg-[#1A1F1D] text-[#AEBBA3] transition-colors hover:border-[#AEBBA3] hover:text-[#F2F0E8] disabled:opacity-50"
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-[#232C5B] bg-[#101426] text-[#7184D6] transition-colors hover:border-[#7184D6] hover:text-[#F7F8FC] disabled:opacity-50"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -439,8 +439,8 @@ function DarkTimePicker({
             </div>
           </div>
 
-          {/* Subtle Sage Info Strip */}
-          <div className="border-b border-[#303936]/80 bg-[#AEBBA3]/16 px-3.5 py-1.5 text-center text-[11px] font-semibold text-[#F2F0E8]">
+          {/* Subtle Info Strip */}
+          <div className="border-b border-[#232C5B]/80 bg-[#7184D6]/16 px-3.5 py-1.5 text-center text-[11px] font-semibold text-[#F7F8FC]">
             {isAr ? 'اختر الساعة المناسبة لحجز موعدك' : 'Tap a slot to select your appointment time'}
           </div>
 
@@ -460,10 +460,10 @@ function DarkTimePicker({
                   }}
                   className={`flex h-9 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold tabular-nums-data transition-[transform,background-color,border-color,color] duration-150 active:scale-[0.94] ${
                     isSelected
-                      ? 'border-[#AEBBA3] bg-[#AEBBA3] text-[#111313] shadow-sm'
+                      ? 'border-[#7184D6] bg-[#7184D6] text-[#000000] shadow-sm'
                       : disabled
-                        ? 'cursor-not-allowed border-transparent bg-transparent text-[#A3AAA3]/30 line-through'
-                        : 'border-[#303936]/70 bg-[#1A1F1D] text-[#F2F0E8] hover:border-[#AEBBA3]/70 hover:bg-[#252D2A]'
+                        ? 'cursor-not-allowed border-transparent bg-transparent text-[#A1A7BB]/30 line-through'
+                        : 'border-[#232C5B]/70 bg-[#101426] text-[#F7F8FC] hover:border-[#7184D6]/70 hover:bg-[#1A2140]'
                   }`}
                 >
                   {formatSlotTime(slot.label, isAr)}
@@ -543,9 +543,13 @@ export function BookingSection() {
       }
       const typed = data as BookingContextData;
       setContext(typed);
-      setBranchId(typed.branches.length === 1 ? typed.branches[0].id : '');
-      setDoctorId(typed.doctors.length === 1 ? typed.doctors[0].id : '');
-      setServiceId(typed.services.length === 1 ? typed.services[0].id : '');
+      setBranchId((prev) => prev || typed.branches[0]?.id || '');
+      setDoctorId((prev) => {
+        if (prev) return prev;
+        const ayman = typed.doctors.find((d) => /ayman|أيمن|ايمن/i.test(d.name));
+        return ayman?.id ?? typed.doctors[0]?.id ?? '';
+      });
+      setServiceId((prev) => prev || (typed.services.length === 1 ? typed.services[0].id : ''));
     } catch (err) {
       setContextError(
         err instanceof Error
@@ -749,31 +753,31 @@ export function BookingSection() {
     loadAvailability();
   };
 
-  const fieldLabelClass = 'mb-2 block text-sm font-semibold text-[#C9CEC5]';
+  const fieldLabelClass = 'mb-2 block text-sm font-semibold text-[#A1A7BB]';
   const inputClass =
-    'w-full rounded-xl border border-[#303936] bg-[#1A1F1D] px-4 py-3.5 text-sm text-[#F2F0E8] placeholder:text-[#A3AAA3] transition-[border-color,box-shadow,background-color] duration-150 focus:border-[#AEBBA3] focus:bg-[#202523] focus:shadow-[0_0_0_3px_rgba(174,187,163,0.16)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-55';
+    'w-full rounded-xl border border-[#232C5B] bg-[#101426] px-4 py-3.5 text-sm text-[#F7F8FC] placeholder:text-[#A1A7BB] transition-[border-color,box-shadow,background-color] duration-150 focus:border-[#7184D6] focus:bg-[#101426] focus:shadow-[0_0_0_3px_rgba(113,132,214,0.16)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-55';
 
   return (
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="scroll-mt-24 border-y border-[#F2F0E8]/10 bg-[#171B19]/45 py-20 sm:py-24"
+      className="scroll-mt-24 border-y border-[#F7F8FC]/10 bg-[#101426]/45 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {/* Heading harmonized with site typography and palette */}
         <div className="mb-10 text-center sm:mb-12">
           <h2
             id="booking-heading"
-            className="mx-auto max-w-xl text-2xl font-bold leading-snug tracking-tight text-[#F2F0E8] sm:text-4xl sm:leading-[1.3]"
+            className="mx-auto max-w-xl text-2xl font-bold leading-snug tracking-tight text-[#F7F8FC] sm:text-4xl sm:leading-[1.3]"
           >
             {isAr
               ? 'لا يستغرق الأمر سوى بضع دقائق لحجز زيارتك أونلاين'
               : 'It Only Takes a Minute to Book Your Visit Online'}
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#C9CEC5]/85">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#A1A7BB]/85">
             {isAr
-              ? 'اختر اليوم والوقت المتاح مباشرةً من جدول عيادة د. محمد ثروت عمارة.'
-              : 'Choose an available time directly from Dr. Mohamed Tharwat’s live schedule.'}
+              ? 'اختر اليوم والوقت المتاح مباشرةً من جدول عيادة دنتال تاون - د. أيمن السيد.'
+              : 'Choose an available time directly from Dr. Ayman Elsayed’s live schedule.'}
           </p>
         </div>
 
@@ -781,10 +785,10 @@ export function BookingSection() {
         {contextLoading && (
           <div
             role="status"
-            className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#303936] bg-[#111313] py-16 text-center"
+            className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#232C5B] bg-[#000000] py-16 text-center"
           >
-            <Loader2 className="h-7 w-7 animate-spin text-[#AEBBA3]" aria-hidden="true" />
-            <p className="text-sm text-[#C9CEC5]">
+            <Loader2 className="h-7 w-7 animate-spin text-[#7184D6]" aria-hidden="true" />
+            <p className="text-sm text-[#A1A7BB]">
               {isAr ? 'جاري تحميل المواعيد المتاحة...' : 'Loading live schedule...'}
             </p>
           </div>
@@ -796,12 +800,12 @@ export function BookingSection() {
             role="alert"
             className="rounded-2xl border border-[#E47D7D]/40 bg-[#E47D7D]/10 p-7 text-center"
           >
-            <p className="text-sm font-semibold text-[#F2F0E8]">{contextError}</p>
+            <p className="text-sm font-semibold text-[#F7F8FC]">{contextError}</p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={loadContext}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#AEBBA3] px-5 py-2.5 text-xs font-bold text-[#111313] hover:bg-[#9DAA9D]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#7184D6] px-5 py-2.5 text-xs font-bold text-[#000000] hover:bg-[#AAB6E8]"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 {isAr ? 'إعادة المحاولة' : 'Retry'}
@@ -810,7 +814,7 @@ export function BookingSection() {
                 href={fullPageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#303936] px-4 py-2.5 text-xs font-semibold text-[#F2F0E8] hover:border-[#AEBBA3]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#232C5B] px-4 py-2.5 text-xs font-semibold text-[#F7F8FC] hover:border-[#7184D6]"
               >
                 <span>{isAr ? 'فتح صفحة الحجز المباشرة' : 'Open Direct Page'}</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -821,36 +825,36 @@ export function BookingSection() {
 
         {/* Confirmation Screen */}
         {!contextLoading && !contextError && submitted && (
-          <div className="rounded-3xl border border-[#AEBBA3]/35 bg-[#111313] px-6 py-12 text-center shadow-[0_28px_70px_-34px_rgba(0,0,0,0.75)] sm:px-10">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#AEBBA3]/40 bg-[#AEBBA3]/12 text-[#AEBBA3]">
+          <div className="rounded-3xl border border-[#7184D6]/35 bg-[#000000] px-6 py-12 text-center shadow-[0_28px_70px_-34px_rgba(0,0,0,0.75)] sm:px-10">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#7184D6]/40 bg-[#7184D6]/12 text-[#7184D6]">
               <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
             </div>
-            <h3 className="mt-5 text-2xl font-bold text-[#F2F0E8]">
+            <h3 className="mt-5 text-2xl font-bold text-[#F7F8FC]">
               {isAr ? 'تم استلام طلب الحجز' : 'Booking Request Received'}
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#C9CEC5]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#A1A7BB]">
               {confirmationMessage}
             </p>
-            <p className="mt-3 text-xs font-bold text-[#AEBBA3]">
+            <p className="mt-3 text-xs font-bold text-[#7184D6]">
               {isAr ? 'حالة الطلب: بانتظار تأكيد الاستقبال' : 'Status: Awaiting reception confirmation'}
               {bookingId !== null ? ` • ${isAr ? 'رقم الطلب' : 'Request'} #${bookingId}` : ''}
               {bookingStatus && bookingStatus !== 'pending' ? ` • ${bookingStatus}` : ''}
             </p>
 
-            <div className="mx-auto mt-7 grid max-w-md gap-3 rounded-2xl border border-[#303936] bg-[#171B19] p-5 text-start sm:grid-cols-2">
+            <div className="mx-auto mt-7 grid max-w-md gap-3 rounded-2xl border border-[#232C5B] bg-[#101426] p-5 text-start sm:grid-cols-2">
               <div>
-                <span className="block text-[11px] text-[#A3AAA3]">
+                <span className="block text-[11px] text-[#A1A7BB]">
                   {isAr ? 'الاسم' : 'Patient'}
                 </span>
-                <strong className="mt-0.5 block text-sm font-bold text-[#F2F0E8]">
+                <strong className="mt-0.5 block text-sm font-bold text-[#F7F8FC]">
                   {patientName}
                 </strong>
               </div>
               <div>
-                <span className="block text-[11px] text-[#A3AAA3]">
+                <span className="block text-[11px] text-[#A1A7BB]">
                   {isAr ? 'الموعد' : 'Appointment'}
                 </span>
-                <strong className="mt-0.5 block text-sm font-bold text-[#AEBBA3] tabular-nums-data">
+                <strong className="mt-0.5 block text-sm font-bold text-[#7184D6] tabular-nums-data">
                   {formatReadableDate(preferredDate, isAr)} •{' '}
                   {formatSlotTime(selectedSlot?.label || '', isAr)}
                 </strong>
@@ -862,7 +866,7 @@ export function BookingSection() {
                 type="button"
                 onClick={handleReset}
                 style={{ transitionTimingFunction: EASE_OUT }}
-                className="cursor-pointer rounded-xl bg-[#AEBBA3] px-7 py-3 text-sm font-bold text-[#111313] transition-[transform,background-color] duration-150 hover:bg-[#9DAA9D] active:scale-[0.97]"
+                className="cursor-pointer rounded-xl bg-[#7184D6] px-7 py-3 text-sm font-bold text-[#000000] transition-[transform,background-color] duration-150 hover:bg-[#AAB6E8] active:scale-[0.97]"
               >
                 {isAr ? 'حجز موعد آخر' : 'Book Another Visit'}
               </button>
@@ -870,9 +874,9 @@ export function BookingSection() {
                 href={CLINIC_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#303936] bg-[#171B19] px-5 py-3 text-sm font-semibold text-[#F2F0E8] transition-colors hover:border-[#AEBBA3]"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#232C5B] bg-[#101426] px-5 py-3 text-sm font-semibold text-[#F7F8FC] transition-colors hover:border-[#7184D6]"
               >
-                <FaWhatsapp className="h-4 w-4 text-[#AEBBA3]" aria-hidden="true" />
+                <FaWhatsapp className="h-4 w-4 text-[#7184D6]" aria-hidden="true" />
                 <span>{isAr ? 'واتساب العيادة' : 'WhatsApp'}</span>
               </a>
             </div>
@@ -885,7 +889,7 @@ export function BookingSection() {
             ref={bookingFormRef}
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-5 rounded-3xl border border-[#303936] bg-[#111313] p-6 shadow-[0_28px_75px_-36px_rgba(0,0,0,0.75)] sm:p-9"
+            className="space-y-5 rounded-3xl border border-[#232C5B] bg-[#000000] p-6 shadow-[0_28px_75px_-36px_rgba(0,0,0,0.75)] sm:p-9"
           >
             {/* Honeypot anti-spam field */}
             <input
@@ -1075,7 +1079,7 @@ export function BookingSection() {
             {formError && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#E47D7D]/40 bg-[#E47D7D]/10 px-4 py-3 text-sm font-medium text-[#F2F0E8]"
+                className="rounded-xl border border-[#E47D7D]/40 bg-[#E47D7D]/10 px-4 py-3 text-sm font-medium text-[#F7F8FC]"
               >
                 {formError}
               </div>
@@ -1083,7 +1087,7 @@ export function BookingSection() {
 
             {/* Submit Row */}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-[#A3AAA3]">
+              <p className="text-xs text-[#A1A7BB]">
                 {CLINIC_INFO.workingHoursShort[lang]} • {CLINIC_INFO.closedDayLabel[lang]}
               </p>
 
@@ -1093,9 +1097,9 @@ export function BookingSection() {
                 releaseTime={220}
                 resetAfter={900}
                 backgroundColor="transparent"
-                fillColor="#AEBBA3"
-                textColor="#F2F0E8"
-                fillTextColor="#111313"
+                fillColor="#7184D6"
+                textColor="#F7F8FC"
+                fillTextColor="#000000"
                 radius={12}
                 success={submitted}
                 doneLabel={isAr ? 'تم الإرسال' : 'Request Sent'}
@@ -1113,7 +1117,7 @@ export function BookingSection() {
           </form>
         )}
 
-        <p className="mt-5 text-center text-xs text-[#A3AAA3]">
+        <p className="mt-5 text-center text-xs text-[#A1A7BB]">
           {isAr
             ? 'متصل مباشرةً بنظام DrCreative • '
             : 'Synced live with DrCreative • '}
@@ -1121,7 +1125,7 @@ export function BookingSection() {
             href={fullPageUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#AEBBA3] underline decoration-[#AEBBA3]/35 underline-offset-4 hover:text-[#F2F0E8]"
+            className="font-semibold text-[#7184D6] underline decoration-[#7184D6]/35 underline-offset-4 hover:text-[#F7F8FC]"
           >
             {isAr ? 'فتح صفحة الحجز المستقلة' : 'Open standalone page'}
           </a>

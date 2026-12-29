@@ -11,67 +11,84 @@
 @utility object-center-68 { object-position: center 68%; }
 
 /* ==========================================================================
-   Dr. Mohamed Tharwat Dental Care — Dark-Only Luxury Design System
-   Main: #101719 | Section: #1B292B | Card: #26383A | Input: #202F31
-   Primary: #71C38A | Secondary: #415559 | Mint: #B5DEC0 | Gold: #C5A878
+   Dental Town — Pure Black & Royal Indigo Design System
+   Base: #000000 | Deep: #08090D | Card: #101426 | Hover: #171E40
+   Border: #232C5B / #29345F | Primary: #7184D6 | Accent: #AAB6E8 / #46569A
+   Text: #F7F8FC | Highlight: #DCE2FA | Muted: #A1A7BB
    ========================================================================== */
 
 :root {
-  /* Understated Luxury Editorial Palette */
-  --brand-primary: #AEBBA3;
-  --brand-secondary: #171B19;
-  --brand-mint: #D9DED4;
-  --brand-gold: #C8B38C;
+  /* Core Palette — Pure Black + Royal Indigo */
+  --background: #000000;
+  --background-secondary: #08090D;
+  --surface: #101426;
+  --surface-hover: #171E40;
+
+  --primary: #7184D6;
+  --primary-hover: #AAB6E8;
+  --secondary: #46569A;
+  --accent: #AAB6E8;
+
+  --text-primary: #F7F8FC;
+  --text-secondary: #DCE2FA;
+  --text-muted: #A1A7BB;
+
+  --border: #232C5B;
+  --border-strong: #29345F;
+
+  --header-bg: #000000;
+  --topbar-bg: #08090D;
+  --footer-bg: #08090D;
+
+  --logo-bg: #FFFFFF;
+
+  /* Mapped Brand & Surface Tokens */
+  --brand-primary: var(--primary);
+  --brand-secondary: var(--secondary);
+  --brand-mint: #DCE2FA;
+  --brand-gold: var(--accent);
 
   /* Backgrounds */
-  --bg-main: #111313;
-  --bg-section: #171B19;
-  --bg-card: #202523;
-  --bg-input: #1A1F1D;
-
-  /* Typography */
-  --text-primary: #F2F0E8;
-  --text-secondary: #C9CEC5;
+  --bg-main: var(--background);
+  --bg-section: var(--background-secondary);
+  --bg-card: var(--surface);
+  --bg-input: #101426;
 
   /* UI */
-  --border: #303936;
-  --success: #AEBBA3;
+  --success: var(--primary);
   --danger: #E47D7D;
 
   /* Interactions */
-  --button-hover: #9DAA9D;
-  --card-hover: #252D2A;
+  --button-hover: var(--primary-hover);
+  --card-hover: var(--surface-hover);
 
   /* Semantic Design Tokens */
-  --primary: var(--brand-secondary);
-  --primary-hover: #2C3D38;
-  --accent: var(--brand-primary);
-  --accent-hover: var(--button-hover);
-  --surface-green: rgba(142, 185, 154, 0.12);
+  --accent-hover: #DCE2FA;
+  --surface-green: rgba(113, 132, 214, 0.14);
 
-  --surface-base: var(--bg-main);
-  --surface-elevated: var(--bg-card);
-  --surface-subtle: var(--bg-section);
-  --surface-overlay: rgba(23, 35, 33, 0.94);
+  --surface-base: var(--background);
+  --surface-elevated: var(--surface);
+  --surface-subtle: var(--background-secondary);
+  --surface-overlay: rgba(0, 0, 0, 0.92);
 
   --ink-primary: var(--text-primary);
-  --ink-secondary: var(--text-secondary);
-  --ink-muted: #A3AAA3;
+  --ink-secondary: var(--text-muted);
+  --ink-muted: var(--text-muted);
 
-  --border-subtle: rgba(201, 206, 197, 0.11);
-  --border-default: #3A433F;
-  --border-emphasis: var(--brand-primary);
+  --border-subtle: #232C5B;
+  --border-default: #29345F;
+  --border-emphasis: var(--primary);
 
-  --brand-hover: var(--button-hover);
-  --brand-soft: rgba(174, 187, 163, 0.10);
-  --brand-soft-border: rgba(174, 187, 163, 0.28);
+  --brand-hover: var(--primary-hover);
+  --brand-soft: rgba(70, 86, 154, 0.18);
+  --brand-soft-border: rgba(113, 132, 214, 0.42);
 
-  --accent-gold: var(--brand-gold);
-  --accent-gold-hover: #DEC99A;
-  --accent-gold-soft: rgba(197, 168, 120, 0.14);
+  --accent-gold: var(--accent);
+  --accent-gold-hover: #DCE2FA;
+  --accent-gold-soft: rgba(170, 182, 232, 0.14);
 
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.24), 0 12px 28px -14px rgba(0, 0, 0, 0.48);
-  --shadow-card-hover: 0 8px 22px rgba(0, 0, 0, 0.34), 0 18px 36px -14px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.45), 0 14px 30px -14px rgba(16, 20, 38, 0.72);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.55), 0 18px 38px -14px rgba(35, 44, 91, 0.65);
 
   color-scheme: dark;
 }
@@ -107,7 +124,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 64px;
+    scroll-padding-top: 88px;
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-ar);
@@ -123,7 +140,7 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--bg-main);
+    background-color: #000000;
     color: var(--text-primary);
     line-height: 1.65;
     overflow-x: clip;
@@ -145,8 +162,8 @@
   }
 
   ::selection {
-    background-color: rgba(131, 194, 154, 0.34);
-    color: #ffffff;
+    background-color: rgba(113, 132, 214, 0.38);
+    color: #F7F8FC;
   }
 
   :focus-visible {
@@ -360,20 +377,20 @@
 .reveal-d4 { transition-delay: 340ms; }
 .reveal-d5 { transition-delay: 440ms; }
 
-/* Seamless Studio Portrait Compositing (Natural Bottom Feather + Soft Studio Lighting Match) */
+/* Seamless Studio Portrait Compositing (Subtle Bottom Feather) */
 .hero-portrait-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.55) 88%,
+    #000 88%,
+    rgba(0, 0, 0, 0.72) 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.55) 88%,
+    #000 88%,
+    rgba(0, 0, 0, 0.72) 95%,
     transparent 100%
   );
 }
@@ -383,23 +400,23 @@
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 68%,
-      rgba(0, 0, 0, 0.45) 86%,
+      #000 88%,
+      rgba(0, 0, 0, 0.7) 96%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 68%,
-      rgba(0, 0, 0, 0.45) 86%,
+      #000 88%,
+      rgba(0, 0, 0, 0.7) 96%,
       transparent 100%
     );
   }
 }
 
 .hero-portrait-grade {
-  filter: brightness(0.91) contrast(1.04) saturate(0.92)
-    drop-shadow(0 28px 36px rgba(10, 16, 15, 0.55));
+  filter: brightness(0.95) contrast(1.03) saturate(0.98)
+    drop-shadow(0 28px 36px rgba(11, 19, 34, 0.6));
 }
 
 /* Dual Counter-Rotating Green Perimeter Lines for Hero Primary CTA */
@@ -427,7 +444,7 @@
   padding: 1.5px;
   border-radius: 0.75rem;
   overflow: hidden;
-  background-color: rgba(142, 185, 154, 0.22);
+  background-color: rgba(70, 86, 154, 0.32);
   isolation: isolate;
 }
 
@@ -447,9 +464,9 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg 285deg,
-    rgba(142, 185, 154, 0.35) 315deg,
-    #8EB99A 342deg,
-    #C5E5CE 356deg,
+    rgba(70, 86, 154, 0.45) 315deg,
+    #7184D6 342deg,
+    #DCE2FA 356deg,
     transparent 360deg
   );
   animation: ctaOrbitCW 4.8s linear infinite;
@@ -459,9 +476,9 @@
   background: conic-gradient(
     from 180deg,
     transparent 0deg 285deg,
-    rgba(113, 195, 138, 0.35) 315deg,
-    #71C38A 342deg,
-    #B5DEC0 356deg,
+    rgba(70, 86, 154, 0.4) 315deg,
+    #46569A 342deg,
+    #AAB6E8 356deg,
     transparent 360deg
   );
   animation: ctaOrbitCCW 4.8s linear infinite;

@@ -1,4 +1,4 @@
-export type ServiceId =
+﻿export type ServiceId =
   | 'diagnostics'
   | 'cosmetic'
   | 'pediatric'
@@ -11,20 +11,23 @@ export type ServiceId =
   | 'conservative';
 
 export const CLINIC_IMAGES = {
-  logo: '/images/logo.webp',
-  doctorWordmark: '/images/dr-wordmark.webp',
+  logo: '/images/LOGO Dental 1.png',
+  logoLockup: '/images/logo-lockup.png',
+  signature: '/images/Signature.png',
+  doctorWordmark: '',
+  doctorCalligraphy: '/images/name-wordmark.png',
   hero: '/images/hero-clinic.webp',
-  doctorCutout: '/images/dr.webp',
-  doctorPortrait: '/images/doctor-portrait.webp',
-  smileBefore: '/images/cases/beforeimpletent.webp',
-  smileAfter: '/images/cases/afterimpletent.webp',
+  doctorCutout: '/images/drayman.png',
+  doctorPortrait: '/images/drayman.png',
+  smileBefore: '/images/cases/1before.png',
+  smileAfter: '/images/cases/1after.png',
   cases: {
-    implantBefore: '/images/cases/beforeimpletent.webp',
-    implantAfter: '/images/cases/afterimpletent.webp',
-    cosmeticBefore: '/images/cases/beforebeautification.webp',
-    cosmeticAfter: '/images/cases/afterbeautification.webp',
-    orthoBefore: '/images/cases/beforeorthodontics.webp',
-    orthoAfter: '/images/cases/afterorthodontics.webp',
+    implantBefore: '/images/cases/1before.png',
+    implantAfter: '/images/cases/1after.png',
+    cosmeticBefore: '/images/cases/2before.jpeg',
+    cosmeticAfter: '/images/cases/2after.jpeg',
+    orthoBefore: '/images/cases/1before.png',
+    orthoAfter: '/images/cases/1after.png',
   },
   banners: [
     '/images/cover.webp',

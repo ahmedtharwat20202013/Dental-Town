@@ -1,9 +1,9 @@
 .hold-button {
   --hb-radius: 12px;
-  --hb-bg: #aebba3;
-  --hb-fill: #9daa9d;
-  --hb-text: #111313;
-  --hb-fill-text: #111313;
+  --hb-bg: #7184D6;
+  --hb-fill: #AAB6E8;
+  --hb-text: #08090D;
+  --hb-fill-text: #08090D;
   --hb-hold: 1800ms;
   --hb-release: 220ms;
   --hb-press: 0.97;
@@ -21,7 +21,7 @@
   border: 0;
   border-radius: var(--hb-radius);
   background: transparent;
-  border: 1px solid rgba(174, 187, 163, 0.42);
+  border: 1px solid rgba(113, 132, 214, 0.45);
   color: var(--hb-text);
   font: inherit;
   font-size: 14px;
@@ -47,8 +47,8 @@
 }
 
 .hold-button:not(:disabled):hover {
-  background: rgba(174, 187, 163, 0.08);
-  border-color: rgba(174, 187, 163, 0.7);
+  background: rgba(170, 182, 232, 0.12);
+  border-color: rgba(170, 182, 232, 0.72);
 }
 
 .hold-button[data-phase='holding'] {
@@ -56,11 +56,11 @@
 }
 
 .hold-button[data-glow='true'][data-phase='done'] {
-  box-shadow: 0 14px 30px -10px rgba(174, 187, 163, 0.55);
+  box-shadow: 0 14px 30px -10px rgba(113, 132, 214, 0.55);
 }
 
 .hold-button:focus-visible {
-  outline: 2px solid #aebba3;
+  outline: 2px solid #AAB6E8;
   outline-offset: 3px;
 }
 
@@ -90,11 +90,11 @@
 @keyframes hold-pulse {
   from {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(174, 187, 163, 0.55);
+    box-shadow: 0 0 0 0 rgba(113, 132, 214, 0.55);
   }
   to {
     opacity: 0;
-    box-shadow: 0 0 0 14px rgba(174, 187, 163, 0);
+    box-shadow: 0 0 0 14px rgba(113, 132, 214, 0);
   }
 }
 

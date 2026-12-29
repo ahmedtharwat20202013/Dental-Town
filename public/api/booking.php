@@ -7,8 +7,11 @@ header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: DENY');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 
-$clinicCode = 'THARWAT01';
+$clinicCode = 'DTOWN01';
 $apiBase = 'https://api.drcreative.net/api/public/clinics/' . $clinicCode;
+$allowedDoctorIds = ['3', '7', '25', '28', '29', '30', '31', '32', '33', '34', '35', '37', '41'];
+$allowedBranchIds = ['3'];
+$allowedServiceIds = ['436', '420', '359'];
 
 function jsonResponse(int $status, array $payload): void {
     http_response_code($status);
@@ -77,7 +80,7 @@ if ($method === 'GET' && $route === 'context') {
         $clinic = is_array($raw['clinic'] ?? null) ? $raw['clinic'] : [];
         $context = [
             'clinic' => [
-                'name' => $clinic['name'] ?? 'Dr Mohamed Tharwat',
+                'name' => $clinic['name'] ?? 'Dental Town',
                 'clinic_code' => $clinic['clinic_code'] ?? $clinicCode,
                 'specialty' => $clinic['specialty'] ?? 'dental',
                 'timezone' => $clinic['timezone'] ?? 'Africa/Cairo',
@@ -111,7 +114,7 @@ if ($method === 'GET' && $route === 'availability') {
     if ($doctorId === '' || $date === '') {
         jsonResponse(400, ['message' => 'يرجى اختيار الطبيب والتاريخ.']);
     }
-    if (!in_array($doctorId, ['2'], true) || ($branchId !== '' && !in_array($branchId, ['2'], true)) || ($serviceId !== '' && !in_array($serviceId, ['3'], true))) {
+    if (!in_array($doctorId, $allowedDoctorIds, true) || ($branchId !== '' && !in_array($branchId, $allowedBranchIds, true)) || ($serviceId !== '' && !in_array($serviceId, $allowedServiceIds, true))) {
         jsonResponse(400, ['message' => 'يرجى اختيار طبيب وفرع وخدمة صالحة.']);
     }
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
@@ -158,7 +161,7 @@ if ($method === 'POST' && $route === 'request') {
 
     if (strlen($name) < 3 || strlen($name) > 120) jsonResponse(400, ['message' => 'يرجى إدخال الاسم بالكامل (3 أحرف على الأقل).']);
     if ($phone === '') jsonResponse(400, ['message' => 'يرجى إدخال رقم هاتف مصري صحيح.']);
-    if (!in_array((string) $doctorId, ['2'], true) || ($branchId !== null && !in_array((string) $branchId, ['2'], true)) || ($serviceId !== null && !in_array((string) $serviceId, ['3'], true))) {
+    if (!in_array((string) $doctorId, $allowedDoctorIds, true) || ($branchId !== null && !in_array((string) $branchId, $allowedBranchIds, true)) || ($serviceId !== null && !in_array((string) $serviceId, $allowedServiceIds, true))) {
         jsonResponse(400, ['message' => 'يرجى اختيار طبيب وفرع وخدمة صالحة.']);
     }
     if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || !preg_match('/^\d{2}:\d{2}$/', $time)) {

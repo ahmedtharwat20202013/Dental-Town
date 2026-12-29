@@ -7,6 +7,7 @@ import {
 } from '../data/clinicData';
 import { CLINIC_IMAGES } from '../data/imageManifest';
 import { AnimatedCounter } from './AnimatedCounter';
+import { DoctorWordmark } from './DoctorWordmark';
 
 export function AboutDoctor() {
   const { lang } = useApp();
@@ -23,15 +24,15 @@ export function AboutDoctor() {
           <div className="lg:col-span-5 lg:order-1">
             <div className="relative mx-auto max-w-md lg:mx-0">
               <figure className="group relative overflow-hidden">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] bg-surface-subtle shadow-[0_18px_45px_-20px_rgba(0,0,0,0.72)]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] border border-line bg-gradient-to-b from-[#101426] via-[#101426]/60 to-[#000000] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.72)]">
                   <img
                     src={CLINIC_IMAGES.doctorPortrait}
                     alt={
                       lang === 'ar'
-                        ? 'د. محمد ثروت عمارة - أخصائي زراعة وتجميل وجراحة الفم والأسنان'
-                        : 'Dr. Mohamed Tharwat Emara — Dental Implantology, Cosmetic and Oral Surgery Specialist'
+                        ? 'د. أيمن السيد - عيادة دنتال تاون'
+                        : 'Dr. Ayman Elsayed — Dental Town Clinic'
                     }
-                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
+                    className="h-full w-full object-contain object-bottom pt-4 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                     loading="lazy"
                   />
                 </div>
@@ -49,10 +50,10 @@ export function AboutDoctor() {
             <p className="mt-5 text-sm font-extrabold text-brand">
               {lang === 'ar' ? 'دكتور' : 'Dr.'}
             </p>
-            <img
-              src={CLINIC_IMAGES.doctorWordmark}
-              alt={CLINIC_INFO.doctorTitle[lang]}
-              className="mt-2 h-24 w-auto max-w-[470px] object-contain object-start mix-blend-screen sm:h-28"
+            <DoctorWordmark
+              lang={lang}
+              imgClassName="mt-2 h-24 w-auto max-w-[470px] object-contain object-start mix-blend-screen sm:h-28"
+              textClassName="mt-1.5 block text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl"
             />
 
             <p className="mt-2 text-sm font-semibold text-brand sm:text-base">
@@ -60,7 +61,7 @@ export function AboutDoctor() {
             </p>
 
             <div className="mt-5 inline-flex items-center gap-3 border-s-2 border-accent ps-4 py-1">
-              <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
+              <AnimatedCounter value="5" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
               <span className="text-xs font-extrabold leading-tight text-ink">
                 {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
               </span>

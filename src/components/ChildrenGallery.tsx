@@ -130,7 +130,7 @@ export function ChildrenGallery({ standalone = false }: { standalone?: boolean }
             <button
               type="button"
               onClick={() => navigateTo('children')}
-              className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-brand/35 bg-brand px-6 text-sm font-extrabold text-[#111313] transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-mint hover:bg-brand-mint"
+              className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full border border-brand/35 bg-brand px-6 text-sm font-extrabold text-[#000000] transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-mint hover:bg-brand-mint"
             >
               {lang === 'ar' ? 'جميع صور الأطفال' : 'All Children Photos'}
             </button>
@@ -143,7 +143,7 @@ export function ChildrenGallery({ standalone = false }: { standalone?: boolean }
           role="dialog"
           aria-modal="true"
           aria-label={activeImage.alt[lang]}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#111313]/94 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#000000]/94 p-4 backdrop-blur-md"
           onClick={() => setActiveImageIndex(null)}
         >
           <button

@@ -28,8 +28,8 @@ export function ChildrenPage() {
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
               {lang === 'ar'
-                ? 'مجموعة لحظات رعاية أطفال الهادئة داخل عيادة د. محمد ثروت عمارة.'
-                : 'A collection of calm pediatric care moments at Dr. Mohamed Tharwat Dental Care.'}
+                ? 'مجموعة لحظات رعاية أطفال الهادئة داخل عيادة دنتال تاون - د. أيمن السيد.'
+                : 'A collection of calm pediatric care moments at Dental Town — Dr. Ayman Elsayed.'}
             </p>
           </div>
         </div>

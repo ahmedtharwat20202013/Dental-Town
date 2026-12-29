@@ -1,24 +1,25 @@
 import { useApp } from '../context/AppContext';
 import { CLINIC_IMAGES } from '../data/imageManifest';
+import { DoctorWordmark } from './DoctorWordmark';
 
 export function AboutPage() {
   const { lang } = useApp();
 
   const doctorBio = {
     ar: {
-      name: 'دكتور محمد ثروت عمارة',
+      name: 'دكتور أيمن السيد',
       title: 'طبيب أسنان – خبرة واهتمام بابتسامتك',
       paragraphs: [
-        'يؤمن د. محمد ثروت عمارة بأن العناية بالأسنان لا تقتصر على العلاج فقط، بل تبدأ بالاهتمام براحة المريض وفهم احتياجاته وتقديم الرعاية المناسبة له.',
+        'يؤمن د. أيمن السيد بأن العناية بالأسنان لا تقتصر على العلاج فقط، بل تبدأ بالاهتمام براحة المريض وفهم احتياجاته وتقديم الرعاية المناسبة له.',
         'يحرص على توفير تجربة علاجية تجمع بين الدقة الطبية والاهتمام بأدق التفاصيل، مع التركيز على راحة المريض ومساعدته في الوصول إلى ابتسامة صحية وجميلة، في بيئة طبية مريحة واحترافية.',
         'ابتسامتك تستحق عناية خاصة.',
       ],
     },
     en: {
-      name: 'Dr. Mohamed Tharwat Emara',
+      name: 'Dr. Ayman Elsayed',
       title: 'Dentist – Dedicated to Your Smile',
       paragraphs: [
-        'Dr. Mohamed Tharwat Emara believes that dental care goes beyond treatment. It begins with understanding each patient\'s needs, ensuring their comfort, and providing personalized care.',
+        'Dr. Ayman Elsayed believes that dental care goes beyond treatment. It begins with understanding each patient\'s needs, ensuring their comfort, and providing personalized care.',
         'He is committed to delivering a professional dental experience built on clinical precision, attention to detail, and a patient-centered approach, helping every patient achieve a healthier and more confident smile in a welcoming and comfortable environment.',
         'Your smile deserves exceptional care.',
       ],
@@ -52,13 +53,13 @@ export function AboutPage() {
   const mv = missionVision[lang];
 
   return (
-    <div className="bg-[#111313] text-[#F2F0E8]">
+    <div className="bg-transparent text-[#F7F8FC]">
       {/* Hero Section */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-0 pb-0 sm:pb-0 lg:pb-0">
         <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] aspect-video md:h-[clamp(450px,65vh,850px)]">
           <img
             src={CLINIC_IMAGES.banners[0]}
-            alt={lang === 'ar' ? 'عيادة د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Dental Clinic'}
+            alt={lang === 'ar' ? 'عيادة دنتال تاون - د. أيمن السيد' : 'Dental Town — Dr. Ayman Elsayed'}
             className="h-full w-full object-cover brightness-[0.82] contrast-[1.06] saturate-[0.78]"
             style={{ objectPosition: 'center 0%' }}
           />
@@ -66,22 +67,22 @@ export function AboutPage() {
           {/* Subtle dark vignette to blend the banner into the dark site theme */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/55 via-transparent to-[#111313]/25"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/55 via-transparent to-[#000000]/25"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#111313]/20"
+            className="pointer-events-none absolute inset-0 bg-[#000000]/20"
           />
 
           {/* Bottom cutout notch - LTR: left, RTL: right */}
           <div
-            className={`absolute bottom-0 ${lang === 'ar' ? 'right-0 rounded-tl-[1.5rem] sm:rounded-tl-[2rem]' : 'left-0 rounded-tr-[1.5rem] sm:rounded-tr-[2rem]'} bg-[#111313] pb-3 px-5 pt-4 sm:pb-4 sm:px-6 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
+            className={`absolute bottom-0 ${lang === 'ar' ? 'right-0 rounded-tl-[1.5rem] sm:rounded-tl-[2rem]' : 'left-0 rounded-tr-[1.5rem] sm:rounded-tr-[2rem]'} bg-[#000000] pb-3 px-5 pt-4 sm:pb-4 sm:px-6 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
           >
             {/* Smooth concave corner above the notch */}
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className={`pointer-events-none absolute -top-5 ${lang === 'ar' ? 'right-0' : 'left-0'} h-5 w-5 fill-[#111313] ${lang === 'ar' ? '' : '-rotate-90'}`}
+              className={`pointer-events-none absolute -top-5 ${lang === 'ar' ? 'right-0' : 'left-0'} h-5 w-5 fill-[#000000] ${lang === 'ar' ? '' : '-rotate-90'}`}
             >
               <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
             </svg>
@@ -89,12 +90,12 @@ export function AboutPage() {
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#111313]`}
+              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#000000]`}
             >
               <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
             </svg>
 
-            <h1 className={`text-3xl font-extrabold leading-none text-[#AEBBA3] sm:text-4xl lg:text-[2.85rem] ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
+            <h1 className={`text-3xl font-extrabold leading-none text-[#7184D6] sm:text-4xl lg:text-[2.85rem] ${lang === 'ar' ? 'text-right' : 'text-left'}`}>
               {lang === 'ar' ? 'من نحن' : 'About Us'}
             </h1>
           </div>
@@ -106,16 +107,16 @@ export function AboutPage() {
         <div className="grid items-center gap-8 sm:grid-cols-2">
           {/* Image - ALWAYS on the right (order-2) */}
           <div
-            className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] order-2"
+            className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] border border-[#232C5B] bg-gradient-to-b from-[#101426] via-[#101426]/60 to-[#000000] order-2"
           >
             <img
-              src="/images/about-doctor-placeholder.webp"
-              alt={lang === 'ar' ? 'د. محمد ثروت عمارة' : 'Dr. Mohamed Tharwat Emara'}
-              className="block w-full h-auto"
+              src={CLINIC_IMAGES.doctorPortrait}
+              alt={lang === 'ar' ? 'د. أيمن السيد' : 'Dr. Ayman Elsayed'}
+              className="block h-full w-full object-contain object-bottom pt-4"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/60 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/60 via-transparent to-transparent"
             />
           </div>
 
@@ -123,36 +124,36 @@ export function AboutPage() {
           <div
             className={`flex flex-col justify-center gap-6 ${lang === 'ar' ? 'text-right' : 'text-left'} order-1`}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7184D6]">
               {lang === 'ar' ? 'تعرف على الطبيب' : 'Meet the Doctor'}
             </p>
-            <h2 className={`font-semibold leading-[1.15] tracking-tight text-[#F2F0E8] ${lang === 'ar' ? 'w-full' : 'text-3xl sm:text-4xl lg:text-5xl'}`}>
+            <h2 className={`font-semibold leading-[1.15] tracking-tight text-[#F7F8FC] ${lang === 'ar' ? 'w-full' : 'text-3xl sm:text-4xl lg:text-5xl'}`}>
               {lang === 'ar' ? (
                 <>
-                  <span className="sr-only">دكتور محمد ثروت عمارة</span>
+                  <span className="sr-only">دكتور أيمن السيد</span>
                   <span className="mx-auto inline-flex w-fit max-w-full flex-col items-center lg:mx-0">
-                    <span className="relative z-10 text-[2.15rem] font-bold leading-none tracking-wide text-[#AEBBA3] sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.45rem]">
+                    <span className="relative z-10 text-[2.15rem] font-bold leading-none tracking-wide text-[#7184D6] sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.45rem]">
                       دكتور
                     </span>
-                    <img
-                      src={CLINIC_IMAGES.doctorWordmark}
-                      alt="محمد ثروت عمارة"
-                      className="mt-2 h-auto w-[320px] max-w-full object-contain sm:mt-2.5 sm:w-[420px] lg:w-[500px] xl:w-[560px]"
+                    <DoctorWordmark
+                      lang={lang}
+                      imgClassName="mt-2 h-auto w-[320px] max-w-full object-contain sm:mt-2.5 sm:w-[420px] lg:w-[500px] xl:w-[560px]"
+                      textClassName="mt-2 block text-[2.4rem] font-extrabold leading-[1.1] tracking-tight text-[#F7F8FC] sm:mt-2.5 sm:text-[3.2rem] lg:text-[3.75rem]"
                     />
                   </span>
                 </>
               ) : (
                 <>
                   <span className="block whitespace-nowrap text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
-                    Dr. Mohamed Tharwat
+                    Dr. Ayman Elsayed
                   </span>
                 </>
               )}
             </h2>
-            <p className="text-base font-medium text-[#F2F0E8]/80 sm:text-lg">
+            <p className="text-base font-medium text-[#F7F8FC]/80 sm:text-lg">
               {bio.title}
             </p>
-            <div className="space-y-5 text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">
+            <div className="space-y-5 text-[#F7F8FC]/70 leading-[1.85] sm:text-lg">
               {bio.paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -166,7 +167,7 @@ export function AboutPage() {
         <div className="grid gap-8 sm:grid-cols-2 items-center">
           {/* Single Image - Both RTL & LTR: left (order-1) */}
           <div
-            className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#171B19] order-1"
+            className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#101426] order-1"
           >
             <img
               src="/images/mission-vision-placeholder.webp"
@@ -175,7 +176,7 @@ export function AboutPage() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111313]/60 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/60 via-transparent to-transparent"
             />
           </div>
 
@@ -185,23 +186,23 @@ export function AboutPage() {
           >
             {/* Vision */}
             <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7184D6]">
                 {lang === 'ar' ? 'رؤية' : 'Vision'}
               </p>
-              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F2F0E8] sm:text-3xl">{mv.vision.heading}</h3>
-              <p className="text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">{mv.vision.text}</p>
+              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F7F8FC] sm:text-3xl">{mv.vision.heading}</h3>
+              <p className="text-[#F7F8FC]/70 leading-[1.85] sm:text-lg">{mv.vision.text}</p>
             </div>
 
             {/* Divider */}
-            <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#AEBBA3]/60 to-transparent" />
+            <div className="w-24 h-px bg-gradient-to-r from-transparent via-[#7184D6]/60 to-transparent" />
 
             {/* Mission */}
             <div className="space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#AEBBA3]">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7184D6]">
                 {lang === 'ar' ? 'رسالة' : 'Mission'}
               </p>
-              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F2F0E8] sm:text-3xl">{mv.mission.heading}</h3>
-              <p className="text-[#F2F0E8]/70 leading-[1.85] sm:text-lg">{mv.mission.text}</p>
+              <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F7F8FC] sm:text-3xl">{mv.mission.heading}</h3>
+              <p className="text-[#F7F8FC]/70 leading-[1.85] sm:text-lg">{mv.mission.text}</p>
             </div>
           </div>
         </div>

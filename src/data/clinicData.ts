@@ -90,16 +90,16 @@ export interface NavLinkItem {
 
 export const CLINIC_INFO = {
   clinicName: {
-    ar: 'عيادة د. محمد ثروت عمارة',
-    en: 'Dr. Mohamed Tharwat Dental Care',
+    ar: 'عيادة دنتال تاون - د. أيمن السيد',
+    en: 'Dental Town — Dr. Ayman Elsayed',
   },
   shortName: {
-    ar: 'د. محمد ثروت عمارة',
-    en: 'Dr. Mohamed Tharwat',
+    ar: 'د. أيمن السيد',
+    en: 'Dr. Ayman Elsayed',
   },
   doctorTitle: {
-    ar: 'د. محمد ثروت عمارة',
-    en: 'Dr. Mohamed Tharwat Emara',
+    ar: 'د. أيمن السيد',
+    en: 'Dr. Ayman Elsayed',
   },
   specialty: {
     ar: 'زراعة وتجميل وجراحة الفم والأسنان',
@@ -114,52 +114,60 @@ export const CLINIC_INFO = {
     en: 'Precision Dental Care Crafted for a Confident, Natural Smile',
   },
   heroSubheadline: {
-    ar: 'نجمع بين الخبرة الإكلينيكية الدقيقة وأحدث أجهزة التشخيص وزراعة وتجميل الأسنان في بيئة طبية هادئة ومعقمة بالكامل في بهبيت الحجارة.',
-    en: 'Combining clinical precision, digital implantology, and gentle cosmetic dentistry inside a calm, hospital-grade sterilized clinic in Behbeit El-Hegara.',
+    ar: 'نجمع بين الخبرة الإكلينيكية الدقيقة وأحدث أجهزة التشخيص وزراعة وتجميل الأسنان في بيئة طبية هادئة ومعقمة بالكامل في العاشر من رمضان – سما مول.',
+    en: 'Combining clinical precision, digital implantology, and gentle cosmetic dentistry inside a calm, hospital-grade sterilized clinic in 10th of Ramadan — Sama Mall.',
   },
   doctorBio: {
-    ar: 'د. محمد ثروت عمارة طبيب وجراح فم وأسنان متخصص في زراعة الأسنان الفورية، وتجميل الابتسامة الرقمي، وجراحات الفم الدقيقة. يعتمد في علاجه على التشخيص الشامل وخطط العلاج المخصصة لكل مريض لضمان نتائج طبيعية تدوم طويلًا بأقل قدر من الألم.',
-    en: 'Dr. Mohamed Tharwat Emara specializes in digital dental implantology, aesthetic smile design, and minimally invasive oral surgery. His practice centers on thorough diagnostics and tailored treatment plans that deliver natural, long-lasting results with maximum patient comfort.',
+    ar: 'د. أيمن السيد طبيب وجراح فم وأسنان متخصص في زراعة الأسنان الفورية، وتجميل الابتسامة الرقمي، وجراحات الفم الدقيقة. يعتمد في علاجه على التشخيص الشامل وخطط العلاج المخصصة لكل مريض لضمان نتائج طبيعية تدوم طويلًا بأقل قدر من الألم.',
+    en: 'Dr. Ayman Elsayed specializes in digital dental implantology, aesthetic smile design, and minimally invasive oral surgery. His practice centers on thorough diagnostics and tailored treatment plans that deliver natural, long-lasting results with maximum patient comfort.',
   },
   clinicPhilosophy: {
     ar: 'نؤمن بأن زيارة طبيب الأسنان يجب أن تكون تجربة مطمئنة وشفافة؛ نبدأ بالاستماع الجيد وشرح خطة العلاج بوضوح، ونطبق بروتوكولات تعقيم صارمة في كل خطوة.',
     en: 'We believe every dental visit should feel calm and transparent—starting with attentive listening, clear treatment explanations, and strict autoclave sterilization at every step.',
   },
   address: {
-    ar: 'بهبيت الحجارة - أمام مسجد عبدالمنعم رياض، الغربية',
-    en: 'Behbeit El-Hegara, in front of Abdel Moneim Riad Mosque, Gharbia, Egypt',
+    ar: 'العاشر من رمضان – الأردنية – سما مول، أمام البنك العربي الأفريقي',
+    en: '10th of Ramadan — El-Ordonia — Sama Mall, in front of Arab African International Bank',
   },
   shortLocation: {
-    ar: 'بهبيت الحجارة، الغربية',
-    en: 'Behbeit El-Hegara, Gharbia',
+    ar: 'العاشر من رمضان – سما مول',
+    en: '10th of Ramadan — Sama Mall',
   },
-  mobileDisplay: '01283446803',
-  mobileHref: 'tel:+201283446803',
-  landlineDisplay: '0402888121',
-  landlineHref: 'tel:+2040288121',
-  whatsappNumber: '201283446803',
-  whatsappUrl: 'https://wa.me/201283446803',
-  bookingSystemUrl: 'https://my.drcreative.net/book/THARWAT01',
-  bookingEmbedUrl: 'https://my.drcreative.net/embed/book/THARWAT01',
-  facebookUrl: 'https://www.facebook.com/Dr.M.Tharwat97',
-  instagramUrl: 'https://www.instagram.com/drmohamedtharwat1',
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Dr+Mohamed+Tharwat+%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%AD%D9%85%D8%AF+%D8%AB%D8%B1%D9%88%D8%AA+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+%D8%A8%D9%87%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%B1%D8%A9',
+  mobileDisplay: '01101114848',
+  mobileHref: 'tel:+201101114848',
+  landlineDisplay: '01551099285',
+  landlineHref: 'tel:+201551099285',
+  thirdPhoneDisplay: '01064360364',
+  thirdPhoneHref: 'tel:+201064360364',
+  phones: [
+    { display: '01101114848', href: 'tel:+201101114848' },
+    { display: '01551099285', href: 'tel:+201551099285' },
+    { display: '01064360364', href: 'tel:+201064360364' },
+  ],
+  email: 'office@dentalcare.com',
+  emailHref: 'mailto:office@dentalcare.com',
+  whatsappNumber: '201551099285',
+  whatsappUrl: 'https://api.whatsapp.com/send?phone=201551099285',
+  bookingSystemUrl: 'https://my.drcreative.net/embed/book/DTOWN01',
+  bookingEmbedUrl: 'https://my.drcreative.net/embed/book/DTOWN01',
+  facebookUrl: 'https://www.facebook.com/dentaltown10th',
+  facebookKidsUrl: 'https://www.facebook.com/profile.php?id=61564783023755',
+  instagramUrl: 'https://www.instagram.com/dentaltown10th',
+  googleMapsUrl: 'https://maps.app.goo.gl/CM3u1zfYUTxnodcM8',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Dr+Mohamed+Tharwat+%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%AD%D9%85%D8%AF+%D8%AB%D8%B1%D9%88%D8%AA+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+%D8%A8%D9%87%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%B1%D8%A9&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  googleReviewsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Dr+Mohamed+Tharwat+%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%AD%D9%85%D8%AF+%D8%AB%D8%B1%D9%88%D8%AA+%D8%B9%D9%85%D8%A7%D8%B1%D8%A9+%D8%A8%D9%87%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%B1%D8%A9',
+    'https://maps.google.com/maps?q=Sama+Mall+%D8%B3%D9%85%D8%A7+%D9%85%D9%88%D9%84+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  googleReviewsUrl: 'https://maps.app.goo.gl/CM3u1zfYUTxnodcM8',
   workingHours: {
-    ar: 'السبت – الخميس: 4:00 عصرًا – 11:00 مساءً، والجمعة إجازة',
-    en: 'Sat – Thu: 4:00 PM – 11:00 PM · Closed Friday',
+    ar: 'السبت إلى الخميس: من 3:00 عصرًا حتى 10:00 مساءً، والجمعة لاستقبال حالات الطوارئ فقط',
+    en: 'Sat – Thu: 3:00 PM – 10:00 PM · Friday: Emergencies Only',
   },
   workingHoursShort: {
-    ar: 'السبت – الخميس | 4:00 م – 11:00 م',
-    en: 'Sat – Thu | 4:00 PM – 11:00 PM',
+    ar: 'السبت – الخميس | 3:00 م – 10:00 م',
+    en: 'Sat – Thu | 3:00 PM – 10:00 PM',
   },
   closedDayLabel: {
-    ar: 'الجمعة: إجازة أسبوعية',
-    en: 'Friday: Closed',
+    ar: 'الجمعة: لاستقبال حالات الطوارئ فقط',
+    en: 'Friday: Emergencies Only',
   },
   /** JS Date.getDay() index for Friday */
   closedDayIndex: 5,
@@ -175,7 +183,7 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
   { id: 'about', href: '/about', label: { ar: 'من نحن', en: 'About Us' } },
   { id: 'services', href: '#services', label: { ar: 'الخدمات', en: 'Services' } },
   { id: 'children-gallery', href: '#children-gallery', label: { ar: 'معرض الأطفال', en: 'Children Gallery' } },
-  { id: 'before-after', href: '#before-after', label: { ar: 'قبل وبعد', en: 'Results' } },
+  { id: 'before-after', href: '#before-after', label: { ar: 'حالات', en: 'Cases' } },
   { id: 'reviews', href: '#reviews', label: { ar: 'التقييمات', en: 'Reviews' } },
   { id: 'faq', href: '#faq', label: { ar: 'الأسئلة الشائعة', en: 'FAQ' } },
   { id: 'booking', href: '#booking', label: { ar: 'احجز الآن', en: 'Book Now' } },
@@ -352,6 +360,8 @@ export const SERVICES: readonly ServiceItem[] = [
 ];
 
 export const BOOKING_SLOTS: readonly BookingSlot[] = [
+  { value: '15:00', label: { ar: '3:00 م', en: '3:00 PM' } },
+  { value: '15:30', label: { ar: '3:30 م', en: '3:30 PM' } },
   { value: '16:00', label: { ar: '4:00 م', en: '4:00 PM' } },
   { value: '16:30', label: { ar: '4:30 م', en: '4:30 PM' } },
   { value: '17:00', label: { ar: '5:00 م', en: '5:00 PM' } },
@@ -364,8 +374,6 @@ export const BOOKING_SLOTS: readonly BookingSlot[] = [
   { value: '20:30', label: { ar: '8:30 م', en: '8:30 PM' } },
   { value: '21:00', label: { ar: '9:00 م', en: '9:00 PM' } },
   { value: '21:30', label: { ar: '9:30 م', en: '9:30 PM' } },
-  { value: '22:00', label: { ar: '10:00 م', en: '10:00 PM' } },
-  { value: '22:30', label: { ar: '10:30 م', en: '10:30 PM' } },
 ];
 
 export const DOCTOR_CREDENTIALS: readonly DoctorCredential[] = [
@@ -470,8 +478,8 @@ export const REVIEWS: readonly PatientReview[] = [
     date: { ar: 'منذ شهرين', en: '2 months ago' },
     treatment: { ar: 'تبييض وتجميل الأسنان', en: 'Whitening & Cosmetics' },
     text: {
-      ar: 'عملت تبييض وتجميل للأسنان الأمامية والنتيجة طبيعية جدًا ومشرقة بدون أي حساسية. شكرًا د. محمد على الاهتمام بالتفاصيل.',
-      en: 'Had laser whitening and front-tooth cosmetic work done—the result looks completely natural and bright with no sensitivity. Thank you Dr. Mohamed for the attention to detail.',
+      ar: 'عملت تبييض وتجميل للأسنان الأمامية والنتيجة طبيعية جدًا ومشرقة بدون أي حساسية. شكرًا د. أيمن على الاهتمام بالتفاصيل.',
+      en: 'Had laser whitening and front-tooth cosmetic work done—the result looks completely natural and bright with no sensitivity. Thank you Dr. Ayman for the attention to detail.',
     },
     verified: true,
   },
@@ -482,8 +490,8 @@ export const REVIEWS: readonly PatientReview[] = [
     date: { ar: 'منذ 3 أشهر', en: '3 months ago' },
     treatment: { ar: 'زراعة الأسنان', en: 'Dental Implants' },
     text: {
-      ar: 'كنت قلقان جدًا من زراعة الأسنان، لكن د. محمد طمّني وشرح كل خطوة، والعملية تمت بسلاسة تامة والنتيجة ممتازة بفضل الله.',
-      en: 'I was quite anxious about getting a dental implant, but Dr. Mohamed walked me through every step calmly. The procedure went smoothly and the outcome is excellent.',
+      ar: 'كنت قلقان جدًا من زراعة الأسنان، لكن د. أيمن طمّني وشرح كل خطوة، والعملية تمت بسلاسة تامة والنتيجة ممتازة بفضل الله.',
+      en: 'I was quite anxious about getting a dental implant, but Dr. Ayman walked me through every step calmly. The procedure went smoothly and the outcome is excellent.',
     },
     verified: true,
   },
@@ -641,8 +649,8 @@ export const FAQS: readonly FaqItem[] = [
       en: 'How do I book an appointment, and what are the clinic working hours?',
     },
     answer: {
-      ar: 'يمكنك الحجز مباشرة من خلال نموذج الحجز بالموقع واختيار الخدمة والوقت المناسب ثم تأكيده عبر واتساب، أو الاتصال على 01283446803. مواعيد العمل من السبت إلى الخميس من 4:00 عصرًا حتى 11:00 مساءً، والجمعة إجازة.',
-      en: 'You can book directly through the website form and confirm via WhatsApp, or call 01283446803. Clinic hours are Saturday to Thursday, 4:00 PM to 11:00 PM (closed on Fridays).',
+      ar: 'يمكنك الحجز مباشرة من خلال نموذج الحجز بالموقع واختيار الخدمة والوقت المناسب ثم تأكيده عبر واتساب (01551099285)، أو الاتصال على 01101114848. مواعيد العمل من السبت إلى الخميس من 3:00 عصرًا حتى 10:00 مساءً، والجمعة لاستقبال حالات الطوارئ فقط.',
+      en: 'You can book directly through the website form and confirm via WhatsApp (01551099285), or call 01101114848. Clinic hours are Saturday to Thursday, 3:00 PM to 10:00 PM (Friday for emergencies only).',
     },
   },
   {

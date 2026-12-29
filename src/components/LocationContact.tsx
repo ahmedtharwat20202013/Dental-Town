@@ -4,7 +4,6 @@ import {
   MapPin,
   Navigation,
   Phone,
-  PhoneCall,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
@@ -19,12 +18,12 @@ export function LocationContact() {
       en: 'Location & Contact',
     },
     title: {
-      ar: 'نرحب بك في عيادة د. محمد ثروت عمارة',
-      en: 'Visit Dr. Mohamed Tharwat Dental Care',
+      ar: 'نرحب بك في عيادة دنتال تاون - د. أيمن السيد',
+      en: 'Visit Dental Town — Dr. Ayman Elsayed',
     },
     subtitle: {
-      ar: 'موقعنا سهل الوصول في قلب بهبيت الحجارة مع مواعيد مسائية مرنة تناسب جدولك.',
-      en: 'Conveniently located in Behbeit El-Hegara with flexible evening hours tailored to your schedule.',
+      ar: 'موقعنا سهل الوصول في قلب العاشر من رمضان – الأردنية – سما مول مع مواعيد مسائية مرنة تناسب جدولك.',
+      en: 'Conveniently located in 10th of Ramadan — El-Ordonia — Sama Mall with flexible evening hours tailored to your schedule.',
     },
     addressLabel: {
       ar: 'العنوان',
@@ -34,17 +33,13 @@ export function LocationContact() {
       ar: 'مواعيد العمل',
       en: 'Working Hours',
     },
-    mobileLabel: {
-      ar: 'الهاتف المحمول',
-      en: 'Mobile Phone',
-    },
-    landlineLabel: {
-      ar: 'التليفون الأرضي',
-      en: 'Clinic Landline',
+    phonesLabel: {
+      ar: 'أرقام الهاتف',
+      en: 'Phone Numbers',
     },
     whatsappCta: {
-      ar: 'تواصل عبر واتساب',
-      en: 'Message on WhatsApp',
+      ar: 'واتساب (Dental Town Kids)',
+      en: 'WhatsApp (Dental Town Kids)',
     },
     directionsCta: {
       ar: 'الاتجاهات على الخريطة',
@@ -55,8 +50,8 @@ export function LocationContact() {
       en: 'Follow Us',
     },
     mapTitle: {
-      ar: 'خريطة موقع عيادة د. محمد ثروت عمارة في بهبيت الحجارة',
-      en: 'Google Map location for Dr. Mohamed Tharwat Dental Clinic in Behbeit El-Hegara',
+      ar: 'خريطة موقع عيادة دنتال تاون - د. أيمن السيد في سما مول العاشر من رمضان',
+      en: 'Google Map location for Dental Town — Dr. Ayman Elsayed in Sama Mall, 10th of Ramadan',
     },
   };
 
@@ -126,52 +121,32 @@ export function LocationContact() {
               </div>
 
               {/* Clickable Phones */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3 pt-1">
-                <a
-                  href={CLINIC_INFO.mobileHref}
-                  className="group flex items-center gap-3 p-3.5 rounded-2xl bg-surface-subtle border border-line hover:border-brand/50 transition-colors duration-150 ease-out"
-                >
-                  <span
-                    className="w-9 h-9 rounded-xl bg-surface-elevated text-brand flex items-center justify-center shrink-0 shadow-2xs"
-                    aria-hidden="true"
-                  >
-                    <Phone className="w-4 h-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs text-ink-muted">
-                      {copy.mobileLabel[lang]}
-                    </span>
-                    <span
-                      dir="ltr"
-                      className="block font-bold text-sm text-ink group-hover:text-brand tabular-nums-data transition-colors"
+              <div className="space-y-2.5 pt-1">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                  {copy.phonesLabel[lang]}
+                </p>
+                <div className="grid grid-cols-1 gap-2.5">
+                  {CLINIC_INFO.phones.map((phoneItem) => (
+                    <a
+                      key={phoneItem.display}
+                      href={phoneItem.href}
+                      className="group flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-surface-subtle border border-line hover:border-brand/50 transition-colors duration-150 ease-out"
                     >
-                      {CLINIC_INFO.mobileDisplay}
-                    </span>
-                  </span>
-                </a>
-
-                <a
-                  href={CLINIC_INFO.landlineHref}
-                  className="group flex items-center gap-3 p-3.5 rounded-2xl bg-surface-subtle border border-line hover:border-brand/50 transition-colors duration-150 ease-out"
-                >
-                  <span
-                    className="w-9 h-9 rounded-xl bg-surface-elevated text-brand flex items-center justify-center shrink-0 shadow-2xs"
-                    aria-hidden="true"
-                  >
-                    <PhoneCall className="w-4 h-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs text-ink-muted">
-                      {copy.landlineLabel[lang]}
-                    </span>
-                    <span
-                      dir="ltr"
-                      className="block font-bold text-sm text-ink group-hover:text-brand tabular-nums-data transition-colors"
-                    >
-                      {CLINIC_INFO.landlineDisplay}
-                    </span>
-                  </span>
-                </a>
+                      <span
+                        className="w-9 h-9 rounded-xl bg-surface-elevated text-brand flex items-center justify-center shrink-0 shadow-2xs"
+                        aria-hidden="true"
+                      >
+                        <Phone className="w-4 h-4" />
+                      </span>
+                      <span
+                        dir="ltr"
+                        className="font-bold text-base text-ink group-hover:text-brand tabular-nums-data tracking-wide whitespace-nowrap transition-colors"
+                      >
+                        {phoneItem.display}
+                      </span>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -199,23 +174,38 @@ export function LocationContact() {
                 </a>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-xs font-medium text-ink-muted">
                   {copy.followUs[lang]}
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={CLINIC_INFO.facebookUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={
                       lang === 'ar'
-                        ? 'صفحة العيادة على فيسبوك'
-                        : 'Clinic Facebook Page'
+                        ? 'صفحة العيادة الرئيسية على فيسبوك'
+                        : 'Clinic Main Facebook Page'
                     }
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-subtle border border-line text-xs font-semibold text-ink-secondary hover:text-brand hover:border-brand/50 transition-colors duration-150 ease-out"
                   >
                     <span>Facebook</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={CLINIC_INFO.facebookKidsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={
+                      lang === 'ar'
+                        ? 'صفحة Dental Town Kids على فيسبوك'
+                        : 'Dental Town Kids Facebook Page'
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-subtle border border-line text-xs font-semibold text-ink-secondary hover:text-brand hover:border-brand/50 transition-colors duration-150 ease-out"
+                  >
+                    <span>FB Kids</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
 

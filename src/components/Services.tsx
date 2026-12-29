@@ -116,7 +116,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-[#111313] pt-16 pb-10 sm:pt-20 sm:pb-12"
+      className="bg-transparent pt-16 pb-10 sm:pt-20 sm:pb-12"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
         setIsPaused(false);
@@ -129,14 +129,14 @@ export function Services() {
         {/* Split Header: Right Title/Subtitle + Left Circular Prev/Next Arrows */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="text-start">
-            <p className="text-sm font-medium text-[#C9CEC5] sm:text-base">
+            <p className="text-sm font-medium text-[#A1A7BB] sm:text-base">
               {lang === 'ar'
                 ? 'إتقان يُصنع مع كل ابتسامة'
                 : 'Precision crafted in every smile'}
             </p>
             <h2
               id="services-heading"
-              className="mt-2 text-4xl font-extrabold tracking-tight text-[#AEBBA3] sm:text-5xl"
+              className="mt-2 text-4xl font-extrabold tracking-tight text-[#7184D6] sm:text-5xl"
             >
               {lang === 'ar' ? 'خدماتنا' : 'Our Services'}
             </h2>
@@ -148,7 +148,7 @@ export function Services() {
               type="button"
               onClick={() => scrollByOneCard('prev')}
               aria-label={lang === 'ar' ? 'الخدمة السابقة' : 'Previous service'}
-              className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#303936] bg-[#171B19] text-[#F2F0E8] transition-colors duration-200 hover:border-[#AEBBA3] hover:bg-[#AEBBA3] hover:text-[#111313]"
+              className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#232C5B] bg-[#101426] text-[#F7F8FC] transition-colors duration-200 hover:border-[#7184D6] hover:bg-[#7184D6] hover:text-[#000000]"
             >
               {isRtl ? (
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function Services() {
               type="button"
               onClick={() => scrollByOneCard('next')}
               aria-label={lang === 'ar' ? 'الخدمة التالية' : 'Next service'}
-              className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#303936] bg-[#171B19] text-[#F2F0E8] transition-colors duration-200 hover:border-[#AEBBA3] hover:bg-[#AEBBA3] hover:text-[#111313]"
+              className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#232C5B] bg-[#101426] text-[#F7F8FC] transition-colors duration-200 hover:border-[#7184D6] hover:bg-[#7184D6] hover:text-[#000000]"
             >
               {isRtl ? (
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function Services() {
                   }
                 }}
                 aria-label={`${service.title[lang]} — ${lang === 'ar' ? 'اضغط للحجز أو اسحب للتقليب' : 'Click to book or drag to browse'}`}
-                className="group relative flex aspect-[4/5] min-h-[430px] w-[84%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-[#303936] bg-[#171B19] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#AEBBA3]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AEBBA3] sm:w-[calc(50%-12px)] sm:p-8 lg:min-h-[520px] lg:w-[calc(33.333%-16px)]"
+                className="group relative flex aspect-[4/5] min-h-[430px] w-[84%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-[#232C5B] bg-[#101426] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#7184D6]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6] sm:w-[calc(50%-12px)] sm:p-8 lg:min-h-[520px] lg:w-[calc(33.333%-16px)]"
               >
                 {/* Full-Bleed Background Visual */}
                 <img
@@ -216,29 +216,29 @@ export function Services() {
                 {/* Top & Bottom Dark Studio Vignette for Crisp Typography */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111313]/88 via-[#171B19]/45 to-[#111313]/94 transition-opacity duration-500 group-hover:opacity-95"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#000000]/88 via-[#101426]/45 to-[#000000]/94 transition-opacity duration-500 group-hover:opacity-95"
                 />
 
                 {/* Hover Overlay Deepening */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[#303936]/0 transition-colors duration-500 group-hover:bg-[#303936]/45"
+                  className="pointer-events-none absolute inset-0 bg-[#232C5B]/0 transition-colors duration-500 group-hover:bg-[#232C5B]/45"
                 />
 
                 {/* Top Title */}
                 <div className="relative z-10 text-center">
-                  <h3 className="text-xl font-extrabold leading-tight text-[#F2F0E8] transition-colors duration-200 group-hover:text-[#AEBBA3] sm:text-2xl">
+                  <h3 className="text-xl font-extrabold leading-tight text-[#F7F8FC] transition-colors duration-200 group-hover:text-[#7184D6] sm:text-2xl">
                     {service.title[lang]}
                   </h3>
                 </div>
 
                 {/* Bottom Always-Visible Description + Subtle Book Cue */}
                 <div className="relative z-10 mt-auto pt-8 text-center">
-                  <p className="mx-auto max-w-[19rem] text-sm font-medium leading-[1.75] text-[#F2F0E8]/90">
+                  <p className="mx-auto max-w-[19rem] text-sm font-medium leading-[1.75] text-[#F7F8FC]/90">
                     {service.shortDesc[lang]}
                   </p>
 
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#AEBBA3] opacity-85 transition-opacity duration-200 group-hover:opacity-100">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#7184D6] opacity-85 transition-opacity duration-200 group-hover:opacity-100">
                     <span>
                       {lang === 'ar' ? 'احجز هذه الخدمة' : 'Book This Service'}
                     </span>
@@ -261,10 +261,10 @@ export function Services() {
               e.preventDefault();
               navigateTo('services');
             }}
-            className="group inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-full bg-[#AEBBA3] py-2 ps-6 pe-2 text-sm font-bold text-[#111313] transition-colors duration-200 hover:bg-[#9DAA9D]"
+            className="group inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-full bg-[#7184D6] py-2 ps-6 pe-2 text-sm font-bold text-[#000000] transition-colors duration-200 hover:bg-[#AAB6E8]"
           >
             <span>{lang === 'ar' ? 'جميع الخدمات' : 'All Services'}</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111313] text-[#AEBBA3] transition-transform duration-200 group-hover:scale-105">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#000000] text-[#7184D6] transition-transform duration-200 group-hover:scale-105">
               <CornerArrow className="h-4 w-4" aria-hidden="true" />
             </span>
           </a>

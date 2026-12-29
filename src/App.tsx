@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AboutDoctor } from './components/AboutDoctor';
 import { BeforeAfter } from './components/BeforeAfter';
 import { BookingSection } from './components/BookingSection';
+import { CasesPage } from './components/CasesPage';
 import { ChildrenGallery } from './components/ChildrenGallery';
 import { ChildrenPage } from './components/ChildrenPage';
 import { AboutPage } from './components/AboutPage';
@@ -30,7 +31,7 @@ function ClinicPage() {
 
   return (
     <div
-      className={`min-h-screen bg-surface text-ink ${siteRevealed ? 'site-revealed' : ''}`}
+      className={`min-h-screen bg-transparent text-ink ${siteRevealed ? 'site-revealed' : ''}`}
     >
       <a
         href="#main-content"
@@ -46,6 +47,8 @@ function ClinicPage() {
           <ServicesPage />
         ) : page === 'children' ? (
           <ChildrenPage />
+        ) : page === 'cases' ? (
+          <CasesPage />
         ) : page === 'about' ? (
           <AboutPage />
         ) : (
@@ -76,6 +79,7 @@ export function App() {
         <Route path="/" element={<ClinicPage />} />
         <Route path="/services" element={<ClinicPage />} />
         <Route path="/children" element={<ClinicPage />} />
+        <Route path="/cases" element={<ClinicPage />} />
         <Route path="/about" element={<ClinicPage />} />
         <Route path="/booking" element={<Navigate to="/#booking" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
