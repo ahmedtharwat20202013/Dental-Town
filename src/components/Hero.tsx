@@ -87,14 +87,14 @@ export function Hero() {
         <div
           className={`hidden lg:block absolute inset-0 ${
             isRtl
-              ? 'bg-gradient-to-l from-[#000000]/94 via-[#000000]/74 to-[#000000]/30'
-              : 'bg-gradient-to-r from-[#000000]/94 via-[#000000]/74 to-[#000000]/30'
+              ? 'bg-gradient-to-l from-[#000000]/94 via-[#000000]/65 to-transparent'
+              : 'bg-gradient-to-r from-[#000000]/94 via-[#000000]/65 to-transparent'
           }`}
         />
 
         {/* Soft Top & Bottom Edge Grounding into Navbar & Bottom Rail */}
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#000000]/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#000000]/50 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#000000]/25 to-transparent" />
       </div>
 
       {/* Editorial Asymmetric Grid */}

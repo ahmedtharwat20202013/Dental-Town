@@ -1,6 +1,7 @@
 node_modules
 dist
 dist-ssr
+hostinger-deploy.zip
 *.local
 .DS_Store
 .env

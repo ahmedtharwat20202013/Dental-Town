@@ -16,7 +16,7 @@ export const CLINIC_IMAGES = {
   signature: '/images/Signature.png',
   doctorWordmark: '',
   doctorCalligraphy: '/images/name-wordmark.png',
-  hero: '/images/hero-clinic.webp',
+  hero: '/images/room.jpeg',
   doctorCutout: '/images/drayman.png',
   doctorPortrait: '/images/drayman.png',
   smileBefore: '/images/cases/1before.png',
@@ -30,9 +30,9 @@ export const CLINIC_IMAGES = {
     orthoAfter: '/images/cases/1after.png',
   },
   banners: [
-    '/images/cover.webp',
-    '/images/cover.webp',
-    '/images/cover.webp',
+    '/images/room.jpeg',
+    '/images/room.jpeg',
+    '/images/room.jpeg',
   ],
   services: {
     diagnostics:

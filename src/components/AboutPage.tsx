@@ -170,7 +170,7 @@ export function AboutPage() {
             className="relative w-full overflow-hidden rounded-[1.5rem] bg-[#101426] order-1"
           >
             <img
-              src="/images/mission-vision-placeholder.webp"
+              src="/images/room.jpeg"
               alt={`${mv.vision.heading} & ${mv.mission.heading}`}
               className="block w-full h-auto"
             />

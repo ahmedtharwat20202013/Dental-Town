@@ -377,20 +377,20 @@
 .reveal-d4 { transition-delay: 340ms; }
 .reveal-d5 { transition-delay: 440ms; }
 
-/* Seamless Studio Portrait Compositing (Subtle Bottom Feather) */
+/* Seamless Studio Portrait Compositing (Minimal Bottom Feather) */
 .hero-portrait-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 88%,
-    rgba(0, 0, 0, 0.72) 95%,
+    #000 95%,
+    rgba(0, 0, 0, 0.85) 98%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 88%,
-    rgba(0, 0, 0, 0.72) 95%,
+    #000 95%,
+    rgba(0, 0, 0, 0.85) 98%,
     transparent 100%
   );
 }
@@ -400,23 +400,23 @@
     -webkit-mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 88%,
-      rgba(0, 0, 0, 0.7) 96%,
+      #000 95%,
+      rgba(0, 0, 0, 0.85) 98%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to bottom,
       #000 0%,
-      #000 88%,
-      rgba(0, 0, 0, 0.7) 96%,
+      #000 95%,
+      rgba(0, 0, 0, 0.85) 98%,
       transparent 100%
     );
   }
 }
 
 .hero-portrait-grade {
-  filter: brightness(0.95) contrast(1.03) saturate(0.98)
-    drop-shadow(0 28px 36px rgba(11, 19, 34, 0.6));
+  filter: brightness(1) contrast(1.02) saturate(1)
+    drop-shadow(0 28px 36px rgba(11, 19, 34, 0.55));
 }
 
 /* Dual Counter-Rotating Green Perimeter Lines for Hero Primary CTA */
