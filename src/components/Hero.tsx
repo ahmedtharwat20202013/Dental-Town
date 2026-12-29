@@ -230,32 +230,33 @@ export function Hero() {
           </div>
 
           {/* Seamless Blended Original Doctor Portrait Over Visible Dental Clinic Backdrop */}
+          {/* Seamless Blended Original Doctor Portrait Over Visible Dental Clinic Backdrop */}
           <div className="reveal-up reveal-d2 order-1 relative lg:order-2 lg:col-span-6">
-            <div className="relative mx-auto w-full max-w-[600px] sm:max-w-[680px] lg:max-w-none">
-             {/* Layer 1: Wide Deep Indigo Studio Halo */}
-<div
-  aria-hidden="true"
-  className="pointer-events-none absolute -inset-x-16 -top-12 -bottom-4 z-0"
-  style={{
-    background:
-      'radial-gradient(ellipse 68% 68% at 50% 45%, rgba(48, 60, 128, 0.56) 0%, rgba(34, 42, 92, 0.30) 42%, transparent 76%)',
-    filter: 'blur(68px)',
-  }}
-/>
+            <div className="relative mx-auto w-full max-w-[660px] sm:max-w-[740px] lg:max-w-none">
+              {/* Layer 1: Wide Deep Indigo Studio Halo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-20 -top-16 -bottom-4 z-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 68% 68% at 50% 45%, rgba(48, 60, 128, 0.56) 0%, rgba(34, 42, 92, 0.30) 42%, transparent 76%)',
+                  filter: 'blur(68px)',
+                }}
+              />
 
-{/* Layer 2: Soft Luminous Periwinkle Core behind Neck & Shoulders */}
-<div
-  aria-hidden="true"
-  className="pointer-events-none absolute -inset-x-6 top-6 bottom-6 z-0"
-  style={{
-    background:
-      'radial-gradient(ellipse 46% 48% at 50% 44%, rgba(125, 145, 230, 0.32) 0%, rgba(88, 108, 198, 0.16) 44%, transparent 72%)',
-    filter: 'blur(48px)',
-  }}
-/>
+              {/* Layer 2: Soft Luminous Periwinkle Core behind Neck & Shoulders */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-8 top-4 bottom-6 z-0"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 46% 48% at 50% 44%, rgba(125, 145, 230, 0.32) 0%, rgba(88, 108, 198, 0.16) 44%, transparent 72%)',
+                  filter: 'blur(48px)',
+                }}
+              />
 
-              {/* Doctor Portrait — Balanced Framing on Mobile and Desktop */}
-              <div className="hero-portrait-mask relative z-10 flex h-[360px] w-full items-end justify-center overflow-hidden sm:h-[440px] lg:h-[calc(100svh-8.5rem)] lg:min-h-[600px] lg:max-h-[760px]">
+              {/* Doctor Portrait — Balanced Framing */}
+              <div className="hero-portrait-mask relative z-10 flex h-[390px] w-full items-end justify-center overflow-hidden sm:h-[470px] lg:h-[calc(100svh-7rem)] lg:min-h-[630px] lg:max-h-[790px]">
                 <img
                   src={CLINIC_IMAGES.doctorCutout}
                   alt={
@@ -266,6 +267,7 @@ export function Hero() {
                   fetchPriority="high"
                   className="hero-portrait-grade h-full w-auto max-w-full object-contain object-bottom"
                 />
+              
               </div>
             </div>
           </div>
