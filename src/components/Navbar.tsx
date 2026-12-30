@@ -64,7 +64,7 @@ export function Navbar() {
   useEffect(() => {
     if (page !== 'home') return;
 
-    const sectionIds = ['hero', 'about', 'services', 'children-gallery', 'before-after', 'reviews', 'faq'];
+    const sectionIds = ['hero', 'about', 'general-anesthesia', 'before-after', 'reviews', 'faq'];
     let frameId = 0;
     const updateActiveSection = () => {
       frameId = 0;
@@ -176,9 +176,9 @@ export function Navbar() {
       return;
     }
 
-    if (itemId === 'children-gallery') {
+    if (itemId === 'general-anesthesia') {
       e.preventDefault();
-      navigateTo('children');
+      navigateTo('anesthesia');
       return;
     }
 
@@ -195,10 +195,10 @@ export function Navbar() {
   };
 
   const currentActiveId =
-    page === 'children'
-      ? 'children-gallery'
-      : page === 'cases'
-        ? 'before-after'
+    page === 'cases'
+      ? 'before-after'
+      : page === 'anesthesia'
+        ? 'general-anesthesia'
         : page === 'services'
           ? 'services'
           : page === 'about'
@@ -356,7 +356,8 @@ export function Navbar() {
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
                     className={`relative flex min-h-12 items-center justify-between px-3 text-[15px] font-semibold transition-colors duration-150 ${
-                      (page === 'children' && item.id === 'children-gallery') ||
+                      (page === 'cases' && item.id === 'before-after') ||
+                      (page === 'anesthesia' && item.id === 'general-anesthesia') ||
                       (page === 'services' && item.id === 'services') ||
                       (page === 'about' && item.id === 'about') ||
                       (page === 'home' && activeSection === item.id)

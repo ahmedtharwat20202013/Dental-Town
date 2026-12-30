@@ -1,14 +1,16 @@
 ﻿export type ServiceId =
-  | 'diagnostics'
-  | 'cosmetic'
-  | 'pediatric'
-  | 'jaw-implants'
-  | 'whitening'
-  | 'orthodontics'
+  | 'maxillofacial-surgery'
+  | 'fixed-removable-prosthetics'
+  | 'pediatric-dentistry'
   | 'dental-implants'
-  | 'fixed-prosthetics'
-  | 'oral-surgery'
-  | 'conservative';
+  | 'conservative-dentistry'
+  | 'orthodontics'
+  | 'teeth-cleaning'
+  | 'cosmetic-dentistry'
+  | 'full-jaw-implants'
+  | 'kids-dental-care'
+  | 'veneers'
+  | 'xray-diagnostics';
 
 export const CLINIC_IMAGES = {
   logo: '/images/LOGO Dental 1.png',
@@ -19,6 +21,7 @@ export const CLINIC_IMAGES = {
   hero: '/images/room.jpeg',
   doctorCutout: '/images/drayman.png',
   doctorPortrait: '/images/drayman.png',
+  aboutDoctor: '/images/dray.jpg',
   smileBefore: '/images/cases/1before.png',
   smileAfter: '/images/cases/1after.png',
   cases: {
@@ -35,40 +38,34 @@ export const CLINIC_IMAGES = {
     '/images/room.jpeg',
   ],
   services: {
-    diagnostics:
-      '/images/original/website-service-1784631968102-f91c1e78e4e3ceab51b08e6296d2e7d0.jpg',
-    cosmetic:
-      '/images/original/website-service-1784632004606-dentist-doing-oral-examination-patient-with-equipment-promote-safety-h.jpg',
-    pediatric:
-      '/images/original/website-service-1784632056637-dentist-examining-girl-s-teeth_392895-159127-320x213.jpg',
-    jawImplants:
-      '/images/original/website-service-1784632083107-shutterstock_142427935.jpg',
-    whitening:
-      '/images/original/website-service-1784632110047-shutterstock_77455267.jpg',
-    orthodontics:
-      '/images/original/website-service-1784632119651-shutterstock_124314160.jpg',
-    dentalImplants:
-      '/images/original/website-service-1784632170616-shutterstock_156787064.jpg',
-    fixedProsthetics:
-      '/images/original/website-service-1784632180064-shutterstock_227481766.jpg',
-    oralSurgery:
-      '/images/original/website-service-1784632214204-shutterstock_192351722.jpg',
-    conservative:
-      '/images/original/website-service-1784632358155-handsome-happy-young-man-sitting-medical-dentist-center-looking-camera.jpg',
+    maxillofacialSurgery: '/images/original/01-maxillofacial-surgery.webp',
+    fixedRemovableProsthetics: '/images/original/02-fixed-removable-prosthetics.webp',
+    pediatricDentistry: '/images/original/03-pediatric-dentistry.webp',
+    dentalImplants: '/images/original/04-dental-implants.webp',
+    conservativeDentistry: '/images/original/05-conservative-dentistry.webp',
+    orthodontics: '/images/original/06-orthodontics.webp',
+    teethCleaning: '/images/original/07-teeth-cleaning.webp',
+    cosmeticDentistry: '/images/original/08-cosmetic-dentistry.webp',
+    fullJawImplants: '/images/original/09-full-jaw-implants.webp',
+    kidsDentalCare: '/images/original/10-kids-dental-care.webp',
+    veneers: '/images/original/11-veneers.webp',
+    xrayDiagnostics: '/images/original/12-xray-diagnostics.webp',
   },
 } as const;
 
 export const SERVICE_IMAGE_MAP: Record<ServiceId, string> = {
-  diagnostics: CLINIC_IMAGES.services.diagnostics,
-  cosmetic: CLINIC_IMAGES.services.cosmetic,
-  pediatric: CLINIC_IMAGES.services.pediatric,
-  'jaw-implants': CLINIC_IMAGES.services.jawImplants,
-  whitening: CLINIC_IMAGES.services.whitening,
-  orthodontics: CLINIC_IMAGES.services.orthodontics,
+  'maxillofacial-surgery': CLINIC_IMAGES.services.maxillofacialSurgery,
+  'fixed-removable-prosthetics': CLINIC_IMAGES.services.fixedRemovableProsthetics,
+  'pediatric-dentistry': CLINIC_IMAGES.services.pediatricDentistry,
   'dental-implants': CLINIC_IMAGES.services.dentalImplants,
-  'fixed-prosthetics': CLINIC_IMAGES.services.fixedProsthetics,
-  'oral-surgery': CLINIC_IMAGES.services.oralSurgery,
-  conservative: CLINIC_IMAGES.services.conservative,
+  'conservative-dentistry': CLINIC_IMAGES.services.conservativeDentistry,
+  orthodontics: CLINIC_IMAGES.services.orthodontics,
+  'teeth-cleaning': CLINIC_IMAGES.services.teethCleaning,
+  'cosmetic-dentistry': CLINIC_IMAGES.services.cosmeticDentistry,
+  'full-jaw-implants': CLINIC_IMAGES.services.fullJawImplants,
+  'kids-dental-care': CLINIC_IMAGES.services.kidsDentalCare,
+  veneers: CLINIC_IMAGES.services.veneers,
+  'xray-diagnostics': CLINIC_IMAGES.services.xrayDiagnostics,
 };
 
 export function getServiceImage(serviceId: string): string {

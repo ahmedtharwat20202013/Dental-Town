@@ -483,7 +483,13 @@ function DarkTimePicker({
   );
 }
 
-export function BookingSection() {
+export function BookingSection({
+  heading,
+  showDoctorCard = false,
+}: {
+  heading?: { ar: string; en: string };
+  showDoctorCard?: boolean;
+} = {}) {
   const { lang, selectedServiceId, setSelectedServiceId } = useApp();
   const isAr = lang === 'ar';
 
@@ -528,10 +534,22 @@ export function BookingSection() {
   }, [lang]);
 
   useEffect(() => {
+    if (selectedServiceId === 'general-anesthesia') {
+      if (context?.services.length) {
+        const match = context.services.find((s) =>
+          /تخدير|anesthesia/i.test(`${s.name_ar ?? ''} ${s.name}`)
+        );
+        if (match) setServiceId(match.id);
+      }
+      if (!notes.trim()) {
+        setNotes(lang === 'ar' ? 'استشارة التخدير الكلي' : 'General Anesthesia Consultation');
+      }
+      return;
+    }
     if (selectedSiteService && !notes.trim()) {
       setNotes(selectedSiteService.title[lang]);
     }
-  }, [selectedSiteService, lang, notes]);
+  }, [selectedServiceId, selectedSiteService, context, lang, notes]);
 
   const loadContext = useCallback(async () => {
     setContextLoading(true);
@@ -757,16 +775,22 @@ export function BookingSection() {
       aria-labelledby="booking-heading"
       className="scroll-mt-24 border-y border-[#F7F8FC]/10 bg-[#101426]/45 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto px-4 sm:px-6 lg:px-8 ${
+          showDoctorCard ? 'max-w-6xl' : 'max-w-3xl'
+        }`}
+      >
         {/* Heading harmonized with site typography and palette */}
         <div className="mb-10 text-center sm:mb-12">
           <h2
             id="booking-heading"
             className="mx-auto max-w-xl text-2xl font-bold leading-snug tracking-tight text-[#F7F8FC] sm:text-4xl sm:leading-[1.3]"
           >
-            {isAr
-              ? 'لا يستغرق الأمر سوى بضع دقائق لحجز زيارتك أونلاين'
-              : 'It Only Takes a Minute to Book Your Visit Online'}
+            {heading
+              ? heading[lang]
+              : isAr
+                ? 'لا يستغرق الأمر سوى بضع دقائق لحجز زيارتك أونلاين'
+                : 'It Only Takes a Minute to Book Your Visit Online'}
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#A1A7BB]/85">
             {isAr
@@ -774,6 +798,35 @@ export function BookingSection() {
               : 'Choose an available time directly from Dr. Ayman Elsayed’s live schedule.'}
           </p>
         </div>
+
+        <div
+          className={
+            showDoctorCard
+              ? 'grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10'
+              : ''
+          }
+        >
+          {showDoctorCard && (
+            <div className="relative overflow-hidden rounded-3xl border border-[#232C5B]/80 bg-gradient-to-b from-[#232C5B]/60 via-[#101426] to-[#08090D] pt-8 shadow-[0_28px_70px_-34px_rgba(0,0,0,0.8)] sm:pt-10 lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-10 mx-auto h-64 w-64 rounded-full bg-[#7184D6]/20 blur-3xl"
+              />
+              <img
+                src="/images/drayman.png"
+                alt={
+                  isAr
+                    ? 'د. أيمن السيد - عيادة دنتال تاون'
+                    : 'Dr. Ayman Elsayed — Dental Town'
+                }
+                loading="lazy"
+                decoding="async"
+                className="relative z-10 mx-auto block h-auto w-full max-w-[380px] object-contain object-bottom"
+              />
+            </div>
+          )}
+
+          <div className={showDoctorCard ? 'lg:col-span-7' : ''}>
 
         {/* Context Loading */}
         {contextLoading && (
@@ -1125,6 +1178,8 @@ export function BookingSection() {
             {isAr ? 'فتح صفحة الحجز المستقلة' : 'Open standalone page'}
           </a>
         </p>
+          </div>
+        </div>
       </div>
     </section>
   );

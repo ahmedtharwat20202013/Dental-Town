@@ -6,8 +6,6 @@ import { useApp } from '../context/AppContext';
 
 const HOMEPAGE_FEATURED_IDS = [12, 24]; // الحالتين المعروضتين في الرئيسية
 
-type CaseFilter = 'all' | 'face' | 'smile';
-
 interface ResolvedCase {
   id: number;
   beforeSrc: string;
@@ -643,7 +641,6 @@ function CaseBlocks({ blocks, lang, isRtl }: CaseBlocksProps) {
 
 export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
   const { lang, isRtl, navigateTo } = useApp();
-  const [filter, setFilter] = useState<CaseFilter>('all');
   const ForwardArrow = isRtl ? ArrowLeft : ArrowRight;
 
   const featuredCases = useMemo(
@@ -654,23 +651,7 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
     []
   );
 
-  const hasFaces = EMBEDDED_CASES.some((c) => c.isPortrait);
-  const hasSmiles = EMBEDDED_CASES.some((c) => !c.isPortrait);
-  const showFilters = standalone && hasFaces && hasSmiles;
-
-  const visibleCases = useMemo(() => {
-    if (filter === 'face') return EMBEDDED_CASES.filter((c) => c.isPortrait);
-    if (filter === 'smile') return EMBEDDED_CASES.filter((c) => !c.isPortrait);
-    return EMBEDDED_CASES;
-  }, [filter]);
-
-  const blocks = useMemo(() => buildBlocks(visibleCases), [visibleCases]);
-
-  const filterOptions: { id: CaseFilter; label: string }[] = [
-    { id: 'all', label: lang === 'ar' ? 'الكل' : 'All' },
-    { id: 'face', label: lang === 'ar' ? 'الوجه كامل' : 'Full Face' },
-    { id: 'smile', label: lang === 'ar' ? 'الابتسامة' : 'Smile' },
-  ];
+  const blocks = useMemo(() => buildBlocks(EMBEDDED_CASES), []);
 
   /* ===== الشكل الجديد للصفحة الرئيسية فقط (عمود نص + حالتين فوق بعض) ===== */
   if (!standalone) {
@@ -769,33 +750,6 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
               'See How Dental Expertise Makes a Life-Changing Difference'
             )}
           </h2>
-
-          {showFilters && (
-            <div
-              role="group"
-              aria-label={lang === 'ar' ? 'تصفية الحالات' : 'Filter cases'}
-              className="mt-5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#232C5B]/80 bg-[#0B0E1A] p-1"
-            >
-              {filterOptions.map((option) => {
-                const isActive = filter === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => setFilter(option.id)}
-                    className={`cursor-pointer rounded-full px-4 py-1 text-xs font-medium transition-colors duration-200 sm:text-sm ${
-                      isActive
-                        ? 'bg-[#7184D6] text-[#08090D]'
-                        : 'text-[#C6CEE6] hover:text-white'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         <CaseBlocks blocks={blocks} lang={lang} isRtl={isRtl} />

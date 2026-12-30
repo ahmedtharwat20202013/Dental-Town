@@ -24,15 +24,15 @@ export function AboutDoctor() {
           <div className="lg:col-span-5 lg:order-1">
             <div className="relative mx-auto max-w-md lg:mx-0">
               <figure className="group relative overflow-hidden">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] border border-line bg-gradient-to-b from-[#101426] via-[#101426]/60 to-[#000000] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.72)]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.25rem] border border-line bg-[#08090D] shadow-[0_18px_45px_-20px_rgba(0,0,0,0.72)]">
                   <img
-                    src={CLINIC_IMAGES.doctorPortrait}
+                    src={CLINIC_IMAGES.aboutDoctor}
                     alt={
                       lang === 'ar'
                         ? 'د. أيمن السيد - عيادة دنتال تاون'
                         : 'Dr. Ayman Elsayed — Dental Town Clinic'
                     }
-                    className="h-full w-full object-contain object-bottom pt-4 transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                     loading="lazy"
                   />
                 </div>

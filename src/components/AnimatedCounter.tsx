@@ -24,16 +24,18 @@ export function AnimatedCounter({ value, duration = 2000, className = '' }: Anim
     let startTimestamp: number | null = null;
     let animationFrame: number;
 
+    const effectiveDuration = Math.min(duration, 1200);
+
     const step = (timestamp: number) => {
       if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      
-      // Ease-out cubic for smooth finish
-      const easeProgress = 1 - Math.pow(1 - progress, 3);
-      const current = easeProgress * targetNumber;
-      
+      const progress = Math.min((timestamp - startTimestamp) / effectiveDuration, 1);
+
+      // Gentle ease-out quadratic so numbers land crisply without stalling on target - 1
+      const easeProgress = 1 - Math.pow(1 - progress, 2);
+      const current = progress >= 1 ? targetNumber : easeProgress * targetNumber;
+
       setDisplayValue(current);
-      
+
       if (progress < 1) {
         animationFrame = requestAnimationFrame(step);
       }
@@ -60,7 +62,7 @@ export function AnimatedCounter({ value, duration = 2000, className = '' }: Anim
 
   const formatNumber = (num: number) => {
     if (isFloat) return num.toFixed(1);
-    return Math.floor(num).toLocaleString();
+    return Math.round(num).toLocaleString();
   };
 
   return (

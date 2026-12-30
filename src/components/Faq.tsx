@@ -1,35 +1,42 @@
 import { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { FAQS } from '../data/clinicData';
+import { FAQS, type FaqItem, type LocalizedText } from '../data/clinicData';
 
-export function Faq() {
+interface FaqProps {
+  id?: string;
+  items?: readonly FaqItem[];
+  title?: LocalizedText;
+  subtitle?: LocalizedText;
+}
+
+export function Faq({ id = 'faq', items = FAQS, title, subtitle }: FaqProps = {}) {
   const { lang } = useApp();
-  const [openId, setOpenId] = useState<string | null>(FAQS[0]?.id ?? null);
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
   const copy = {
     badge: {
       ar: 'الأسئلة الشائعة',
       en: 'FAQ',
     },
-    title: {
+    title: title ?? {
       ar: 'إجابات واضحة لأكثر الأسئلة شيوعًا',
       en: 'Clear Answers to Common Questions',
     },
-    subtitle: {
+    subtitle: subtitle ?? {
       ar: 'كل ما تحتاج معرفته قبل زيارتك لعيادة دنتال تاون - د. أيمن السيد حول العلاج، التعقيم، والمواعيد.',
       en: 'Everything you need to know before your visit—from pain-free care and sterilization to booking hours.',
     },
   };
 
-  const handleToggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
+  const handleToggle = (itemId: string) => {
+    setOpenId((prev) => (prev === itemId ? null : itemId));
   };
 
   return (
     <section
-      id="faq"
-      aria-labelledby="faq-heading"
+      id={id}
+      aria-labelledby={`${id}-heading`}
       className="py-20 sm:py-24 bg-surface"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +47,7 @@ export function Faq() {
             <span>{copy.badge[lang]}</span>
           </div>
           <h2
-            id="faq-heading"
+            id={`${id}-heading`}
             className="text-3xl sm:text-4xl font-bold text-ink tracking-tight"
           >
             {copy.title[lang]}
@@ -52,10 +59,10 @@ export function Faq() {
 
         {/* Accordion List */}
         <div className="space-y-3">
-          {FAQS.map((item) => {
+          {items.map((item) => {
             const isOpen = openId === item.id;
-            const buttonId = `faq-trigger-${item.id}`;
-            const panelId = `faq-panel-${item.id}`;
+            const buttonId = `${id}-trigger-${item.id}`;
+            const panelId = `${id}-panel-${item.id}`;
 
             return (
               <div

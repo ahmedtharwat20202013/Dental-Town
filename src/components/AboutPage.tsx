@@ -3,7 +3,7 @@ import { CLINIC_IMAGES } from '../data/imageManifest';
 import { DoctorWordmark } from './DoctorWordmark';
 
 export function AboutPage() {
-  const { lang } = useApp();
+  const { lang, navigateTo } = useApp();
 
   const doctorBio = {
     ar: {
@@ -56,11 +56,11 @@ export function AboutPage() {
     <div className="bg-transparent text-[#F7F8FC]">
       {/* Hero Section */}
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-0 pb-0 sm:pb-0 lg:pb-0">
-        <div className="relative w-full overflow-hidden rounded-[1.5rem] sm:rounded-[1.75rem] lg:rounded-[2rem] aspect-video md:h-[clamp(450px,65vh,850px)]">
+        <div className="relative w-full overflow-hidden rounded-[1.25rem] bg-[#08090D] sm:h-[390px] sm:rounded-[1.75rem] md:h-[470px] lg:h-[550px] lg:rounded-[2rem]">
           <img
             src={CLINIC_IMAGES.banners[0]}
             alt={lang === 'ar' ? 'عيادة دنتال تاون - د. أيمن السيد' : 'Dental Town — Dr. Ayman Elsayed'}
-            className="h-full w-full object-cover brightness-[0.82] contrast-[1.06] saturate-[0.78]"
+            className="block h-auto w-full brightness-[0.82] contrast-[1.06] saturate-[0.78] sm:h-full sm:object-cover"
             style={{ objectPosition: 'center 0%' }}
           />
 
@@ -76,7 +76,7 @@ export function AboutPage() {
 
           {/* Bottom cutout notch - LTR: left, RTL: right */}
           <div
-            className={`absolute bottom-0 ${lang === 'ar' ? 'right-0 rounded-tl-[1.5rem] sm:rounded-tl-[2rem]' : 'left-0 rounded-tr-[1.5rem] sm:rounded-tr-[2rem]'} bg-[#000000] pb-3 px-5 pt-4 sm:pb-4 sm:px-6 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
+            className={`absolute bottom-0 ${lang === 'ar' ? 'right-0 rounded-tl-[1.25rem] sm:rounded-tl-[2rem]' : 'left-0 rounded-tr-[1.25rem] sm:rounded-tr-[2rem]'} bg-[#000000] px-5 pt-3.5 pb-2.5 sm:pb-4 sm:px-6 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
           >
             {/* Smooth concave corner above the notch */}
             <svg
@@ -203,6 +203,68 @@ export function AboutPage() {
               </p>
               <h3 className="text-2xl font-extrabold leading-[1.2] text-[#F7F8FC] sm:text-3xl">{mv.mission.heading}</h3>
               <p className="text-[#F7F8FC]/70 leading-[1.85] sm:text-lg">{mv.mission.text}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Medical Team Split Showcase */}
+      <section className="mx-auto w-full max-w-[1520px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24 border-t border-white/10">
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+          {/* Team Photo Card — Full original photo, zero cropping, no background gap */}
+          <div className="overflow-hidden rounded-[1.75rem] lg:col-span-8">
+            <img
+              src="/images/teem.jpeg"
+              alt={
+                lang === 'ar'
+                  ? 'الفريق الطبي لعيادة دنتال تاون - د. أيمن السيد'
+                  : 'Dental Town — Dr. Ayman Elsayed Medical Team'
+              }
+              loading="lazy"
+              className="block h-auto w-full"
+            />
+          </div>
+
+          {/* Subtle Gradient Brand Welcome Card */}
+          <div
+            className={`flex flex-col justify-center self-stretch rounded-[1.75rem] bg-gradient-to-br from-[#5263AB] via-[#46569A] to-[#394783] p-6 sm:p-7 lg:col-span-4 lg:p-8 ${
+              lang === 'ar' ? 'text-right' : 'text-left'
+            }`}
+          >
+            <p className="text-xs font-medium text-[#DCE2FA]/90 sm:text-sm">
+              {lang === 'ar' ? 'مرحبًا بكم في مركزنا' : 'Welcome to Our Center'}
+            </p>
+
+            <h3 className="mt-2.5 text-xl font-extrabold leading-[1.3] text-[#F7F8FC] sm:text-2xl lg:text-[1.65rem]">
+              {lang === 'ar' ? (
+                <>
+                  نهتم بابتسامتك كما
+                  <br />
+                  لو كانت ابتسامتنا
+                </>
+              ) : (
+                <>
+                  We Care for Your Smile
+                  <br />
+                  As If It Were Our Own
+                </>
+              )}
+            </h3>
+
+            <p className="mt-3.5 text-sm leading-[1.75] text-[#F7F8FC]/85">
+              {lang === 'ar'
+                ? 'فريقنا الطبي يتطلع دائمًا لخدمتك ورعاية ابتسامتك. نحن ندرك تمامًا العلاقة الوثيقة بين صحة الفم وصحتك العامة وثقتك بنفسك ومظهرك، لذلك نحرص على خلق بيئة ودية ومريحة لتشعر بالاطمئنان في كل زيارة.'
+                : 'Our medical team is dedicated to caring for your smile. We understand the close connection between oral health, overall wellbeing, and confidence—so we create a warm, reassuring environment at every visit.'}
+            </p>
+
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() => navigateTo('home', '#contact')}
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-white/45 px-6 py-2.5 text-sm font-semibold text-[#F7F8FC] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#08090D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
+              </button>
             </div>
           </div>
         </div>

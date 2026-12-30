@@ -1,7 +1,6 @@
 import {
   ArrowLeft,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { BookingSection } from './BookingSection';
@@ -12,66 +11,59 @@ import {
 import { getServiceImage } from '../data/imageManifest';
 
 export function ServicesPage() {
-  const { lang, isRtl, navigateTo, selectServiceAndBook } = useApp();
+  const { lang, isRtl, selectServiceAndBook } = useApp();
 
-  const BackArrow = isRtl ? ArrowRight : ArrowLeft;
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="bg-transparent">
-      {/* Page Hero Header */}
-      <section className="relative overflow-hidden border-b border-line bg-surface-subtle/50 pt-10 pb-14 sm:pt-14 sm:pb-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 end-0 h-72 w-72 rounded-full bg-[var(--accent)]/12 blur-3xl"
-        />
+    <div className="bg-[#000000]">
+      {/* Hero Banner (Matches AboutPage Cutout Notch Style) */}
+      <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-0 pb-0">
+        <div className="relative w-full overflow-hidden rounded-[1.25rem] bg-[#08090D] sm:h-[390px] sm:rounded-[1.75rem] md:h-[470px] lg:h-[550px] lg:rounded-[2rem]">
+          <img
+            src="/images/eeacc96c44.jpeg"
+            alt={lang === 'ar' ? 'خدمات عيادة دنتال تاون - د. أيمن السيد' : 'Services — Dental Town — Dr. Ayman Elsayed'}
+            className="block h-auto w-full brightness-[0.86] contrast-[1.04] sm:h-full sm:object-cover sm:object-[center_30%]"
+          />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Back to Home Breadcrumb */}
-          <div className="mb-6 flex items-center gap-2 text-xs font-bold text-ink-muted">
-            <button
-              type="button"
-              onClick={() => navigateTo('home')}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-brand transition-colors hover:bg-brand-soft"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/55 via-transparent to-[#000000]/20"
+          />
+
+          <div
+            className={`absolute bottom-0 ${
+              lang === 'ar'
+                ? 'right-0 rounded-tl-[1.25rem] sm:rounded-tl-[2rem]'
+                : 'left-0 rounded-tr-[1.25rem] sm:rounded-tr-[2rem]'
+            } min-w-[136px] bg-[#000000] px-6 pt-3.5 pb-2.5 text-center sm:min-w-[170px] sm:pb-4 sm:px-7 sm:pt-5 lg:pb-5 lg:px-8 lg:pt-6`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className={`pointer-events-none absolute -top-5 ${lang === 'ar' ? 'right-0' : 'left-0'} h-5 w-5 fill-[#000000] ${lang === 'ar' ? '' : '-rotate-90'}`}
             >
-              <BackArrow className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang === 'ar' ? 'العودة للرئيسية' : 'Back to Home'}</span>
-            </button>
-            <span aria-hidden="true">/</span>
-            <span className="text-ink">
-              {lang === 'ar' ? 'جميع الخدمات' : 'All Services'}
-            </span>
-          </div>
+              <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
+            </svg>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className={`pointer-events-none absolute bottom-0 ${lang === 'ar' ? '-left-5 rotate-90' : '-right-5'} h-5 w-5 fill-[#000000]`}
+            >
+              <path d="M0 0v24h24C10.745 24 0 13.255 0 0Z" />
+            </svg>
 
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-elevated px-3.5 py-1.5 text-xs font-bold text-[var(--success)] shadow-xs dark:text-[var(--accent)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {lang === 'ar'
-                  ? '10 تخصصات طبية وتجميلية متكاملة'
-                  : '10 Specialized Dental Treatments'}
-              </span>
-            </span>
-
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl">
-              {lang === 'ar'
-                ? 'جميع خدمات عيادة دنتال تاون - د. أيمن السيد'
-                : 'All Services at Dental Town — Dr. Ayman Elsayed'}
+            <h1 className="text-3xl font-extrabold leading-none text-[#7184D6] sm:text-4xl lg:text-[2.85rem]">
+              {lang === 'ar' ? 'الخدمات' : 'Services'}
             </h1>
-
-            <p className="mt-4 text-base leading-relaxed text-ink-secondary sm:text-lg">
-              {lang === 'ar'
-                ? 'تعرّف على كامل خدماتنا في زراعة وتجميل وتقويم وجراحة الأسنان بأحدث التقنيات الطبية، واحجز خدمتك مباشرة بنقرة واحدة.'
-                : 'Explore our full range of dental implants, aesthetics, orthodontics, prosthetics, and oral care—book any treatment directly with one click.'}
-            </p>
           </div>
         </div>
       </section>
 
       {/* Full Services Grid */}
-      <section className="py-14 sm:py-18">
+      <section className="py-10 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {SERVICES.map((service) => {
               const imageSrc = getServiceImage(service.imageKey);
 
@@ -88,7 +80,7 @@ export function ServicesPage() {
                     }
                   }}
                   aria-label={`${service.title[lang]} — ${lang === 'ar' ? 'احجز هذه الخدمة' : 'Book this service'}`}
-                  className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-3xl border border-[#232C5B] bg-[#101426] p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#7184D6]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6] sm:p-8"
+                  className="group relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl border border-[#232C5B] bg-[#101426] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[#7184D6]/70 hover:shadow-[0_22px_44px_-16px_rgba(0,0,0,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6] sm:aspect-[4/5] sm:rounded-3xl sm:p-8"
                 >
                   <img
                     src={imageSrc}
@@ -109,17 +101,17 @@ export function ServicesPage() {
                   />
 
                   <div className="relative z-10 text-center">
-                    <h2 className="text-xl font-extrabold leading-tight text-[#F7F8FC] transition-colors duration-200 group-hover:text-[#7184D6] sm:text-2xl">
+                    <h2 className="text-lg font-extrabold leading-tight text-[#F7F8FC] transition-colors duration-200 group-hover:text-[#7184D6] sm:text-2xl">
                       {service.title[lang]}
                     </h2>
                   </div>
 
-                  <div className="relative z-10 mt-auto pt-8 text-center">
-                    <p className="mx-auto max-w-[19rem] text-sm font-medium leading-[1.75] text-[#F7F8FC]/90">
+                  <div className="relative z-10 mt-auto pt-4 text-center sm:pt-8">
+                    <p className="mx-auto max-w-[19rem] text-xs font-medium leading-[1.7] text-[#F7F8FC]/90 sm:text-sm sm:leading-[1.75]">
                       {service.shortDesc[lang]}
                     </p>
 
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#7184D6] opacity-85 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#7184D6] opacity-85 transition-opacity duration-200 group-hover:opacity-100 sm:mt-4">
                       <span>
                         {lang === 'ar' ? 'احجز هذه الخدمة' : 'Book This Service'}
                       </span>
@@ -137,7 +129,13 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <BookingSection />
+      <BookingSection
+        showDoctorCard
+        heading={{
+          ar: 'احجز استشارتك أونلاين',
+          en: 'Book Your Consultation Online',
+        }}
+      />
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { VALID_SERVICE_IDS } from '../data/clinicData';
 
 export type Language = 'ar' | 'en';
-export type PageView = 'home' | 'services' | 'children' | 'about' | 'cases';
+export type PageView = 'home' | 'services' | 'about' | 'cases' | 'anesthesia';
 
 export interface AppContextValue {
   lang: Language;
@@ -43,9 +43,9 @@ function readPageFromLocation(): PageView {
   try {
     const path = window.location.pathname.replace(/\/+$/, '');
     if (path === '/services') return 'services';
-    if (path === '/children') return 'children';
     if (path === '/about') return 'about';
     if (path === '/cases') return 'cases';
+    if (path === '/anesthesia') return 'anesthesia';
   } catch {
     // Ignore location errors
   }
@@ -109,12 +109,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const targetUrl =
       nextPage === 'services'
         ? '/services'
-        : nextPage === 'children'
-          ? '/children'
-          : nextPage === 'about'
-            ? '/about'
-            : nextPage === 'cases'
-              ? '/cases'
+        : nextPage === 'about'
+          ? '/about'
+          : nextPage === 'cases'
+            ? '/cases'
+            : nextPage === 'anesthesia'
+              ? '/anesthesia'
               : `/${cleanHash}`;
 
     navigate(targetUrl);
@@ -122,9 +122,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     if (
       nextPage === 'services' ||
-      nextPage === 'children' ||
       nextPage === 'about' ||
       nextPage === 'cases' ||
+      nextPage === 'anesthesia' ||
       !cleanHash
     ) {
       window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -12,6 +12,21 @@ export function Footer() {
     e: MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
+    if (href === '/services') {
+      e.preventDefault();
+      navigateTo('services');
+      return;
+    }
+    if (href === '/about') {
+      e.preventDefault();
+      navigateTo('about');
+      return;
+    }
+    if (href === '/anesthesia') {
+      e.preventDefault();
+      navigateTo('anesthesia');
+      return;
+    }
     if (page !== 'home') {
       e.preventDefault();
       navigateTo('home', href);

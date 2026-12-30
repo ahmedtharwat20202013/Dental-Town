@@ -1,19 +1,10 @@
+import type { ServiceId } from './imageManifest';
+export type { ServiceId };
+
 export interface LocalizedText {
   ar: string;
   en: string;
 }
-
-export type ServiceId =
-  | 'diagnostics'
-  | 'cosmetic'
-  | 'pediatric'
-  | 'jaw-implants'
-  | 'whitening'
-  | 'orthodontics'
-  | 'dental-implants'
-  | 'fixed-prosthetics'
-  | 'oral-surgery'
-  | 'conservative';
 
 export type ServiceCategoryId =
   | 'all'
@@ -180,8 +171,8 @@ export const CLINIC_INFO = {
 export const NAV_LINKS: readonly NavLinkItem[] = [
   { id: 'hero', href: '#hero', label: { ar: 'الرئيسية', en: 'Home' } },
   { id: 'about', href: '/about', label: { ar: 'من نحن', en: 'About Us' } },
-  { id: 'services', href: '#services', label: { ar: 'الخدمات', en: 'Services' } },
-  { id: 'children-gallery', href: '#children-gallery', label: { ar: 'معرض الأطفال', en: 'Children Gallery' } },
+  { id: 'services', href: '/services', label: { ar: 'الخدمات', en: 'Services' } },
+  { id: 'general-anesthesia', href: '/anesthesia', label: { ar: 'التخدير الكلي', en: 'Anesthesia' } },
   { id: 'before-after', href: '#before-after', label: { ar: 'حالات', en: 'Cases' } },
   { id: 'reviews', href: '#reviews', label: { ar: 'التقييمات', en: 'Reviews' } },
   { id: 'faq', href: '#faq', label: { ar: 'الأسئلة الشائعة', en: 'FAQ' } },
@@ -197,6 +188,54 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
 
 export const SERVICES: readonly ServiceItem[] = [
   {
+    id: 'maxillofacial-surgery',
+    category: 'treatment-surgery',
+    title: {
+      ar: 'جراحة الوجه والفكين',
+      en: 'Maxillofacial Surgery',
+    },
+    shortDesc: {
+      ar: 'تشخيص دقيق وتدخل جراحي آمن لعلاج مشاكل الفكين والأسنان بأحدث التقنيات الطبية.',
+      en: 'Accurate diagnosis and safe surgical intervention to treat jaw and dental conditions using the latest medical techniques.',
+    },
+    duration: { ar: '45 – 60 دقيقة', en: '45–60 min' },
+    highlight: { ar: 'تدخل جراحي دقيق وآمن', en: 'Safe, precise surgical care' },
+    iconName: 'Stethoscope',
+    imageKey: 'maxillofacial-surgery',
+  },
+  {
+    id: 'fixed-removable-prosthetics',
+    category: 'cosmetic-implants',
+    title: {
+      ar: 'التركيبات الثابتة والمتحركة',
+      en: 'Fixed & Removable Prosthetics',
+    },
+    shortDesc: {
+      ar: 'استعادة وظيفة وشكل الأسنان بمواد عالية الجودة وتصميم دقيق يناسبك.',
+      en: 'Restoring tooth function and aesthetics with high-quality materials and a tailored, precise fit.',
+    },
+    duration: { ar: '45 دقيقة', en: '45 min' },
+    highlight: { ar: 'مواد عالية الجودة وتصميم دقيق', en: 'High-quality custom prosthetics' },
+    iconName: 'Crown',
+    imageKey: 'fixed-removable-prosthetics',
+  },
+  {
+    id: 'pediatric-dentistry',
+    category: 'pediatric-ortho',
+    title: {
+      ar: 'طب أسنان الأطفال',
+      en: 'Pediatric Dentistry',
+    },
+    shortDesc: {
+      ar: 'عناية خاصة بابتسامة طفلك في بيئة آمنة ومريحة تهتم بالصحة النفسية قبل العلاج.',
+      en: 'Specialized care for your child’s smile in a safe, comforting environment that prioritizes emotional comfort before treatment.',
+    },
+    duration: { ar: '30 دقيقة', en: '30 min' },
+    highlight: { ar: 'بيئة آمنة ومريحة للطفل', en: 'Calm, child-friendly environment' },
+    iconName: 'Baby',
+    imageKey: 'pediatric-dentistry',
+  },
+  {
     id: 'dental-implants',
     category: 'cosmetic-implants',
     title: {
@@ -204,29 +243,29 @@ export const SERVICES: readonly ServiceItem[] = [
       en: 'Dental Implants',
     },
     shortDesc: {
-      ar: 'تعويض الأسنان المفقودة بغرسات تيتانيوم معتمدة عالميًا وتيجان زيركون مطابقة للون الطبيعي دون برد للأسنان المجاورة.',
-      en: 'Permanent replacement of missing teeth using certified titanium implants and shade-matched zirconia crowns without touching adjacent teeth.',
+      ar: 'حل دائم لتعويض الأسنان المفقودة بأعلى نسب نجاح وشكل طبيعي يدوم.',
+      en: 'A permanent solution for missing teeth with top success rates and a natural look that lasts.',
     },
     duration: { ar: '60 دقيقة', en: '60 min' },
-    highlight: { ar: 'غرسات ألمانية وسويسرية معتمدة', en: 'Certified global implants' },
+    highlight: { ar: 'أعلى نسب نجاح وشكل طبيعي', en: 'High success rate & natural look' },
     iconName: 'ShieldCheck',
     imageKey: 'dental-implants',
   },
   {
-    id: 'cosmetic',
-    category: 'cosmetic-implants',
+    id: 'conservative-dentistry',
+    category: 'treatment-surgery',
     title: {
-      ar: 'تجميل الأسنان',
-      en: 'Cosmetic Dentistry',
+      ar: 'العلاج التحفظي',
+      en: 'Conservative Dentistry',
     },
     shortDesc: {
-      ar: 'تصميم الابتسامة وعدسات الفينيرز والإيماكس والتبييض الطبي لإبراز جمال أسنانك بتناغم طبيعي يدوم طويلًا.',
-      en: 'Bespoke smile design, porcelain veneers, E-max restorations, and clinical whitening crafted to harmonize naturally with your features.',
+      ar: 'علاج التسوس بأقل تدخل ممكن مع الحفاظ على نسيج السن وفق أعلى معايير الدقة.',
+      en: 'Treating decay with minimal intervention while preserving natural tooth structure to the highest standards of precision.',
     },
-    duration: { ar: '45 – 60 دقيقة', en: '45–60 min' },
-    highlight: { ar: 'فينيرز وإيماكس وتصميم ابتسامة', en: 'Veneers & natural smile design' },
-    iconName: 'Sparkles',
-    imageKey: 'cosmetic',
+    duration: { ar: '45 دقيقة', en: '45 min' },
+    highlight: { ar: 'الحفاظ على نسيج السن الطبيعي', en: 'Minimally invasive tooth preservation' },
+    iconName: 'HeartHandshake',
+    imageKey: 'conservative-dentistry',
   },
   {
     id: 'orthodontics',
@@ -236,125 +275,109 @@ export const SERVICES: readonly ServiceItem[] = [
       en: 'Orthodontics',
     },
     shortDesc: {
-      ar: 'تقويم معدني وشفاف بأحدث البروتوكولات لتصحيح اصطفاف الأسنان وإطباق الفكين للبالغين والمراهقين بدقة عالية.',
-      en: 'Modern fixed braces and discreet clear aligners to correct alignment and bite harmony for teens and adults.',
+      ar: 'تصحيح انتظام الأسنان والفكين لابتسامة صحية ومتناسقة بأحدث أنواع التقويم.',
+      en: 'Aligning teeth and jaws for a healthy, balanced smile using the latest orthodontic systems.',
     },
     duration: { ar: '45 دقيقة', en: '45 min' },
-    highlight: { ar: 'تقويم شفاف ومعدني بمتابعة دقيقة', en: 'Clear aligners & fixed braces' },
+    highlight: { ar: 'أحدث أنواع التقويم', en: 'Modern orthodontic systems' },
     iconName: 'Smile',
     imageKey: 'orthodontics',
   },
   {
-    id: 'fixed-prosthetics',
-    category: 'cosmetic-implants',
+    id: 'teeth-cleaning',
+    category: 'treatment-surgery',
     title: {
-      ar: 'التركيبات الثابتة',
-      en: 'Fixed Prosthetics',
+      ar: 'تنظيف الأسنان',
+      en: 'Teeth Cleaning',
     },
     shortDesc: {
-      ar: 'تيجان وجسور زيركون وإيماكس عالية المتانة والشفافية لحماية الأسنان الضعيفة واستعادة القوة والمظهر الطبيعي.',
-      en: 'High-strength zirconia and all-ceramic crowns and bridges engineered for seamless shade matching and lasting durability.',
+      ar: 'علاج احترافي بدون ألم للحفاظ على الأسنان الطبيعية ومنحها عمرًا أطول.',
+      en: 'Professional, painless cleaning to protect natural teeth and extend their lifelong health.',
     },
-    duration: { ar: '45 دقيقة', en: '45 min' },
-    highlight: { ar: 'زيركون وإيماكس بمطابقة لونية دقيقة', en: 'Precision zirconia & E-max' },
-    iconName: 'Crown',
-    imageKey: 'fixed-prosthetics',
+    duration: { ar: '30 دقيقة', en: '30 min' },
+    highlight: { ar: 'علاج احترافي بدون ألم', en: 'Gentle, painless prophylaxis' },
+    iconName: 'Sparkles',
+    imageKey: 'teeth-cleaning',
   },
   {
-    id: 'diagnostics',
+    id: 'cosmetic-dentistry',
+    category: 'cosmetic-implants',
+    title: {
+      ar: 'تجميل الأسنان',
+      en: 'Cosmetic Dentistry',
+    },
+    shortDesc: {
+      ar: 'ابتسامة أجمل بثقة أكبر باستخدام تقنيات التجميل الحديثة وخطط علاج مخصصة.',
+      en: 'A more confident, radiant smile crafted with modern aesthetic techniques and personalized treatment plans.',
+    },
+    duration: { ar: '45 – 60 دقيقة', en: '45–60 min' },
+    highlight: { ar: 'خطط تجميل مخصصة', en: 'Tailored aesthetic smile plans' },
+    iconName: 'Sparkles',
+    imageKey: 'cosmetic-dentistry',
+  },
+  {
+    id: 'full-jaw-implants',
+    category: 'cosmetic-implants',
+    title: {
+      ar: 'زراعة الفك',
+      en: 'Full Jaw Implants',
+    },
+    shortDesc: {
+      ar: '4 زرعات فقط تغنيك عن 8 أو 10 زرعات تقليدية، بتقنية ألمانية (زرعات «ميدنتكا» الحاصلة على أفضل تصميم عالمي) وثبات مضاعف بتقنية الزرع المائل (45 درجة) لاستغلال مساحة العظم القصوى.',
+      en: 'Just 4 implants instead of 8–10 traditional implants, powered by German Medentika implants and tilted 45° placement for maximum bone support and stability.',
+    },
+    duration: { ar: '60 – 90 دقيقة', en: '60–90 min' },
+    highlight: { ar: 'زرعات ميدنتكا الألمانية المائلة 45°', en: 'German Medentika 45° All-on-4' },
+    iconName: 'Bone',
+    imageKey: 'full-jaw-implants',
+  },
+  {
+    id: 'kids-dental-care',
+    category: 'pediatric-ortho',
+    title: {
+      ar: 'أسنان الأطفال',
+      en: 'Kids Dental Care',
+    },
+    shortDesc: {
+      ar: 'ضمان ظهور الأسنان الدائمة بانتظام، المساعدة على الكلام والنطق السليم، وتسهيل مضغ الطعام والهضم.',
+      en: 'Guiding proper permanent tooth eruption, supporting clear speech development, and ensuring healthy chewing and digestion.',
+    },
+    duration: { ar: '30 دقيقة', en: '30 min' },
+    highlight: { ar: 'نمو سليم ونطق ومضغ صحي', en: 'Healthy eruption, speech & chewing' },
+    iconName: 'Baby',
+    imageKey: 'kids-dental-care',
+  },
+  {
+    id: 'veneers',
+    category: 'cosmetic-implants',
+    title: {
+      ar: 'فينير',
+      en: 'Veneers',
+    },
+    shortDesc: {
+      ar: 'ابتسامة أجمل وأكثر تناسقًا (يخفي التصبغات والتشققات)، تصحيح العيوب البسيطة (الفراغات والاعوجاج الخفيف)، وثقة أكبر بالنفس أثناء التحدث والضحك.',
+      en: 'A brighter, harmonious smile that conceals stains and chips, corrects minor gaps and misalignment, and boosts everyday confidence.',
+    },
+    duration: { ar: '60 دقيقة', en: '60 min' },
+    highlight: { ar: 'إخفاء التصبغات والفراغات', en: 'Natural shade & seamless symmetry' },
+    iconName: 'Sun',
+    imageKey: 'veneers',
+  },
+  {
+    id: 'xray-diagnostics',
     category: 'treatment-surgery',
     title: {
       ar: 'الأشعة والتشخيص',
-      en: 'Digital X-Ray & Diagnostics',
+      en: 'X-Ray & Diagnostics',
     },
     shortDesc: {
-      ar: 'فحص سريري دقيق وأشعة رقمية لتقييم صحة الأسنان واللثة ووضع خطة علاجية واضحة ومفصلة.',
-      en: 'Detailed clinical examination and digital imaging to assess tooth and gum health with a clear treatment plan.',
+      ar: 'كشف مبكر للمشكلات (توضيح التسوس والالتهابات الخفية)، تشخيص دقيق لحالة الأسنان والعظام، ومتابعة فعالة لتطور الحالة ونجاح الخطة العلاجية.',
+      en: 'Early detection of hidden decay and inflammation, accurate tooth and bone assessment, and effective progress tracking throughout treatment.',
     },
     duration: { ar: '30 دقيقة', en: '30 min' },
-    highlight: { ar: 'خطة علاج رقمية واضحة', en: 'Digital treatment roadmap' },
+    highlight: { ar: 'كشف مبكر وتشخيص رقمي دقيق', en: 'Early detection & digital imaging' },
     iconName: 'ScanSearch',
-    imageKey: 'diagnostics',
-  },
-  {
-    id: 'jaw-implants',
-    category: 'cosmetic-implants',
-    title: {
-      ar: 'زراعة وتطعيم عظام الفك',
-      en: 'Jaw & Bone Grafting',
-    },
-    shortDesc: {
-      ar: 'إعادة بناء وتدعيم عظام الفك ورفع الجيوب الأنفية لتهيئة أساس قوي وآمن لزراعة الأسنان.',
-      en: 'Advanced bone augmentation and sinus lift procedures to rebuild jaw volume for secure, lasting dental implants.',
-    },
-    duration: { ar: '60 – 90 دقيقة', en: '60–90 min' },
-    highlight: { ar: 'تأهيل دقيق لحالات الزراعة', en: 'Precision implant foundation' },
-    iconName: 'Bone',
-    imageKey: 'jaw-implants',
-  },
-  {
-    id: 'whitening',
-    category: 'cosmetic-implants',
-    title: {
-      ar: 'تبييض الأسنان بالليزر',
-      en: 'Laser Teeth Whitening',
-    },
-    shortDesc: {
-      ar: 'تفتيح آمن وفعّال لدرجات متعددة في جلسة واحدة مع حماية كاملة لمينا الأسنان واللثة.',
-      en: 'Safe, single-visit in-clinic whitening delivering noticeably brighter teeth while protecting enamel and gums.',
-    },
-    duration: { ar: '45 دقيقة', en: '45 min' },
-    highlight: { ar: 'نتيجة فورية وآمنة للمينا', en: 'Instant enamel-safe glow' },
-    iconName: 'Sun',
-    imageKey: 'whitening',
-  },
-  {
-    id: 'pediatric',
-    category: 'pediatric-ortho',
-    title: {
-      ar: 'طب أسنان الأطفال',
-      en: 'Pediatric Dentistry',
-    },
-    shortDesc: {
-      ar: 'رعاية لطيفة مخصصة للأطفال تشمل علاج التسوس، جلسات الفلورايد الوقائية، ومتابعة نمو الأسنان.',
-      en: 'Gentle, kid-friendly care covering cavity treatment, fluoride protection, and healthy jaw development monitoring.',
-    },
-    duration: { ar: '30 دقيقة', en: '30 min' },
-    highlight: { ar: 'تعامل لطيف بدون خوف', en: 'Calm, fear-free visits' },
-    iconName: 'Baby',
-    imageKey: 'pediatric',
-  },
-  {
-    id: 'oral-surgery',
-    category: 'treatment-surgery',
-    title: {
-      ar: 'جراحة الفم وضرس العقل',
-      en: 'Oral & Wisdom Tooth Surgery',
-    },
-    shortDesc: {
-      ar: 'خلع جراحي دقيق لضروس العقل المدفونة وعلاج التكيسات تحت تخدير موضعي مريح وتعقيم كامل.',
-      en: 'Minimally invasive extraction of impacted wisdom teeth and minor oral surgeries under comfortable local anesthesia.',
-    },
-    duration: { ar: '45 – 60 دقيقة', en: '45–60 min' },
-    highlight: { ar: 'جراحة دقيقة وتعافٍ أسرع', en: 'Gentle recovery protocol' },
-    iconName: 'Stethoscope',
-    imageKey: 'oral-surgery',
-  },
-  {
-    id: 'conservative',
-    category: 'treatment-surgery',
-    title: {
-      ar: 'العلاج التحفظي وعلاج الجذور',
-      en: 'Restorative & Root Canal Care',
-    },
-    shortDesc: {
-      ar: 'علاج عصب بأحدث أجهزة الروتاري وحشوات كمبوزيت بلون السن الطبيعي لإنقاذ الأسنان بدون ألم.',
-      en: 'Modern rotary endodontics and tooth-colored composite fillings designed to save natural teeth comfortably.',
-    },
-    duration: { ar: '45 دقيقة', en: '45 min' },
-    highlight: { ar: 'علاج عصب بأجهزة الروتاري', en: 'Rotary painless endodontics' },
-    iconName: 'HeartHandshake',
-    imageKey: 'conservative',
+    imageKey: 'xray-diagnostics',
   },
 ];
 
@@ -598,69 +621,113 @@ export const REVIEWS: readonly PatientReview[] = [
 
 export const FAQS: readonly FaqItem[] = [
   {
-    id: 'implants',
+    id: 'working-hours',
     question: {
-      ar: 'هل زراعة الأسنان مؤلمة وكم تستغرق من الوقت؟',
-      en: 'Are dental implants painful, and how long does the process take?',
+      ar: 'ما هي مواعيد العمل في المركز؟ وهل تعملون يوم الجمعة؟',
+      en: 'What are the clinic working hours? Are you open on Fridays?',
     },
     answer: {
-      ar: 'تتم زراعة الأسنان تحت تخدير موضعي دقيق فلا يشعر المريض بألم أثناء الإجراء، وتستغرق الجلسة عادةً من 45 إلى 60 دقيقة، بينما يحتاج التئام العظم حول الغرسة من شهرين إلى ثلاثة أشهر قبل التركيب النهائي.',
-      en: 'Dental implants are placed under effective local anesthesia so the procedure is comfortable and pain-free. Placement typically takes 45–60 minutes, followed by 2–3 months of bone integration before attaching the final crown.',
-    },
-  },
-  {
-    id: 'painless',
-    question: {
-      ar: 'كيف تتعامل العيادة مع مرضى الخوف من طبيب الأسنان؟',
-      en: 'How does the clinic help patients who feel anxious about dental visits?',
-    },
-    answer: {
-      ar: 'نخصص وقتًا كافيًا للاستماع والشرح المسبق لكل خطوة، ونستخدم تخديرًا سطحيًا قبل التخدير الموضعي مع أجهزة حديثة هادئة لتقليل الانزعاج وضمان جلسة مريحة ومطمئنة.',
-      en: 'We take time to explain each step before starting, apply topical numbing gel prior to local anesthesia, and use quiet modern instruments to ensure a calm, stress-free experience.',
-    },
-  },
-  {
-    id: 'whitening',
-    question: {
-      ar: 'هل تبييض الأسنان بالليزر يضر بمينا الأسنان؟',
-      en: 'Does laser teeth whitening damage tooth enamel?',
-    },
-    answer: {
-      ar: 'عند إجرائه تحت إشراف الطبيب وبمواد طبية معتمدة لا يضر تبييض الليزر بمينا الأسنان. نقوم بفحص الأسنان واللثة أولًا وتطبيق طبقة حماية للثة لضمان نتيجة آمنة وطبيعية.',
-      en: 'When performed professionally with certified medical gels, laser whitening does not harm enamel. We examine your teeth first and apply a protective gum barrier for a safe, radiant result.',
-    },
-  },
-  {
-    id: 'sterilization',
-    question: {
-      ar: 'ما هي معايير التعقيم المتبعة داخل العيادة؟',
-      en: 'What sterilization protocols are followed at the clinic?',
-    },
-    answer: {
-      ar: 'نطبق بروتوكول تعقيم شامل يعتمد على أجهزة الأوتوكلاف الحديثة وتغليف الأدوات بشكل فردي لكل مريض، بالإضافة إلى استخدام مستلزمات أحادية الاستخدام وتطهير الأسطح بين كل حالة وأخرى.',
-      en: 'Every reusable instrument is cleaned, individually pouched, and sterilized in a medical autoclave, alongside single-use disposables and full surface disinfection between patients.',
+      ar: 'نستقبلكم من السبت إلى الخميس من الساعة 3:00 عصرًا حتى 10:00 مساءً، ويُخصّص يوم الجمعة لاستقبال حالات الطوارئ فقط.',
+      en: 'We welcome patients from Saturday to Thursday, 3:00 PM to 10:00 PM. Friday is reserved for emergency cases only.',
     },
   },
   {
     id: 'booking',
     question: {
-      ar: 'كيف يمكنني حجز موعد وما هي مواعيد العمل الرسمية؟',
-      en: 'How do I book an appointment, and what are the clinic working hours?',
+      ar: 'كيف يمكنني حجز موعد؟ وهل أحتاج للحجز المسبق؟',
+      en: 'How can I book an appointment, and is prior booking required?',
     },
     answer: {
-      ar: 'يمكنك الحجز مباشرة من خلال نموذج الحجز بالموقع واختيار الخدمة والوقت المناسب ثم تأكيده عبر واتساب (01551099285)، أو الاتصال على 01101114848. مواعيد العمل من السبت إلى الخميس من 3:00 عصرًا حتى 10:00 مساءً، والجمعة لاستقبال حالات الطوارئ فقط.',
-      en: 'You can book directly through the website form and confirm via WhatsApp (01551099285), or call 01101114848. Clinic hours are Saturday to Thursday, 3:00 PM to 10:00 PM (Friday for emergencies only).',
+      ar: 'نعم، يُفضّل الحجز المسبق لتقليل وقت الانتظار وضمان الالتزام بالمواعيد. يمكنك الحجز مباشرة عبر نظام الحجز الإلكتروني على الموقع، أو عبر الهاتف على 01101114848 / 01551099285 / 01064360364، أو من خلال واتساب.',
+      en: 'Yes, advance booking is recommended to minimize waiting time and ensure punctual appointments. You can book directly through our online booking system, by phone at 01101114848 / 01551099285 / 01064360364, or via WhatsApp.',
     },
   },
   {
-    id: 'pediatric',
+    id: 'consultation-fee',
     question: {
-      ar: 'من أي عمر ينصح بزيارة طبيب أسنان الأطفال؟',
-      en: 'At what age should children start visiting the dentist?',
+      ar: 'كم تبلغ قيمة الكشف؟ وهل أعرف تكلفة العلاج قبل البدء؟',
+      en: 'What is the consultation fee? Will I know the treatment cost beforehand?',
     },
     answer: {
-      ar: 'ينصح بأول زيارة دورية للطفل عند عمر 3 سنوات أو عند ظهور أول تسوس، للمتابعة الوقائية وتطبيق جلسات الفلورايد وتعويد الطفل على العيادة بطريقة لطيفة ومحببة.',
-      en: 'We recommend a child’s first checkup around age 3—or earlier if any spots appear—for preventive fluoride care and to build positive, fear-free dental habits early on.',
+      ar: 'تبلغ قيمة الكشف 250 ج.م، وبعد الفحص والتشخيص يتم وضع خطة علاج واضحة وشرح التكلفة الإجمالية وعدد الجلسات بدقة قبل البدء في أي إجراء.',
+      en: 'The consultation fee is 250 EGP. After examination and diagnosis, we present a clear treatment plan detailing the total cost and number of visits before starting any procedure.',
+    },
+  },
+  {
+    id: 'pain-management',
+    question: {
+      ar: 'هل علاج العصب أو زراعة الأسنان أو تنظيف الجير مؤلم؟',
+      en: 'Are root canal treatment, dental implants, or scaling painful?',
+    },
+    answer: {
+      ar: 'لا، نستخدم أحدث أجهزة وتقنيات طب الأسنان مع التخدير الموضعي الفعّال لضمان تجربة علاجية مريحة وبدون ألم قدر الإمكان.',
+      en: 'No. We use modern dental equipment and effective local anesthesia protocols to ensure a comfortable, pain-free experience as much as possible.',
+    },
+  },
+  {
+    id: 'child-anxiety',
+    question: {
+      ar: 'طفلي يخاف من طبيب الأسنان، كيف تتعاملون معه؟',
+      en: 'My child is afraid of the dentist—how do you handle that?',
+    },
+    answer: {
+      ar: 'يضم المركز عيادة متخصصة لطب أسنان الأطفال (Dental Town Kids) مصممة ببيئة آمنة ومريحة تهتم بالجانب النفسي للطفل وبناء ثقته قبل البدء في العلاج.',
+      en: 'Our center features a dedicated pediatric clinic (Dental Town Kids) designed with a safe, welcoming environment focused on children’s emotional comfort and building trust before treatment.',
+    },
+  },
+  {
+    id: 'baby-teeth',
+    question: {
+      ar: 'لماذا نهتم بعلاج الأسنان اللبنية رغم أنها ستسقط لاحقًا؟',
+      en: 'Why treat baby teeth if they are going to fall out anyway?',
+    },
+    answer: {
+      ar: 'الحفاظ على الأسنان اللبنية حتى موعد تبديلها الطبيعي يضمن ظهور الأسنان الدائمة بانتظام، ويساعد الطفل على النطق السليم والمضغ والهضم الجيد دون مشاكل في الفك مستقبلًا.',
+      en: 'Preserving baby teeth until they naturally exfoliate guides permanent teeth into proper alignment, supports clear speech, healthy chewing, and digestion, and helps prevent future jaw issues.',
+    },
+  },
+  {
+    id: 'implants-difference',
+    question: {
+      ar: 'ما الذي يميز زراعة الأسنان وزراعة الفك في المركز؟',
+      en: 'What makes dental and full-jaw implants special at your center?',
+    },
+    answer: {
+      ar: 'نستخدم زرعات ألمانية عالية الجودة (ميدنتكا) وتقنية الزرع المائل بزاوية 45 درجة في زراعة الفك، مما يتيح تعويض الفك بـ 4 زرعات فقط بدلًا من 8 أو 10 زرعات تقليدية مع ثبات عالٍ ونتائج تدوم طويلًا.',
+      en: 'We use high-quality German Medentika implants and 45-degree tilted placement for full-jaw restoration—allowing a full arch on just 4 implants instead of 8–10 traditional implants, with high stability and lasting results.',
+    },
+  },
+  {
+    id: 'xrays',
+    question: {
+      ar: 'هل أحتاج لعمل أشعة خارج المركز قبل الكشف؟',
+      en: 'Do I need to get dental X-rays outside the center before my visit?',
+    },
+    answer: {
+      ar: 'لا، يتوفر داخل المركز قسم للأشعة والتشخيص للكشف المبكر عن التسوس والالتهابات وتقييم حالة العظام والأسنان بدقة في نفس الزيارة.',
+      en: 'No. We have an in-house X-ray and diagnostics unit for early detection of decay and inflammation and accurate bone and tooth evaluation during the same visit.',
+    },
+  },
+  {
+    id: 'veneers',
+    question: {
+      ar: 'متى أختار الفينير (Veneers) لتجميل أسناني؟',
+      en: 'When should I choose veneers for smile enhancement?',
+    },
+    answer: {
+      ar: 'الفينير خيار مثالي لإخفاء التصبغات والتشققات، وتصحيح الفراغات والاعوجاج البسيط، والحصول على ابتسامة متناسقة وطبيعية، ويحدد الطبيب مدى ملاءمته لحالتك بعد الفحص.',
+      en: 'Veneers are ideal for concealing stains and chips, correcting minor gaps or slight misalignment, and achieving a natural, balanced smile. Your dentist confirms suitability after examination.',
+    },
+  },
+  {
+    id: 'sterilization',
+    question: {
+      ar: 'كيف يضمن المركز مستوى التعقيم ومكافحة العدوى؟',
+      en: 'How does the center ensure sterilization and infection control?',
+    },
+    answer: {
+      ar: 'نطبّق بروتوكولات صارمة للتعقيم ومكافحة العدوى في جميع العيادات الخمس المجهزة بالكامل، مع تعقيم الأدوات وفق المعايير الطبية لضمان سلامة كل مريض.',
+      en: 'We follow strict sterilization and infection-control protocols across all five fully equipped clinics, sterilizing instruments to medical standards to safeguard every patient.',
     },
   },
 ];
@@ -746,7 +813,7 @@ export const BEFORE_AFTER_DATA = {
     },
     {
       id: 'case-cosmetic',
-      serviceId: 'cosmetic',
+      serviceId: 'cosmetic-dentistry',
       tabLabel: { ar: 'حالة تجميل الأسنان', en: 'Cosmetic Smile Case' },
       beforeImage: '/images/cases/2before.jpeg',
       afterImage: '/images/cases/2after.jpeg',

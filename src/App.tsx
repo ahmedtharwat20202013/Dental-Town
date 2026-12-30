@@ -4,17 +4,17 @@ import { AboutDoctor } from './components/AboutDoctor';
 import { BeforeAfter } from './components/BeforeAfter';
 import { BookingSection } from './components/BookingSection';
 import { CasesPage } from './components/CasesPage';
-import { ChildrenGallery } from './components/ChildrenGallery';
-import { ChildrenPage } from './components/ChildrenPage';
 import { AboutPage } from './components/AboutPage';
+import { ClinicTour } from './components/ClinicTour';
 import { Faq } from './components/Faq';
 import { FloatingCta } from './components/FloatingCta';
 import { Footer } from './components/Footer';
+import { GeneralAnesthesia } from './components/GeneralAnesthesia';
+import { GeneralAnesthesiaPage } from './components/GeneralAnesthesiaPage';
 import { Hero } from './components/Hero';
 import { LocationContact } from './components/LocationContact';
 import { Navbar } from './components/Navbar';
 import { Reviews } from './components/Reviews';
-import { Services } from './components/Services';
 import { ServicesPage } from './components/ServicesPage';
 import { AppProvider, useApp } from './context/AppContext';
 
@@ -45,20 +45,20 @@ function ClinicPage() {
       <main id="main-content">
         {page === 'services' ? (
           <ServicesPage />
-        ) : page === 'children' ? (
-          <ChildrenPage />
         ) : page === 'cases' ? (
           <CasesPage />
+        ) : page === 'anesthesia' ? (
+          <GeneralAnesthesiaPage />
         ) : page === 'about' ? (
           <AboutPage />
         ) : (
           <>
             <Hero />
             <AboutDoctor />
-            <Services />
-            <ChildrenGallery />
+            <GeneralAnesthesia />
             <BeforeAfter />
             <Reviews />
+            <ClinicTour />
             <BookingSection />
             <Faq />
             <LocationContact />
@@ -78,8 +78,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<ClinicPage />} />
         <Route path="/services" element={<ClinicPage />} />
-        <Route path="/children" element={<ClinicPage />} />
         <Route path="/cases" element={<ClinicPage />} />
+        <Route path="/anesthesia" element={<ClinicPage />} />
         <Route path="/about" element={<ClinicPage />} />
         <Route path="/booking" element={<Navigate to="/#booking" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
