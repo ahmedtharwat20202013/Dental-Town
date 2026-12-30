@@ -336,6 +336,7 @@ interface DarkTimePickerProps {
   value: string;
   slots: AvailabilitySlot[];
   loading: boolean;
+  requiresService?: boolean;
   isAr: boolean;
   onChange: (label: string) => void;
   onRefresh: () => void;
@@ -347,6 +348,7 @@ function DarkTimePicker({
   value,
   slots,
   loading,
+  requiresService = false,
   isAr,
   onChange,
   onRefresh,
@@ -382,22 +384,26 @@ function DarkTimePicker({
     ? isAr
       ? 'جاري تحميل المواعيد...'
       : 'Loading available times...'
-    : value
-      ? formatSlotTime(value, isAr)
-      : availableCount === 0
-        ? isAr
-          ? 'لا توجد مواعيد متاحة لهذا اليوم'
-          : 'No times available'
-        : isAr
-          ? `اختر الوقت المناسب (${availableCount} موعد متاح)`
-          : `Select time (${availableCount} available)`;
+    : requiresService
+      ? isAr
+        ? 'اختر الخدمة أولاً لعرض المواعيد'
+        : 'Select a service first to view times'
+      : value
+        ? formatSlotTime(value, isAr)
+        : availableCount === 0
+          ? isAr
+            ? 'لا توجد مواعيد متاحة لهذا اليوم'
+            : 'No times available'
+          : isAr
+            ? `اختر الوقت المناسب (${availableCount} موعد متاح)`
+            : `Select time (${availableCount} available)`;
 
   return (
     <div ref={containerRef} className="relative">
       <button
         id={id}
         type="button"
-        disabled={loading || slots.length === 0}
+        disabled={loading || requiresService || slots.length === 0}
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -571,13 +577,7 @@ export function BookingSection() {
     if (!doctorId || !branchId || !serviceId || !preferredDate) {
       setSlots([]);
       setSelectedTimeLabel('');
-      setSlotsError(
-        context && context.services.length > 1 && !serviceId
-          ? isAr
-            ? 'يرجى اختيار الخدمة لعرض المواعيد المتاحة.'
-            : 'Select a service to see available times.'
-          : ''
-      );
+      setSlotsError('');
       return;
     }
 
@@ -621,15 +621,9 @@ export function BookingSection() {
     } else {
       setSlots([]);
       setSelectedTimeLabel('');
-      setSlotsError(
-        context && context.services.length > 1 && !serviceId
-          ? isAr
-            ? 'يرجى اختيار الخدمة لعرض المواعيد المتاحة.'
-            : 'Select a service to see available times.'
-          : ''
-      );
+      setSlotsError('');
     }
-  }, [doctorId, branchId, serviceId, preferredDate, context, isAr, loadAvailability]);
+  }, [doctorId, branchId, serviceId, preferredDate, isAr, loadAvailability]);
 
   const availableSlots = useMemo(
     () => slots.filter((s) => s.is_available !== false && !s.is_booked),
@@ -1044,6 +1038,7 @@ export function BookingSection() {
                 value={selectedTimeLabel}
                 slots={slots}
                 loading={slotsLoading}
+                requiresService={Boolean(context && context.services.length > 1 && !serviceId)}
                 isAr={isAr}
                 onChange={(label) => {
                   setSelectedTimeLabel(label);
