@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Facebook, Instagram, MapPin, Phone } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Facebook, Instagram, MapPin, Phone, Plus } from 'lucide-react';
 import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO } from '../data/clinicData';
 
 export function FloatingCta() {
   const { lang } = useApp();
-  const [isPinned, setIsPinned] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [hasScrolledPastRail, setHasScrolledPastRail] = useState(false);
+  const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
+  const [userOverride, setUserOverride] = useState<boolean | null>(null);
+  const prevPastHeroRef = useRef(false);
 
   useEffect(() => {
     let frameId = 0;
@@ -16,18 +16,15 @@ export function FloatingCta() {
     const updateRailState = () => {
       frameId = 0;
       const rail = document.getElementById('hero-social-rail');
-      if (!rail) {
-        setHasScrolledPastRail(window.scrollY > 0);
-        setIsPinned(false);
-        return;
+      const passedHero = rail
+        ? rail.getBoundingClientRect().bottom < 0
+        : window.scrollY > 240;
+
+      if (passedHero !== prevPastHeroRef.current) {
+        prevPastHeroRef.current = passedHero;
+        setHasScrolledPastHero(passedHero);
+        setUserOverride(null);
       }
-
-      const railRect = rail.getBoundingClientRect();
-      const railIsVisible = railRect.bottom > 0 && railRect.top < window.innerHeight;
-      const passedRail = railRect.bottom < 0;
-
-      setHasScrolledPastRail(passedRail);
-      if (railIsVisible) setIsPinned(false);
     };
 
     const scheduleUpdate = () => {
@@ -46,13 +43,25 @@ export function FloatingCta() {
     };
   }, []);
 
-  const isOpen = isPinned || isHovered || hasScrolledPastRail;
+  const isOpen = userOverride ?? hasScrolledPastHero;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setUserOverride(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
   const copy = {
     navAria: {
       ar: 'إجراءات التواصل السريع',
       en: 'Quick contact actions',
     },
+    toggleAria: isOpen
+      ? { ar: 'إغلاق', en: 'Close' }
+      : { ar: 'تواصل', en: 'Contact' },
     whatsappLabel: {
       ar: 'واتساب',
       en: 'WhatsApp',
@@ -76,7 +85,7 @@ export function FloatingCta() {
       title: copy.whatsappLabel[lang],
       icon: FaWhatsapp,
       iconClass: 'h-5 w-5',
-      bgClass: 'bg-emerald-600 hover:bg-emerald-500 text-white',
+      hoverClass: 'hover:bg-[#25D366] hover:border-[#25D366] hover:text-white',
     },
     {
       id: 'phone',
@@ -86,17 +95,20 @@ export function FloatingCta() {
       title: CLINIC_INFO.mobileDisplay,
       icon: Phone,
       iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#7184D6] hover:bg-[#AAB6E8] text-white hover:text-[#08090D]',
+      hoverClass: 'hover:bg-[#7184D6] hover:border-[#7184D6] hover:text-[#08090D]',
     },
     {
       id: 'maps',
       href: CLINIC_INFO.googleMapsUrl,
       external: true,
-      label: lang === 'ar' ? 'موقع العيادة على خرائط جوجل' : 'Clinic location on Google Maps',
+      label:
+        lang === 'ar'
+          ? 'موقع العيادة على خرائط جوجل'
+          : 'Clinic location on Google Maps',
       title: lang === 'ar' ? 'خرائط جوجل' : 'Google Maps',
       icon: MapPin,
       iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#4285F4] hover:bg-[#5a95f5] text-white',
+      hoverClass: 'hover:bg-[#4285F4] hover:border-[#4285F4] hover:text-white',
     },
     {
       id: 'facebook',
@@ -106,7 +118,7 @@ export function FloatingCta() {
       title: lang === 'ar' ? 'فيسبوك' : 'Facebook',
       icon: Facebook,
       iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#1877F2] hover:bg-[#3288f5] text-white',
+      hoverClass: 'hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white',
     },
     {
       id: 'instagram',
@@ -116,7 +128,7 @@ export function FloatingCta() {
       title: lang === 'ar' ? 'إنستجرام' : 'Instagram',
       icon: Instagram,
       iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#C13584] hover:bg-[#d14796] text-white',
+      hoverClass: 'hover:bg-[#C13584] hover:border-[#C13584] hover:text-white',
     },
     {
       id: 'tiktok',
@@ -126,7 +138,7 @@ export function FloatingCta() {
       title: lang === 'ar' ? 'تيك توك' : 'TikTok',
       icon: FaTiktok,
       iconClass: 'h-4.5 w-4.5',
-      bgClass: 'bg-[#111111] hover:bg-[#242424] text-white border border-white/20',
+      hoverClass: 'hover:bg-[#000000] hover:border-white/40 hover:text-white',
     },
   ];
 
@@ -134,56 +146,58 @@ export function FloatingCta() {
     <div
       role="region"
       aria-label={copy.navAria[lang]}
-      className="group fixed bottom-4 end-3 z-40 h-14 w-14 sm:bottom-6 sm:end-6"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setIsHovered(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setIsHovered(false);
-      }}
+      className="pointer-events-none fixed bottom-4 end-3 z-40 sm:bottom-6 sm:end-6"
     >
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-label={copy.navAria[lang]}
-        onClick={() => setIsPinned((pinned) => !pinned)}
-        className="absolute inset-0 m-auto h-10 w-10 cursor-pointer rounded-full border border-[#7184D6]/35 bg-[#000000]/92 shadow-[0_12px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md transition-[width,height,border-radius,background-color,transform] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:h-12 group-hover:w-12 group-hover:bg-[#101426]/95"
-      >
-        <span
-          aria-hidden="true"
-          className={`absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7184D6] transition-[transform,opacity] duration-300 ${isOpen ? 'scale-75 opacity-0' : 'scale-100 opacity-100'}`}
-        />
-      </button>
+      <div className="relative flex flex-col items-center">
+        <div
+          aria-hidden={!isOpen}
+          className={`absolute bottom-15 left-1/2 z-10 flex -translate-x-1/2 flex-col-reverse items-center gap-2.5 pb-1 ${
+            isOpen ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
+          {actions.map((action, index) => {
+            const Icon = action.icon;
+            return (
+              <a
+                key={action.id}
+                href={action.href}
+                target={action.external ? '_blank' : undefined}
+                rel={action.external ? 'noopener noreferrer' : undefined}
+                aria-label={action.label}
+                title={action.title}
+                tabIndex={isOpen ? 0 : -1}
+                style={{
+                  transitionDelay: isOpen
+                    ? `${index * 40}ms`
+                    : `${(actions.length - 1 - index) * 25}ms`,
+                }}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[#141418] text-white/85 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[opacity,transform,background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7184D6] ${action.hoverClass} ${
+                  isOpen
+                    ? 'translate-y-0 scale-100 opacity-100'
+                    : 'translate-y-3 scale-90 opacity-0'
+                }`}
+              >
+                <Icon className={action.iconClass} aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
 
-      <div
-        className={`absolute bottom-14 left-1/2 z-10 flex -translate-x-1/2 flex-col-reverse items-center gap-2.5 pb-1 ${
-          isOpen ? 'pointer-events-auto' : 'pointer-events-none'
-        }`}
-      >
-        {actions.map((action, index) => {
-          const Icon = action.icon;
-          return (
-            <a
-              key={action.id}
-              href={action.href}
-              target={action.external ? '_blank' : undefined}
-              rel={action.external ? 'noopener noreferrer' : undefined}
-              aria-label={action.label}
-              title={action.title}
-              tabIndex={isOpen ? 0 : -1}
-              style={{
-                transitionDelay: isOpen ? `${60 + index * 45}ms` : '0ms',
-              }}
-              className={`inline-flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-white/15 shadow-[0_10px_24px_-8px_rgba(0,0,0,0.85)] transition-[opacity,transform,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-110 ${action.bgClass} ${
-                isOpen
-                  ? 'translate-y-0 scale-100 opacity-100'
-                  : 'translate-y-3 scale-75 opacity-0'
-              }`}
-            >
-              <Icon className={action.iconClass} aria-hidden="true" />
-            </a>
-          );
-        })}
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-label={copy.toggleAria[lang]}
+          onClick={() => setUserOverride(!isOpen)}
+          className="pointer-events-auto inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#141418] text-white shadow-[0_12px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md transition-colors duration-200 hover:border-[#7184D6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7184D6]"
+        >
+          <Plus
+            strokeWidth={1.75}
+            aria-hidden="true"
+            className={`h-5 w-5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              isOpen ? 'rotate-[225deg]' : 'rotate-0'
+            }`}
+          />
+        </button>
       </div>
     </div>
   );

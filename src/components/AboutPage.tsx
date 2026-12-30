@@ -131,13 +131,14 @@ export function AboutPage() {
               {lang === 'ar' ? (
                 <>
                   <span className="sr-only">دكتور أيمن السيد</span>
-                  <span className="mx-auto inline-flex w-fit max-w-full flex-col items-center lg:mx-0">
+                  <span className="mx-auto inline-flex w-fit max-w-full flex-col items-center lg:mx-0 lg:items-start">
                     <span className="relative z-10 text-[2.15rem] font-bold leading-none tracking-wide text-[#7184D6] sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.45rem]">
                       دكتور
                     </span>
                     <DoctorWordmark
                       lang={lang}
-                      imgClassName="mt-2 h-auto w-[320px] max-w-full object-contain sm:mt-2.5 sm:w-[420px] lg:w-[500px] xl:w-[560px]"
+                      src={CLINIC_IMAGES.doctorCalligraphy}
+                      imgClassName="mt-2 h-auto w-[290px] max-w-full object-contain sm:mt-2.5 sm:w-[380px] lg:w-[440px] xl:w-[480px]"
                       textClassName="mt-2 block text-[2.4rem] font-extrabold leading-[1.1] tracking-tight text-[#F7F8FC] sm:mt-2.5 sm:text-[3.2rem] lg:text-[3.75rem]"
                     />
                   </span>
@@ -227,15 +228,15 @@ export function AboutPage() {
 
           {/* Subtle Gradient Brand Welcome Card */}
           <div
-            className={`flex flex-col justify-center self-stretch rounded-[1.75rem] bg-gradient-to-br from-[#5263AB] via-[#46569A] to-[#394783] p-6 sm:p-7 lg:col-span-4 lg:p-8 ${
+            className={`flex flex-col justify-center self-stretch rounded-[1.75rem] bg-gradient-to-br from-[#5263AB] via-[#46569A] to-[#394783] p-7 sm:p-9 lg:col-span-4 lg:p-9 ${
               lang === 'ar' ? 'text-right' : 'text-left'
             }`}
           >
-            <p className="text-xs font-medium text-[#DCE2FA]/90 sm:text-sm">
+            <p className="text-sm font-medium text-[#DCE2FA]/90 sm:text-base">
               {lang === 'ar' ? 'مرحبًا بكم في مركزنا' : 'Welcome to Our Center'}
             </p>
 
-            <h3 className="mt-2.5 text-xl font-extrabold leading-[1.3] text-[#F7F8FC] sm:text-2xl lg:text-[1.65rem]">
+            <h3 className="mt-3 text-2xl font-extrabold leading-[1.3] text-[#F7F8FC] sm:text-3xl lg:text-[2rem]">
               {lang === 'ar' ? (
                 <>
                   نهتم بابتسامتك كما
@@ -251,17 +252,17 @@ export function AboutPage() {
               )}
             </h3>
 
-            <p className="mt-3.5 text-sm leading-[1.75] text-[#F7F8FC]/85">
+            <p className="mt-4 text-base leading-[1.8] text-[#F7F8FC]/90 sm:text-lg">
               {lang === 'ar'
                 ? 'فريقنا الطبي يتطلع دائمًا لخدمتك ورعاية ابتسامتك. نحن ندرك تمامًا العلاقة الوثيقة بين صحة الفم وصحتك العامة وثقتك بنفسك ومظهرك، لذلك نحرص على خلق بيئة ودية ومريحة لتشعر بالاطمئنان في كل زيارة.'
                 : 'Our medical team is dedicated to caring for your smile. We understand the close connection between oral health, overall wellbeing, and confidence—so we create a warm, reassuring environment at every visit.'}
             </p>
 
-            <div className="mt-6">
+            <div className="mt-7">
               <button
                 type="button"
                 onClick={() => navigateTo('home', '#contact')}
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-white/45 px-6 py-2.5 text-sm font-semibold text-[#F7F8FC] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#08090D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-white/45 px-7 py-3 text-sm font-semibold text-[#F7F8FC] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#08090D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base"
               >
                 {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
               </button>

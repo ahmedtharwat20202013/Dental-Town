@@ -12,14 +12,14 @@ export function GeneralAnesthesia() {
       className="border-t border-white/[0.06] bg-[#000000] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-          {/* Editorial Brand Card (matches AboutPage Team Card) */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Clean Editorial Text Column (no card container) */}
           <div
-            className={`flex flex-col justify-center rounded-[1.75rem] border border-[#7184D6]/25 bg-gradient-to-br from-[#5263AB]/80 via-[#46569A]/75 to-[#394783]/80 p-8 backdrop-blur-sm sm:p-10 lg:col-span-5 lg:p-12 xl:p-14 ${
+            className={`flex flex-col justify-center lg:col-span-5 ${
               lang === 'ar' ? 'text-right' : 'text-left'
             }`}
           >
-            <p className="text-sm font-medium text-[#DCE2FA]/90">
+            <p className="text-sm font-semibold text-[#7184D6]">
               {lang === 'ar' ? 'عمليات التخدير الكلي' : 'General Anesthesia'}
             </p>
 
@@ -32,7 +32,7 @@ export function GeneralAnesthesia() {
                 : 'Want to Sleep Through Your Visit and Wake Up With Your Teeth Done?'}
             </h2>
 
-            <p className="mt-5 text-sm leading-[1.85] text-[#F7F8FC]/85 sm:text-base">
+            <p className="mt-5 text-sm leading-[1.85] text-[#A1A7BB] sm:text-base">
               {lang === 'ar'
                 ? 'مع التخدير الكلي ننجز كل علاجات أسنانك أو أسنان طفلك في جلسة واحدة هادئة بدون أي ألم أو توتر، داخل مستشفى مجهز بالكامل وتحت إشراف استشاري تخدير متخصص.'
                 : 'With general anesthesia, we complete your or your child’s dental treatment in one calm, pain-free session inside a fully equipped hospital supervised by a dedicated anesthesia consultant.'}
@@ -42,7 +42,7 @@ export function GeneralAnesthesia() {
               <button
                 type="button"
                 onClick={() => navigateTo('anesthesia')}
-                className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/45 px-7 py-3 text-sm font-semibold text-[#F7F8FC] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#08090D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="group inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#7184D6] px-7 py-3 text-sm font-bold text-[#08090D] transition-colors duration-200 hover:bg-[#AAB6E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7184D6]"
               >
                 <span>
                   {lang === 'ar'

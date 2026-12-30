@@ -47,12 +47,13 @@ export function AboutDoctor() {
               <span>{lang === 'ar' ? 'عن الطبيب والعيادة' : 'Meet Your Dentist'}</span>
             </div>
 
-            <p className="mt-5 text-sm font-extrabold text-brand">
+            <p className="mt-5 text-3xl font-extrabold leading-none text-brand sm:text-4xl lg:text-[2.65rem]">
               {lang === 'ar' ? 'دكتور' : 'Dr.'}
             </p>
             <DoctorWordmark
               lang={lang}
-              imgClassName="mt-2 h-24 w-auto max-w-[470px] object-contain object-start mix-blend-screen sm:h-28"
+              src={lang === 'ar' ? CLINIC_IMAGES.doctorCalligraphy : undefined}
+              imgClassName="mt-2 h-auto w-[250px] max-w-full object-contain sm:w-[320px] lg:w-[360px]"
               textClassName="mt-1.5 block text-3xl font-extrabold leading-tight text-ink sm:text-4xl lg:text-5xl"
             />
 
