@@ -17,7 +17,7 @@ function ClinicEmblem({ id }: { id?: string }) {
   return (
     <span
       id={id}
-      className="flex h-12 shrink-0 items-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] sm:h-[60px]"
+      className="flex h-10 shrink-0 items-center transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] sm:h-12 lg:h-[60px]"
     >
       <img
         src={CLINIC_IMAGES.logoLockup}
@@ -207,10 +207,10 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[88px]">
+      <header className="sticky top-0 z-40 h-[64px] lg:h-[88px]">
         <div
           className={`glass-header absolute inset-x-0 top-0 transition-[height,box-shadow] duration-200 ${
-            scrolled ? 'h-[72px] shadow-md' : 'h-[88px]'
+            scrolled ? 'h-[56px] shadow-md lg:h-[72px]' : 'h-[64px] lg:h-[88px]'
           }`}
         >
           <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -329,7 +329,7 @@ export function Navbar() {
           }`}
         >
           {/* Drawer Header */}
-          <div className="flex h-[88px] items-center justify-between border-b border-white/10 px-5">
+          <div className="flex h-[64px] items-center justify-between border-b border-white/10 px-5 sm:h-[76px]">
             <div dir="ltr" className="flex min-w-0 items-center">
               <ClinicEmblem />
             </div>

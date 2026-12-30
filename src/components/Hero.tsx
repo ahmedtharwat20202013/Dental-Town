@@ -125,10 +125,10 @@ export function Hero() {
               {lang === 'ar' ? (
                 <>
                   <span className="sr-only">دكتور أيمن السيد</span>
-                  <span className="mx-auto inline-flex w-fit max-w-full flex-col items-start lg:mx-0">
+                  <span className="mx-auto inline-flex w-fit max-w-full flex-col items-center lg:mx-0 lg:items-start">
                     <span
                       aria-hidden="true"
-                      className="relative z-10 mb-3 block self-start text-start text-[2.15rem] font-bold leading-none tracking-[0.12em] text-[#7184D6] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:mb-4 sm:text-[2.75rem] lg:text-[3.15rem] xl:text-[3.45rem]"
+                      className="relative z-10 mb-0.5 block self-center text-center text-[2.15rem] font-bold leading-none tracking-[0.12em] text-[#7184D6] drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:mb-2 sm:text-[2.75rem] lg:mb-4 lg:self-start lg:text-start lg:text-[3.15rem] xl:text-[3.45rem]"
                     >
                       دكتور
                     </span>
