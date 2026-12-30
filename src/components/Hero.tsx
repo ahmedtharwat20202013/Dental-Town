@@ -170,34 +170,24 @@ export function Hero() {
                 : 'Every visit begins with attentive diagnostics and a clear treatment plan across dental implants, aesthetics, orthodontics, and fixed prosthetics—focused on comfort and lasting results.'}
             </p>
 
-            {/* Upgraded Primary CTA with Dual Counter-Rotating Green Lines + Quiet Phone Link */}
-            <div className="reveal-up reveal-d4 mt-10 flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-8">
+            {/* Upgraded Primary CTA with Dual Counter-Rotating Lines */}
+            <div className="reveal-up reveal-d4 mt-10 flex w-full sm:w-auto">
               <a
                 href="#booking"
                 className="cta-orbit-btn group w-full cursor-pointer transition-transform duration-200 active:scale-[0.98] sm:w-auto"
               >
-                <span className="cta-orbit-inner flex h-11 w-full items-center justify-center gap-3 rounded-xl bg-[#101426] px-10 text-base font-semibold text-[#F7F8FC] transition-colors duration-250 ease-out group-hover:bg-[#7184D6] group-hover:text-[#000000] sm:w-auto sm:text-base">
+                <span className="cta-orbit-inner flex h-14 w-full items-center justify-center gap-3.5 rounded-xl bg-[#101426] px-16 text-lg font-bold text-[#F7F8FC] transition-colors duration-250 ease-out group-hover:bg-[#7184D6] group-hover:text-[#000000] sm:min-w-[380px] sm:w-auto lg:min-w-[420px]">
                   <CalendarCheck
-                    className="h-5 w-5 shrink-0 text-[#7184D6] transition-colors duration-250 group-hover:text-[#000000]"
+                    className="h-5.5 w-5.5 shrink-0 text-[#7184D6] transition-colors duration-250 group-hover:text-[#000000]"
                     aria-hidden="true"
                   />
                   <span>
                     {lang === 'ar' ? 'احجز موعدك الآن' : 'Book Your Appointment'}
                   </span>
                   <DirectionalArrow
-                    className="h-5 w-5 shrink-0 text-[#7184D6] transition-[transform,color] duration-250 group-hover:translate-x-0.5 group-hover:text-[#000000] rtl:group-hover:-translate-x-0.5"
+                    className="h-5.5 w-5.5 shrink-0 text-[#7184D6] transition-[transform,color] duration-250 group-hover:translate-x-0.5 group-hover:text-[#000000] rtl:group-hover:-translate-x-0.5"
                     aria-hidden="true"
                   />
-                </span>
-              </a>
-
-              <a
-                href={CLINIC_INFO.mobileHref}
-                className="group inline-flex h-11 items-center justify-center gap-2.5 border-b border-[#F7F8FC]/20 px-1 text-base font-medium text-[#F7F8FC] transition-colors duration-200 hover:border-[#7184D6] hover:text-[#7184D6] sm:justify-start sm:text-base"
-              >
-                <Phone className="h-5 w-5 text-[#7184D6]" aria-hidden="true" />
-                <span dir="ltr" className="tabular-nums-data tracking-wide">
-                  {CLINIC_INFO.mobileDisplay}
                 </span>
               </a>
             </div>

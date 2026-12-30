@@ -71,8 +71,8 @@ export function FloatingCta() {
       en: 'Message Dental Town — Dr. Ayman Elsayed on WhatsApp',
     },
     callAria: {
-      ar: 'اتصل بعيادة دنتال تاون - د. أيمن السيد على 01101114848',
-      en: 'Call Dental Town — Dr. Ayman Elsayed at 01101114848',
+      ar: `اتصل بعيادة دنتال تاون - د. أيمن السيد على ${CLINIC_INFO.phones.map((p) => p.display).join(' / ')}`,
+      en: `Call Dental Town — Dr. Ayman Elsayed at ${CLINIC_INFO.phones.map((p) => p.display).join(' / ')}`,
     },
   };
 
@@ -92,7 +92,7 @@ export function FloatingCta() {
       href: CLINIC_INFO.mobileHref,
       external: false,
       label: copy.callAria[lang],
-      title: CLINIC_INFO.mobileDisplay,
+      title: CLINIC_INFO.phones.map((p) => p.display).join(' / '),
       icon: Phone,
       iconClass: 'h-4.5 w-4.5',
       hoverClass: 'hover:bg-[#7184D6] hover:border-[#7184D6] hover:text-[#08090D]',

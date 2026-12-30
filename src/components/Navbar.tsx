@@ -377,15 +377,21 @@ export function Navbar() {
                 <Clock className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
                 <span>{CLINIC_INFO.workingHoursShort[lang]}</span>
               </div>
-              <a
-                href={CLINIC_INFO.mobileHref}
-                className="flex items-center gap-2.5 font-semibold text-[#F7F8FC] hover:text-[#7184D6]"
-              >
-                <Phone className="h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
-                <span dir="ltr" className="tabular-nums-data">
-                  {CLINIC_INFO.mobileDisplay}
-                </span>
-              </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7184D6]" aria-hidden="true" />
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                  {CLINIC_INFO.phones.map((phoneItem) => (
+                    <a
+                      key={phoneItem.display}
+                      href={phoneItem.href}
+                      dir="ltr"
+                      className="font-semibold tabular-nums-data text-[#F7F8FC] hover:text-[#7184D6]"
+                    >
+                      {phoneItem.display}
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </nav>
 
