@@ -145,7 +145,7 @@ export const CLINIC_INFO = {
   tiktokUrl: 'https://www.tiktok.com/@dentaltowncenter',
   googleMapsUrl: 'https://maps.app.goo.gl/CM3u1zfYUTxnodcM8',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Sama+Mall+%D8%B3%D9%85%D8%A7+%D9%85%D9%88%D9%84+%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    'https://maps.google.com/maps?q=%D9%85%D8%B1%D9%83%D8%B2+%D8%AF%D9%8A%D9%86%D8%AA%D8%A7%D9%84+%D8%AA%D8%A7%D9%88%D9%86+%D9%84%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D9%86+-+%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1+%D9%85%D9%86+%D8%B1%D9%85%D8%B6%D8%A7%D9%86+%D8%B3%D9%85%D8%A7+%D9%85%D9%88%D9%84&hl=ar&z=16&output=embed',
   googleReviewsUrl: 'https://maps.app.goo.gl/CM3u1zfYUTxnodcM8',
   workingHours: {
     ar: 'السبت إلى الخميس: من 3:00 عصرًا حتى 10:00 مساءً، والجمعة لاستقبال حالات الطوارئ فقط',

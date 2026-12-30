@@ -136,55 +136,59 @@ export function Reviews() {
               <div
                 className={`drift-track flex w-max items-stretch gap-5 overflow-visible ${rowIndex === 0 ? 'drift-track-forward' : 'drift-track-reverse'}`}
               >
-                {[0, 1].map((copyIndex) => (
-                  <div key={copyIndex} className="flex shrink-0 gap-5" aria-hidden={copyIndex === 1}>
-                    {row.map((review) => (
-                      <article
-                        key={`${copyIndex}-${review.id}`}
-                        className="relative z-0 flex h-[250px] w-[300px] flex-col justify-between rounded-[18px] border border-white/12 bg-[#0B1020]/48 p-6 shadow-[0_14px_36px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[transform,box-shadow,filter] duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center sm:w-[360px]"
-                      >
-                        <div>
-                          <div className="flex items-start justify-between gap-4" dir={isRtl ? 'rtl' : 'ltr'}>
-                            <div
-                              className="flex items-center gap-1"
-                              role="img"
-                              aria-label={copy.starsAria(review.rating)}
-                            >
-                              {Array.from({ length: 5 }).map((_, starIndex) => (
-                                <Star
-                                  key={starIndex}
-                                  className="h-4 w-4 fill-accent text-accent"
-                                  aria-hidden="true"
-                                />
-                              ))}
-                            </div>
-                            {review.verified && (
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-muted">
-                                <ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" />
-                                {copy.verified[lang]}
-                              </span>
-                            )}
-                          </div>
-                          <blockquote
-                            dir={isRtl ? 'rtl' : 'ltr'}
-                            className="mt-5 line-clamp-5 text-sm leading-[1.75] text-ink-secondary [unicode-bidi:plaintext]"
-                          >
-                            {review.text[lang]}
-                          </blockquote>
-                        </div>
-                        <footer className="flex items-end justify-between gap-3 border-t border-white/10 pt-4" dir={isRtl ? 'rtl' : 'ltr'}>
+                {[0, 1].map((copyIndex) => {
+                  const isDuplicate = copyIndex === 1;
+                  const CardTag = isDuplicate ? 'div' : 'article';
+                  return (
+                    <div key={copyIndex} className="flex shrink-0 gap-5" aria-hidden={isDuplicate || undefined}>
+                      {row.map((review) => (
+                        <CardTag
+                          key={`${copyIndex}-${review.id}`}
+                          className="drift-card relative z-0 flex h-[250px] w-[300px] flex-col justify-between rounded-[18px] border border-white/12 bg-[#0B1020]/48 p-6 shadow-[0_14px_36px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[transform,box-shadow,filter] duration-420 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center sm:w-[360px]"
+                        >
                           <div>
-                            <p className="font-bold text-ink">{review.author[lang]}</p>
-                            <p className="mt-1 text-xs text-ink-muted">{review.date[lang]}</p>
+                            <div className="flex items-start justify-between gap-4" dir={isRtl ? 'rtl' : 'ltr'}>
+                              <div
+                                className="flex items-center gap-1"
+                                role={isDuplicate ? undefined : 'img'}
+                                aria-label={isDuplicate ? undefined : copy.starsAria(review.rating)}
+                              >
+                                {Array.from({ length: 5 }).map((_, starIndex) => (
+                                  <Star
+                                    key={starIndex}
+                                    className="h-4 w-4 fill-accent text-accent"
+                                    aria-hidden="true"
+                                  />
+                                ))}
+                              </div>
+                              {review.verified && (
+                                <span className="inline-flex items-center gap-1 text-xs font-semibold text-ink-muted">
+                                  <ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" />
+                                  {copy.verified[lang]}
+                                </span>
+                              )}
+                            </div>
+                            <blockquote
+                              dir={isRtl ? 'rtl' : 'ltr'}
+                              className="mt-5 line-clamp-5 text-sm leading-[1.75] text-ink-secondary [unicode-bidi:plaintext]"
+                            >
+                              {review.text[lang]}
+                            </blockquote>
                           </div>
-                          <p className="max-w-[40%] text-end text-xs font-semibold leading-relaxed text-ink-muted">
-                            {review.treatment[lang]}
-                          </p>
-                        </footer>
-                      </article>
-                    ))}
-                  </div>
-                ))}
+                          <div className="flex items-end justify-between gap-3 border-t border-white/10 pt-4" dir={isRtl ? 'rtl' : 'ltr'}>
+                            <div>
+                              <p className="font-bold text-ink">{review.author[lang]}</p>
+                              <p className="mt-1 text-xs text-ink-muted">{review.date[lang]}</p>
+                            </div>
+                            <p className="max-w-[40%] text-end text-xs font-semibold leading-relaxed text-ink-muted">
+                              {review.treatment[lang]}
+                            </p>
+                          </div>
+                        </CardTag>
+                      ))}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ))}

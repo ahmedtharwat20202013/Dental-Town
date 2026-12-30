@@ -6,56 +6,85 @@ interface AnimatedCounterProps {
   className?: string;
 }
 
-export function AnimatedCounter({ value, duration = 2000, className = '' }: AnimatedCounterProps) {
-  const [displayValue, setDisplayValue] = useState(0);
-  const elementRef = useRef<HTMLSpanElement>(null);
-  const hasAnimatedRef = useRef(false);
-  
-  // Extract number and formatting info
+export function AnimatedCounter({
+  value,
+  duration = 1600,
+  className = '',
+}: AnimatedCounterProps) {
   const match = value.match(/([\+\%]*)([\d\.\,]+)([\+\%]*)/);
   const prefix = match?.[1] || '';
   const numericPart = match?.[2] || '0';
   const suffix = match?.[3] || '';
-  
+
   const isFloat = numericPart.includes('.');
   const targetNumber = parseFloat(numericPart.replace(/,/g, ''));
-  
-  useEffect(() => {
-    let startTimestamp: number | null = null;
-    let animationFrame: number;
 
-    const effectiveDuration = Math.min(duration, 1200);
+  const [displayValue, setDisplayValue] = useState(0);
+  const elementRef = useRef<HTMLSpanElement>(null);
+  const hasAnimatedRef = useRef(false);
+
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      setDisplayValue(targetNumber);
+      return;
+    }
+
+    hasAnimatedRef.current = false;
+    setDisplayValue(0);
+
+    let startTimestamp: number | null = null;
+    let animationFrame = 0;
+    let safetyTimer = 0;
+
+    const finish = () => {
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      if (safetyTimer) window.clearTimeout(safetyTimer);
+      setDisplayValue(targetNumber);
+    };
 
     const step = (timestamp: number) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / effectiveDuration, 1);
-
-      // Gentle ease-out quadratic so numbers land crisply without stalling on target - 1
-      const easeProgress = 1 - Math.pow(1 - progress, 2);
-      const current = progress >= 1 ? targetNumber : easeProgress * targetNumber;
+      if (startTimestamp === null) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const easeProgress = 1 - Math.pow(1 - progress, 3);
+      const current =
+        progress >= 1 ? targetNumber : easeProgress * targetNumber;
 
       setDisplayValue(current);
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(step);
+      } else {
+        finish();
       }
+    };
+
+    const startAnimation = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+      setDisplayValue(0);
+      animationFrame = requestAnimationFrame(step);
+      // Guarantee completion even if rAF is throttled during fast scrolling
+      safetyTimer = window.setTimeout(finish, duration + 150);
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !hasAnimatedRef.current) {
-          hasAnimatedRef.current = true;
-          animationFrame = requestAnimationFrame(step);
+        if (entries[0].isIntersecting) {
+          startAnimation();
           observer.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.05 }
     );
 
     if (elementRef.current) observer.observe(elementRef.current);
 
     return () => {
-      cancelAnimationFrame(animationFrame);
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      if (safetyTimer) window.clearTimeout(safetyTimer);
       observer.disconnect();
     };
   }, [targetNumber, duration]);

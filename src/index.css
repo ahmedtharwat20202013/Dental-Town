@@ -311,18 +311,18 @@
   transition: filter 260ms ease;
 }
 
-.drift-wall .drift-track:has(article:hover) article:not(:hover) {
+.drift-wall .drift-track:has(.drift-card:hover) .drift-card:not(:hover) {
   filter: brightness(0.62) saturate(0.82);
 }
 
-.drift-wall .drift-track:hover article {
+.drift-wall .drift-track:hover .drift-card {
   transition:
     transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 260ms ease;
 }
 
-.drift-wall .drift-track article:hover {
+.drift-wall .drift-track .drift-card:hover {
   filter: brightness(1.12);
   transform: scale(1.045) translateY(-6px);
   box-shadow: 0 28px 48px -22px rgba(0, 0, 0, 0.78);

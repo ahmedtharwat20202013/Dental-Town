@@ -228,14 +228,17 @@ export function LocationContact() {
             </div>
           </div>
 
-          {/* Google Maps Embed — light-safe frame with zero dark overlay */}
-          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-line bg-white shadow-[var(--shadow-card)] min-h-[340px] lg:min-h-[440px]">
+          {/* Google Maps Embed — Dental Town Center, 10th of Ramadan (Sama Mall) */}
+          <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-white/10 bg-[#0B0E1A] shadow-[var(--shadow-card)] min-h-[380px] lg:min-h-[440px]">
             <iframe
-              title={copy.mapTitle[lang]}
-              src={CLINIC_INFO.googleMapsEmbedUrl}
+              title="Dental Town Center - 10th of Ramadan"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                'مركز دينتال تاون للاسنان - العاشر من رمضان سما مول'
+              )}&hl=${lang === 'ar' ? 'ar' : 'en'}&z=16&output=embed`}
+              className="block h-[380px] w-full rounded-xl border border-white/10 lg:h-full lg:min-h-[440px]"
+              style={{ filter: 'invert(90%) hue-rotate(180deg) contrast(95%)' }}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full min-h-[340px] lg:min-h-[440px] border-0 block bg-white"
               allowFullScreen
             />
           </div>
