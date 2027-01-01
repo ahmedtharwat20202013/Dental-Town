@@ -1,6 +1,7 @@
 import { ExternalLink, Quote, ShieldCheck, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CLINIC_INFO, REVIEWS } from '../data/clinicData';
+import { VideoTestimonials } from './VideoTestimonials';
 
 export function Reviews() {
   const { lang, isRtl } = useApp();
@@ -126,6 +127,8 @@ export function Reviews() {
             </div>
           </aside>
         </div>
+
+        <VideoTestimonials />
 
         <div className="drift-wall mt-12 space-y-5 sm:mt-16 lg:mt-20" dir="ltr">
           {[firstRow, secondRow].map((row, rowIndex) => (
