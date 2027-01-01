@@ -195,7 +195,7 @@ export function Hero() {
             {/* Quiet Architectural Metadata Row */}
             <div className="reveal-up reveal-d5 mt-12 grid w-full max-w-xl grid-cols-1 gap-5 border-t border-[#F7F8FC]/10 pt-6 text-center sm:grid-cols-3 sm:gap-6 lg:mt-14 lg:text-start">
               <div className="flex items-center justify-center gap-2 sm:justify-start">
-                <strong className="text-3xl font-extrabold leading-none text-accent">5</strong>
+                <strong className="text-3xl font-extrabold leading-none text-accent">7</strong>
                 <p className="text-xs font-bold leading-tight text-[#A1A7BB]">
                   {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
                 </p>

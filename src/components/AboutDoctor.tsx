@@ -62,7 +62,7 @@ export function AboutDoctor() {
             </p>
 
             <div className="mt-5 inline-flex items-center gap-3 border-s-2 border-accent ps-4 py-1">
-              <AnimatedCounter value="5" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
+              <AnimatedCounter value="7" duration={1800} className="text-4xl font-extrabold leading-none text-accent" />
               <span className="text-xs font-extrabold leading-tight text-ink">
                 {lang === 'ar' ? 'سنوات خبرة' : 'Years Experience'}
               </span>
