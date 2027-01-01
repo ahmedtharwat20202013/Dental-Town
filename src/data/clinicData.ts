@@ -815,8 +815,8 @@ export const BEFORE_AFTER_DATA = {
       id: 'case-cosmetic',
       serviceId: 'cosmetic-dentistry',
       tabLabel: { ar: 'حالة تجميل الأسنان', en: 'Cosmetic Smile Case' },
-      beforeImage: '/images/cases/2before.jpeg',
-      afterImage: '/images/cases/2after.jpeg',
+      beforeImage: '/images/cases/2before.png',
+      afterImage: '/images/cases/2after.png',
       beforeLabel: { ar: 'قبل التجميل', en: 'Before' },
       afterLabel: { ar: 'بعد التجميل', en: 'After' },
       beforeAlt: {

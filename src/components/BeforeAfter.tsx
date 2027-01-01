@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { FaTooth } from 'react-icons/fa';
 import { useApp } from '../context/AppContext';
 
-const HOMEPAGE_FEATURED_IDS = [12, 24]; // الحالتين المعروضتين في الرئيسية
+const HOMEPAGE_FEATURED_IDS = [1, 2, 3, 4]; // حالات الوجه الكامل الـ 4 في الرئيسية
 
 interface ResolvedCase {
   id: number;
@@ -12,265 +12,80 @@ interface ResolvedCase {
   afterSrc: string;
   aspectRatio: number;
   isPortrait: boolean;
+  fitClass?: 'object-cover' | 'object-contain';
+  fillDesktopHeight?: boolean;
 }
 
-type MosaicGroup = {
-  portrait: ResolvedCase;
-  landscapes: ResolvedCase[];
-};
-
 type CaseBlock =
-  | { kind: 'mosaicRow'; groups: MosaicGroup[] }
   | { kind: 'tall'; items: ResolvedCase[] }
   | { kind: 'wide'; items: ResolvedCase[] };
 
 const EMBEDDED_CASES: ResolvedCase[] = [
-  // المجموعة 1
+  // حالات الوجه الكامل (1–4 فقط؛ الحالة 7 هي سن مقرب فتم نقلها للأسفل)
   {
     id: 1,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8167-2.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0412.webp',
-    aspectRatio: 1000 / 1500,
+    beforeSrc: '/images/cases/1before.png',
+    afterSrc: '/images/cases/1after.png',
+    aspectRatio: 2 / 3,
     isPortrait: true,
   },
   {
     id: 2,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8184.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0421.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 3,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8198.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0435.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 2
-  {
-    id: 4,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7486-1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9141.webp',
-    aspectRatio: 1000 / 1500,
+    beforeSrc: '/images/cases/2before.png',
+    afterSrc: '/images/cases/2after.png',
+    aspectRatio: 2 / 3,
     isPortrait: true,
   },
   {
+    id: 3,
+    beforeSrc: '/images/cases/3before.png',
+    afterSrc: '/images/cases/3after.png',
+    aspectRatio: 2 / 3,
+    isPortrait: true,
+  },
+  {
+    id: 4,
+    beforeSrc: '/images/cases/4before.png',
+    afterSrc: '/images/cases/4after.png',
+    aspectRatio: 2 / 3,
+    isPortrait: true,
+  },
+
+  // حالات الأسنان المقربة (5–9)
+  {
     id: 5,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7495.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9147.webp',
-    aspectRatio: 1500 / 1000,
+    beforeSrc: '/images/cases/5before.webp',
+    afterSrc: '/images/cases/5after.webp',
+    aspectRatio: 16 / 10,
     isPortrait: false,
   },
   {
     id: 6,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7511.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9162.webp',
-    aspectRatio: 1500 / 1000,
+    beforeSrc: '/images/cases/6before.webp',
+    afterSrc: '/images/cases/6after.webp',
+    aspectRatio: 16 / 10,
     isPortrait: false,
   },
-
-  // المجموعة 3
   {
     id: 7,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7280-1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8039.webp',
-    aspectRatio: 1000 / 1500,
-    isPortrait: true,
+    beforeSrc: '/images/cases/7before.webp',
+    afterSrc: '/images/cases/7after.webp',
+    aspectRatio: 2 / 3,
+    isPortrait: false,
+    fillDesktopHeight: true,
   },
   {
     id: 8,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7287.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8057.webp',
-    aspectRatio: 1500 / 1000,
+    beforeSrc: '/images/cases/8before.webp',
+    afterSrc: '/images/cases/8after.webp',
+    aspectRatio: 16 / 10,
     isPortrait: false,
   },
   {
     id: 9,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A7297.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8117.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 4
-  {
-    id: 10,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8208.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8574-1.webp',
-    aspectRatio: 1000 / 1500,
-    isPortrait: true,
-  },
-  {
-    id: 11,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8213.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8581.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 12,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8227.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8600.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 5
-  {
-    id: 13,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8834-e1761400027102.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9888-1-e1761399604814.webp',
-    aspectRatio: 1000 / 1490,
-    isPortrait: true,
-  },
-  {
-    id: 14,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8842-e1761310451513.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9893.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 15,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8856.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9910.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 6
-  {
-    id: 16,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0610-1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A3002.webp',
-    aspectRatio: 1000 / 1500,
-    isPortrait: true,
-  },
-  {
-    id: 17,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A3005.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0618.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 18,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A0623.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A3045.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 7
-  {
-    id: 19,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8971-1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9494.webp',
-    aspectRatio: 1000 / 1500,
-    isPortrait: true,
-  },
-  {
-    id: 20,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8972-e1761399736820.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9503.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 21,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A8981-e1761399696842.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A9519.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // المجموعة 8
-  {
-    id: 22,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A4590-1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A5119.webp',
-    aspectRatio: 1000 / 1500,
-    isPortrait: true,
-  },
-  {
-    id: 23,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A4591.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A5133.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-  {
-    id: 24,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A4597.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/U03A5140.webp',
-    aspectRatio: 1500 / 1000,
-    isPortrait: false,
-  },
-
-  // شبكة الابتسامات العريضة (9 حالات)
-  {
-    id: 25,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/5.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/6.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 26,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/7.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/8.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 27,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/9-e1761399541260.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/10-e1761399558994.webp',
-    aspectRatio: 1600 / 740,
-    isPortrait: false,
-  },
-  {
-    id: 28,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/3.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/4.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 29,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/11.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/12.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 30,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/17.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/18.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 31,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/15.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/16.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 32,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/13.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/14.webp',
-    aspectRatio: 1600 / 750,
-    isPortrait: false,
-  },
-  {
-    id: 33,
-    beforeSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/1.webp',
-    afterSrc: 'https://drmohamedemad.com/wp-content/uploads/2025/10/2.webp',
-    aspectRatio: 1600 / 750,
+    beforeSrc: '/images/cases/9before.webp',
+    afterSrc: '/images/cases/9after.webp',
+    aspectRatio: 16 / 10,
     isPortrait: false,
   },
 ];
@@ -280,68 +95,17 @@ function clamp(value: number, min: number, max: number): number {
 }
 
 function buildBlocks(items: ResolvedCase[]): CaseBlock[] {
-  const remaining = [...items];
+  const portraits = items.filter((c) => c.isPortrait);
+  const landscapes = items.filter((c) => !c.isPortrait);
   const blocks: CaseBlock[] = [];
-  const pendingMosaics: MosaicGroup[] = [];
 
-  const flushMosaics = () => {
-    while (pendingMosaics.length > 0) {
-      blocks.push({
-        kind: 'mosaicRow',
-        groups: pendingMosaics.splice(0, 2),
-      });
-    }
-  };
-
-  const takeFirst = (predicate: (c: ResolvedCase) => boolean): ResolvedCase | null => {
-    const idx = remaining.findIndex(predicate);
-    if (idx === -1) return null;
-    return remaining.splice(idx, 1)[0];
-  };
-
-  while (remaining.length > 0) {
-    const portraitFirst = remaining[0].isPortrait;
-    const portrait = takeFirst((c) => c.isPortrait);
-
-    if (portrait && (portraitFirst || remaining.some((c) => !c.isPortrait))) {
-      const landscapes: ResolvedCase[] = [];
-      for (let i = 0; i < 2; i += 1) {
-        const l = takeFirst((c) => !c.isPortrait);
-        if (l) landscapes.push(l);
-      }
-      if (landscapes.length > 0) {
-        pendingMosaics.push({ portrait, landscapes });
-        if (pendingMosaics.length === 2) {
-          flushMosaics();
-        }
-        continue;
-      }
-
-      flushMosaics();
-      const tall: ResolvedCase[] = [portrait];
-      while (remaining.length > 0 && tall.length < 4) {
-        const p = takeFirst((c) => c.isPortrait);
-        if (!p) break;
-        tall.push(p);
-      }
-      blocks.push({ kind: 'tall', items: tall });
-      continue;
-    }
-
-    if (portrait) remaining.unshift(portrait);
-    flushMosaics();
-
-    const wide: ResolvedCase[] = [];
-    while (remaining.length > 0 && wide.length < 3) {
-      const l = takeFirst((c) => !c.isPortrait);
-      if (!l) break;
-      wide.push(l);
-    }
-    if (wide.length === 0) break;
-    blocks.push({ kind: 'wide', items: wide });
+  if (portraits.length > 0) {
+    blocks.push({ kind: 'tall', items: portraits });
+  }
+  if (landscapes.length > 0) {
+    blocks.push({ kind: 'wide', items: landscapes });
   }
 
-  flushMosaics();
   return blocks;
 }
 
@@ -488,8 +252,10 @@ function ComparisonTile({ item, phaseOffsetMs, lang }: ComparisonTileProps) {
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
       onKeyDown={handleKeyDown}
-      style={{ aspectRatio: String(item.aspectRatio) }}
-      className="group relative w-full cursor-ew-resize touch-none select-none overflow-hidden rounded-2xl border border-[#232C5B]/70 bg-[#000000] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.85)] transition-[border-color,box-shadow] duration-200 hover:border-[#7184D6]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6]"
+      style={item.fillDesktopHeight ? undefined : { aspectRatio: String(item.aspectRatio) }}
+      className={`group relative w-full cursor-ew-resize touch-none select-none overflow-hidden rounded-2xl border border-[#232C5B]/70 bg-[#000000] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.85)] transition-[border-color,box-shadow] duration-200 hover:border-[#7184D6]/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7184D6] ${
+        item.fillDesktopHeight ? 'aspect-[2/3] lg:aspect-auto lg:h-full' : ''
+      }`}
     >
       {/* Base Image: After */}
       <div className="pointer-events-none absolute inset-0 bg-[#000000]">
@@ -499,7 +265,7 @@ function ComparisonTile({ item, phaseOffsetMs, lang }: ComparisonTileProps) {
           draggable={false}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${item.fitClass ?? 'object-cover'} object-center`}
         />
       </div>
 
@@ -514,7 +280,7 @@ function ComparisonTile({ item, phaseOffsetMs, lang }: ComparisonTileProps) {
           draggable={false}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          className={`h-full w-full ${item.fitClass ?? 'object-cover'} object-center`}
         />
       </div>
 
@@ -571,51 +337,11 @@ function CaseBlocks({ blocks, lang, isRtl }: CaseBlocksProps) {
   return (
     <div dir={isRtl ? 'rtl' : 'ltr'} className="flex flex-col gap-4 lg:gap-5">
       {blocks.map((block) => {
-        if (block.kind === 'mosaicRow') {
-          const isSingle = block.groups.length === 1;
-          return (
-            <div
-              key={`mosaic-row-${block.groups.map((g) => g.portrait.id).join('-')}`}
-              className={`grid grid-cols-1 gap-4 lg:gap-4 ${
-                isSingle ? 'mx-auto w-full max-w-[520px]' : 'lg:grid-cols-2'
-              }`}
-            >
-              {block.groups.map((group) => (
-                <div
-                  key={`mosaic-${group.portrait.id}`}
-                  className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2"
-                >
-                  {/* Portrait (on the right in RTL, left in LTR) */}
-                  <div>
-                    <ComparisonTile
-                      item={group.portrait}
-                      phaseOffsetMs={nextPhase()}
-                      lang={lang}
-                    />
-                  </div>
-
-                  {/* Two stacked landscapes beside the portrait */}
-                  <div className="flex flex-col justify-center gap-3">
-                    {group.landscapes.map((item) => (
-                      <ComparisonTile
-                        key={item.id}
-                        item={item}
-                        phaseOffsetMs={nextPhase()}
-                        lang={lang}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          );
-        }
-
         if (block.kind === 'tall') {
           return (
             <div
               key={`tall-${block.items[0].id}`}
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4"
+              className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
             >
               {block.items.map((item) => (
                 <ComparisonTile key={item.id} item={item} phaseOffsetMs={nextPhase()} lang={lang} />
@@ -624,10 +350,40 @@ function CaseBlocks({ blocks, lang, isRtl }: CaseBlocksProps) {
           );
         }
 
+        const portraitCloseUp = block.items.find((item) => item.aspectRatio < 1);
+        const wideCloseUps = block.items.filter((item) => item.aspectRatio >= 1);
+
+        if (portraitCloseUp && wideCloseUps.length > 0) {
+          return (
+            <div
+              key={`wide-${block.items[0].id}`}
+              className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-5"
+            >
+              <div className="mx-auto w-full max-w-[230px] sm:max-w-[260px] lg:col-span-4 lg:max-w-none">
+                <ComparisonTile
+                  item={portraitCloseUp}
+                  phaseOffsetMs={nextPhase()}
+                  lang={lang}
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8 lg:gap-5">
+                {wideCloseUps.map((item) => (
+                  <ComparisonTile
+                    key={item.id}
+                    item={item}
+                    phaseOffsetMs={nextPhase()}
+                    lang={lang}
+                  />
+                ))}
+              </div>
+            </div>
+          );
+        }
+
         return (
           <div
             key={`wide-${block.items[0].id}`}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
           >
             {block.items.map((item) => (
               <ComparisonTile key={item.id} item={item} phaseOffsetMs={nextPhase()} lang={lang} />
@@ -653,7 +409,7 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
 
   const blocks = useMemo(() => buildBlocks(EMBEDDED_CASES), []);
 
-  /* ===== الشكل الجديد للصفحة الرئيسية فقط (عمود نص + حالتين فوق بعض) ===== */
+  /* ===== الصفحة الرئيسية: العنوان + 4 حالات وجه كامل جنب بعض + زر جميع الحالات ===== */
   if (!standalone) {
     return (
       <section
@@ -661,78 +417,71 @@ export function BeforeAfter({ standalone = false }: { standalone?: boolean }) {
         aria-labelledby="before-after-heading"
         className="border-y border-[#232C5B]/60 bg-[#000000] py-16 sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-[1060px] px-4 sm:px-6">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* عمود النص والزر (يمين في العربي / شمال في الإنجليزي) */}
-            <div className="flex flex-col items-start text-start lg:col-span-6">
-              <span className="text-sm font-semibold tracking-wide text-[#F7F8FC] sm:text-base">
-                {lang === 'ar'
-                  ? 'قبل وبعد – ابتسامات تتجدد للأفضل'
-                  : 'Before & After — Smiles Renewed'}
-              </span>
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
+          <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+            <span className="text-sm font-semibold tracking-wide text-[#F7F8FC] sm:text-base">
+              {lang === 'ar'
+                ? 'قبل وبعد – ابتسامات تتجدد للأفضل'
+                : 'Before & After — Smiles Renewed'}
+            </span>
 
-              <h2
-                id="before-after-heading"
-                className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-[#7184D6] sm:text-4xl lg:text-[2.6rem]"
-              >
-                {lang === 'ar' ? (
-                  <>
-                    نغيّر الحياة،
-                    <br />
-                    ابتسامة تِلو الأخرى
-                  </>
-                ) : (
-                  <>
-                    Changing Lives,
-                    <br />
-                    One Smile at a Time
-                  </>
-                )}
-              </h2>
+            <h2
+              id="before-after-heading"
+              className="mt-3 text-3xl font-bold leading-[1.25] tracking-tight text-[#7184D6] sm:text-4xl lg:text-[2.6rem]"
+            >
+              {lang === 'ar' ? (
+                <>
+                  نغيّر الحياة،
+                  <br />
+                  ابتسامة تِلو الأخرى
+                </>
+              ) : (
+                <>
+                  Changing Lives,
+                  <br />
+                  One Smile at a Time
+                </>
+              )}
+            </h2>
+          </div>
 
-              <p className="mt-5 max-w-lg text-sm leading-[1.9] text-[#A1A7BB] sm:text-base">
-                {lang === 'ar'
-                  ? 'اكتشف التحولات الحقيقية التي صنعت فارقًا واضحًا في ابتسامات مرضانا. يعرض معرض «قبل وبعد» دقة وخبرة د. أيمن السيد وفريقه في كل حالة، من اللمسات التجميلية البسيطة وحتى إعادة تأهيل الابتسامة بالكامل.'
-                  : "Discover the real transformations behind our patients' confidence. Our Before & After gallery showcases Dr. Ayman Elsayed's precision and artistry in every case, from subtle aesthetic refinements to full smile makeovers."}
-              </p>
+          <div
+            dir={isRtl ? 'rtl' : 'ltr'}
+            className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5"
+          >
+            {featuredCases.map((item, idx) => (
+              <ComparisonTile
+                key={item.id}
+                item={item}
+                phaseOffsetMs={idx * 650}
+                lang={lang}
+              />
+            ))}
+          </div>
 
-              <div className="mt-8">
-                <button
-                  type="button"
-                  onClick={() => navigateTo('cases')}
-                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg bg-[#7184D6] px-7 py-3 text-sm font-semibold text-[#08090D] transition-all duration-200 hover:bg-[#8A9BE2] active:scale-[0.98]"
-                >
-                  <span>{lang === 'ar' ? 'عرض كل الحالات' : 'View All Cases'}</span>
-                  <ForwardArrow className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* عمود السلايدرز (حالتين فوق بعض) */}
-            <div className="flex flex-col gap-5 lg:col-span-6">
-              {featuredCases.map((item, idx) => (
-                <ComparisonTile
-                  key={item.id}
-                  item={item}
-                  phaseOffsetMs={idx * 900}
-                  lang={lang}
-                />
-              ))}
-            </div>
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => navigateTo('cases', '#before-after')}
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg bg-[#7184D6] px-7 py-3 text-sm font-semibold text-[#08090D] transition-all duration-200 hover:bg-[#8A9BE2] active:scale-[0.98]"
+            >
+              <span>{lang === 'ar' ? 'جميع الحالات' : 'View All Cases'}</span>
+              <ForwardArrow className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>
     );
   }
 
-  /* ===== صفحة الحالات الكاملة (/cases) كما هي بدون تغيير ===== */
+  /* ===== صفحة الحالات الكاملة (/cases) ===== */
   return (
     <section
       id="before-after"
       aria-labelledby="before-after-heading"
       className="bg-[#000000] pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20"
     >
-      <div className="mx-auto max-w-[1060px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1380px] px-4 sm:px-6">
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#232C5B] bg-[#0B0E1A] text-[#7184D6] shadow-[0_8px_24px_-8px_rgba(113,132,214,0.45)]">
             <FaTooth className="h-5 w-5" aria-hidden="true" />

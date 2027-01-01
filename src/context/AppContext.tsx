@@ -108,36 +108,30 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl =
       nextPage === 'services'
-        ? '/services'
+        ? `/services${cleanHash}`
         : nextPage === 'about'
-          ? '/about'
+          ? `/about${cleanHash}`
           : nextPage === 'cases'
-            ? '/cases'
+            ? `/cases${cleanHash}`
             : nextPage === 'anesthesia'
-              ? '/anesthesia'
+              ? `/anesthesia${cleanHash}`
               : `/${cleanHash}`;
 
     navigate(targetUrl);
     setPage(nextPage);
 
-    if (
-      nextPage === 'services' ||
-      nextPage === 'about' ||
-      nextPage === 'cases' ||
-      nextPage === 'anesthesia' ||
-      !cleanHash
-    ) {
+    if (!cleanHash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     const targetId = cleanHash.slice(1);
-    window.requestAnimationFrame(() => {
+    window.setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    });
+    }, 60);
   }, [navigate]);
 
   const selectServiceAndBook = useCallback(

@@ -27,8 +27,8 @@ export const CLINIC_IMAGES = {
   cases: {
     implantBefore: '/images/cases/1before.png',
     implantAfter: '/images/cases/1after.png',
-    cosmeticBefore: '/images/cases/2before.jpeg',
-    cosmeticAfter: '/images/cases/2after.jpeg',
+    cosmeticBefore: '/images/cases/2before.png',
+    cosmeticAfter: '/images/cases/2after.png',
     orthoBefore: '/images/cases/1before.png',
     orthoAfter: '/images/cases/1after.png',
   },
